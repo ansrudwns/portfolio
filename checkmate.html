@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FCFCFA">
+  <title>RAG · Serving (CheckMate v2) · 문경준</title>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("portfolio_vb_theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body data-title-ko="RAG · Serving (CheckMate v2) · 문경준" data-title-en="RAG · Serving (CheckMate v2) · Gyeong June Mun">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand-mark" href="./index.html" data-i18n="brand.name">문경준</a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <a class="nav-link" href="./index.html" data-i18n="nav.overview">Overview</a>
+        <a class="nav-link" href="./checkmate.html" aria-current="page" data-i18n="nav.checkmate">RAG · Serving</a>
+        <a class="nav-link" href="./systems.html" data-i18n="nav.systems">Agents · Voice</a>
+        <a class="nav-link" href="./research.html" data-i18n="nav.research">Research</a>
+        <a class="nav-link" href="./about.html" data-i18n="nav.about">About</a>
+      </nav>
+
+      <div class="nav-controls">
+        <button id="lang-toggle" class="ctrl-btn" type="button">EN</button>
+        <button id="theme-toggle" class="ctrl-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-shell">
+    <header class="page-header">
+      <p class="kicker" data-i18n="cm.kicker">CheckMate v1 → v2 · Case Study</p>
+      <h1 class="page-title" data-i18n="cm.title">CheckMate v1 → v2: 측정 가능한 로컬 법률 계약 검증 시스템</h1>
+      <p class="page-lead" data-i18n="cm.lead">4인 팀 프로젝트(v1)에서 FastAPI 규칙·RAG 분리와 Azure 기반 마스킹·배포를 구현한 경험을 바탕으로, 외부 클라우드 의존을 제거하고 정량 평가가 가능한 로컬 버전(v2)을 단독 구축했습니다.</p>
+      <p class="meta-inline" style="margin: 14px 0 0;" data-i18n="cm.meta">14개 법령 PDF · 2,315 조문 청크 · 19/19 pytest · ruff 0 errors · v1 Team (2025.12) → v2 Solo (2026.12)</p>
+      <div class="inline-links">
+        <a class="quiet-link" href="https://github.com/ansrudwns/checkmate-v2" target="_blank" rel="noreferrer">CheckMate v2 Repo ↗</a>
+        <a class="quiet-link" href="https://github.com/ansrudwns/2nd-project" target="_blank" rel="noreferrer">v1 Team Snapshot ↗</a>
+      </div>
+    </header>
+
+    <section class="article-section with-divider" aria-labelledby="s1-title">
+      <h2 id="s1-title" class="sec-h2" data-i18n="cm.s1Title">v1 팀 프로젝트에서 v2 로컬 아키텍처로의 확장</h2>
+      <p class="sec-sub" data-i18n="cm.s1Desc">단기간 팀 협업으로 동작 검증까지 마친 v1 구조를 로컬 실행과 재현 가능한 벤치마크 중심으로 고도화했습니다.</p>
+
+      <figure class="figure-card" style="margin-bottom: 28px;">
+        <div class="figure-surface">
+          <svg class="chart-svg" viewBox="0 0 820 270" role="img" aria-label="CheckMate v2 end-to-end local system architecture diagram">
+            <defs>
+              <marker id="arr-cm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 9 5 L 0 9 z" style="fill: var(--ink-2);"/>
+              </marker>
+            </defs>
+
+            <text x="10" y="20" font-size="11" font-weight="600" class="mono-svg" style="fill: var(--ink);">CHECKMATE V2 · END-TO-END LOCAL PIPELINE ARCHITECTURE</text>
+
+            <!-- Stage 1: Input & Redaction -->
+            <rect x="10" y="72" width="148" height="128" rx="4" style="fill: var(--svg-panel); stroke: var(--border-strong);"/>
+            <text x="84" y="102" text-anchor="middle" font-size="11.5" font-weight="600" class="mono-svg" style="fill: var(--ink);">Lease / Labor PDF</text>
+            <line x1="24" y1="114" x2="144" y2="114" style="stroke: var(--border);"/>
+            <text x="84" y="136" text-anchor="middle" font-size="11" font-weight="600" class="mono-svg" style="fill: var(--accent);">PyMuPDF Redact</text>
+            <text x="84" y="156" text-anchor="middle" font-size="10" class="mono-svg" style="fill: var(--ink-2);">Strip Party PII (0 Leak)</text>
+            <text x="84" y="174" text-anchor="middle" font-size="10" class="mono-svg" style="fill: var(--muted);">Keep Target Address</text>
+
+            <!-- Split arrows -->
+            <path d="M 158 118 L 176 118 L 176 74 L 192 74" fill="none" style="stroke: var(--ink-2); stroke-width: 1.4;" marker-end="url(#arr-cm)"/>
+            <path d="M 158 154 L 176 154 L 176 196 L 192 196" fill="none" style="stroke: var(--ink-2); stroke-width: 1.4;" marker-end="url(#arr-cm)"/>
+
+            <!-- Track A: Deterministic Rule Engine -->
+            <rect x="196" y="34" width="184" height="80" rx="4" style="fill: var(--svg-panel); stroke: var(--data-2);"/>
+            <text x="288" y="60" text-anchor="middle" font-size="11.5" font-weight="600" class="mono-svg" style="fill: var(--data-2);">Deterministic Rules</text>
+            <text x="288" y="80" text-anchor="middle" font-size="10" class="mono-svg" style="fill: var(--ink-2);">Korean Amount Parser</text>
+            <text x="288" y="98" text-anchor="middle" font-size="10" class="mono-svg" style="fill: var(--muted);">Prior-Claim Jeonse Ratio</text>
+
+            <line x1="380" y1="74" x2="404" y2="74" style="stroke: var(--ink-2); stroke-width: 1.4;" marker-end="url(#arr-cm)"/>
+
+            <rect x="408" y="34" width="222" height="80" rx="4" style="fill: var(--svg-panel); stroke: var(--border-strong);"/>
+            <text x="519" y="60" text-anchor="middle" font-size="11.5" font-weight="600" class="mono-svg" style="fill: var(--ink);">Rule Verdict &amp; Suite</text>
+            <text x="519" y="80" text-anchor="middle" font-size="10" class="mono-svg" style="fill: var(--ink-2);">FAIL / WARN / UNKNOWN</text>
+            <text x="519" y="98" text-anchor="middle" font-size="10" class="mono-svg" style="fill: var(--muted);">20 Cases · 110/110 Checks</text>
+
+            <!-- Track B: Hybrid Legal RAG + ONNX INT8 -->
+            <rect x="196" y="148" width="120" height="96" rx="4" style="fill: var(--svg-panel); stroke: var(--border-strong);"/>
+            <text x="256" y="176" text-anchor="middle" font-size="11" font-weight="600" class="mono-svg" style="fill: var(--ink);">14 Statutes</text>
+            <text x="256" y="196" text-anchor="middle" font-size="10" class="mono-svg" style="fill: var(--ink-2);">Hierarchy Split</text>
+            <text x="256" y="214" text-anchor="middle" font-size="10" class="mono-svg" style="fill: var(--muted);">2,315 Chunks</text>
+
+            <line x1="316" y1="196" x2="336" y2="196" style="stroke: var(--ink-2); stroke-width: 1.4;" marker-end="url(#arr-cm)"/>
+
+            <rect x="340" y="148" width="132" height="96" rx="4" style="fill: var(--svg-panel); stroke: var(--data-2);"/>
+            <text x="406" y="176" text-anchor="middle" font-size="11" font-weight="600" class="mono-svg" style="fill: var(--data-2);">Hybrid RRF</text>
+            <text x="406" y="196" text-anchor="middle" font-size="10" class="mono-svg" style="fill: var(--ink-2);">Kiwi BM25 + E5</text>
+            <text x="406" y="214" text-anchor="middle" font-size="10" class="mono-svg" style="fill: var(--muted);">Top-10 Pool (31ms)</text>
+
+            <line x1="472" y1="196" x2="492" y2="196" style="stroke: var(--ink-2); stroke-width: 1.4;" marker-end="url(#arr-cm)"/>
+
+            <rect x="496" y="148" width="134" height="96" rx="4" style="fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.4;"/>
+            <text x="563" y="176" text-anchor="middle" font-size="11" font-weight="600" class="mono-svg" style="fill: var(--accent);">ONNX INT8</text>
+            <text x="563" y="196" text-anchor="middle" font-size="10" class="mono-svg" style="fill: var(--ink);">Sorted bs=4 · 865.9ms</text>
+            <text x="563" y="214" text-anchor="middle" font-size="10" class="mono-svg" style="fill: var(--accent);">112.7MB · R@1 0.880</text>
+
+            <!-- Merge to Grounded Delivery -->
+            <path d="M 630 74 L 646 74 L 646 112 L 658 112" fill="none" style="stroke: var(--ink-2); stroke-width: 1.4;" marker-end="url(#arr-cm)"/>
+            <path d="M 630 196 L 646 196 L 646 156 L 658 156" fill="none" style="stroke: var(--ink-2); stroke-width: 1.4;" marker-end="url(#arr-cm)"/>
+
+            <!-- Col 4: Advice + Verifier -->
+            <rect x="662" y="42" width="148" height="82" rx="4" style="fill: var(--svg-panel); stroke: var(--border-strong);"/>
+            <text x="736" y="68" text-anchor="middle" font-size="11" font-weight="600" class="mono-svg" style="fill: var(--ink);">Advice Engine</text>
+            <text x="736" y="88" text-anchor="middle" font-size="10" class="mono-svg" style="fill: var(--ink-2);">Template (0.13ms)</text>
+            <text x="736" y="106" text-anchor="middle" font-size="10" class="mono-svg" style="fill: var(--muted);">or Ollama SLM</text>
+
+            <line x1="736" y1="124" x2="736" y2="144" style="stroke: var(--accent); stroke-width: 1.4;" marker-end="url(#arr-cm)"/>
+
+            <rect x="662" y="148" width="148" height="88" rx="4" style="fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.4;"/>
+            <text x="736" y="176" text-anchor="middle" font-size="11" font-weight="600" class="mono-svg" style="fill: var(--accent);">Grounding Check</text>
+            <text x="736" y="196" text-anchor="middle" font-size="10" class="mono-svg" style="fill: var(--ink-2);">Flag Dropped Metrics</text>
+            <text x="736" y="214" text-anchor="middle" font-size="10" class="mono-svg" style="fill: var(--muted);">FastAPI · Streamlit</text>
+          </svg>
+        </div>
+        <figcaption class="figure-caption" data-i18n="cm.archCap"><strong>로컬 전체 파이프라인:</strong> PDF 물리 삭제 후 결정론적 규칙 판정과 법령 하이브리드 RAG + ONNX INT8 리랭킹을 병렬 수행하고, SLM 생성 결과를 수치·조문 검증기로 점검해 API·UI로 반환합니다.</figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table class="clean-table">
+          <thead>
+            <tr>
+              <th data-i18n="cm.t1Col1">계층</th>
+              <th data-i18n="cm.t1Col2">v1 팀 프로젝트 (2025.12 · 4인)</th>
+              <th data-i18n="cm.t1Col3">v2 단독 고도화 (2026.12 · 로컬)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong data-i18n="cm.r1K">조문 청킹 · 검색</strong></td>
+              <td data-i18n="cm.r1V1">Azure AI Search 3종 인덱스(법령·사례·서식) 기반 하이브리드 검색 분리 적용</td>
+              <td data-i18n="cm.r1V2">조/항 계층 법령 청킹(2,315청크) + Kiwi BM25 + E5 RRF + Cross-Encoder Rerank(R@1 0.8800)로 자체 벤치마크 구축</td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="cm.r2K">CPU 리랭커 서빙</strong></td>
+              <td data-i18n="cm.r2V1">외부 클라우드 검색·임베딩 API 호출 중심(로컬 2차 리랭킹 미적용)</td>
+              <td data-i18n="cm.r2V2">길이 정렬 마이크로배칭(bs=4) + ORT 그래프 최적화 + Dynamic QInt8로 PyTorch 대비 1.43× 가속(865.91ms), 크기 4.0× 압축(112.7MB)</td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="cm.r3K">계약 위험도 · LLM</strong></td>
+              <td data-i18n="cm.r3V1">FastAPI Python 규칙 판정·LLM 연동 구현 (한국어 복합 금액·소형 LLM 수치 검증 보강 필요 확인)</td>
+              <td data-i18n="cm.r3V2">복합 금액 파싱·합산 비율 보완(20/20 케이스 · 110/110 체크) + 오프라인 템플릿(0.13ms) + SLM 수치·조문 사후 검증기</td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="cm.r4K">개인정보 보호 (PII)</strong></td>
+              <td data-i18n="cm.r4V1">Azure Document Intelligence OCR 좌표 + Language 탐지 기반 시각적 오버레이 마스킹</td>
+              <td data-i18n="cm.r4V2">PyMuPDF 물리 삭제(apply_redactions)로 텍스트 레이어까지 제거, 당사자 주소 자동 탐지 및 목적물 주소 보존(유출 0건)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="article-section with-divider" aria-labelledby="s2-title">
+      <h2 id="s2-title" class="sec-h2" data-i18n="cm.s2Title">50개 실제 질의 기반 8-Way 검색 성능 비교</h2>
+      <p class="sec-sub" data-i18n="cm.s2Desc">동일 코퍼스(2,315 조문 청크)에서 워밍업 지연 시간(ms)과 Recall@1 · MRR@10을 통제 측정했습니다.</p>
+
+      <figure class="figure-card">
+        <div class="figure-surface">
+          <svg class="chart-svg" viewBox="0 0 780 310" role="img" aria-label="8-way retrieval benchmark bar chart showing Recall@1 and MRR@10 progression from 0.400 to 0.880">
+            <rect x="225" y="10" width="12" height="10" style="fill: var(--accent);"/>
+            <text x="242" y="19" font-size="11.5" class="mono-svg" style="fill: var(--ink);">Recall@1</text>
+            <rect x="325" y="10" width="12" height="10" style="fill: var(--data-2);"/>
+            <text x="342" y="19" font-size="11.5" class="mono-svg" style="fill: var(--ink);">MRR@10</text>
+            <text x="764" y="19" text-anchor="end" font-size="11" class="mono-svg" style="fill: var(--muted);">Score (0.0 – 1.0) · Avg Warm Latency</text>
+
+            <line x1="225" y1="34" x2="225" y2="278" style="stroke: var(--border-strong); stroke-width: 1;"/>
+            <line x1="320" y1="34" x2="320" y2="278" style="stroke: var(--grid-line); stroke-dasharray: 3,3;"/>
+            <line x1="415" y1="34" x2="415" y2="278" style="stroke: var(--grid-line); stroke-dasharray: 3,3;"/>
+            <line x1="510" y1="34" x2="510" y2="278" style="stroke: var(--grid-line); stroke-dasharray: 3,3;"/>
+            <line x1="605" y1="34" x2="605" y2="278" style="stroke: var(--grid-line); stroke-dasharray: 3,3;"/>
+
+            <text x="225" y="295" text-anchor="middle" font-size="10.5" class="mono-svg" style="fill: var(--muted);">0.00</text>
+            <text x="320" y="295" text-anchor="middle" font-size="10.5" class="mono-svg" style="fill: var(--muted);">0.25</text>
+            <text x="415" y="295" text-anchor="middle" font-size="10.5" class="mono-svg" style="fill: var(--muted);">0.50</text>
+            <text x="510" y="295" text-anchor="middle" font-size="10.5" class="mono-svg" style="fill: var(--muted);">0.75</text>
+            <text x="605" y="295" text-anchor="middle" font-size="10.5" class="mono-svg" style="fill: var(--muted);">1.00</text>
+
+            <text x="12" y="54" font-size="11.5" class="mono-svg" style="fill: var(--ink-2);">1_naive_bm25_ws</text>
+            <rect x="225" y="40" width="152" height="11" style="fill: var(--accent); opacity: 0.72;"/>
+            <rect x="225" y="53" width="199" height="9" style="fill: var(--data-2); opacity: 0.72;"/>
+            <text x="620" y="55" font-size="11.5" class="mono-svg" style="fill: var(--ink-2);">0.400 / 0.525 · 1.70ms</text>
+
+            <text x="12" y="92" font-size="11.5" class="mono-svg" style="fill: var(--ink-2);">2_legal_bm25_ws</text>
+            <rect x="225" y="78" width="167" height="11" style="fill: var(--accent); opacity: 0.78;"/>
+            <rect x="225" y="91" width="202" height="9" style="fill: var(--data-2); opacity: 0.78;"/>
+            <text x="620" y="93" font-size="11.5" class="mono-svg" style="fill: var(--ink-2);">0.440 / 0.531 · 4.84ms</text>
+
+            <text x="12" y="130" font-size="11.5" class="mono-svg" style="fill: var(--ink-2);">3_legal_bm25_kiwi</text>
+            <rect x="225" y="116" width="296" height="11" style="fill: var(--accent); opacity: 0.85;"/>
+            <rect x="225" y="129" width="323" height="9" style="fill: var(--data-2); opacity: 0.85;"/>
+            <text x="620" y="131" font-size="11.5" class="mono-svg" style="fill: var(--ink);">0.780 / 0.849 · 5.77ms</text>
+
+            <text x="12" y="168" font-size="11.5" class="mono-svg" style="fill: var(--ink-2);">4_legal_dense_e5</text>
+            <rect x="225" y="154" width="289" height="11" style="fill: var(--accent); opacity: 0.82;"/>
+            <rect x="225" y="167" width="309" height="9" style="fill: var(--data-2); opacity: 0.82;"/>
+            <text x="620" y="169" font-size="11.5" class="mono-svg" style="fill: var(--ink-2);">0.760 / 0.813 · 21.73ms</text>
+
+            <text x="12" y="206" font-size="11.5" class="mono-svg" style="fill: var(--ink-2);">5_legal_hybrid_rrf</text>
+            <rect x="225" y="192" width="312" height="11" style="fill: var(--accent); opacity: 0.92;"/>
+            <rect x="225" y="205" width="332" height="9" style="fill: var(--data-2); opacity: 0.92;"/>
+            <text x="620" y="207" font-size="11.5" class="mono-svg" style="fill: var(--ink);">0.820 / 0.874 · 31.32ms</text>
+
+            <rect x="4" y="226" width="772" height="40" rx="4" style="fill: var(--accent-soft);"/>
+            <text x="12" y="249" font-size="11.5" font-weight="600" class="mono-svg" style="fill: var(--accent);">6b_hybrid_rerank_k10</text>
+            <rect x="225" y="233" width="334" height="12" style="fill: var(--accent);"/>
+            <rect x="225" y="247" width="347" height="10" style="fill: var(--data-2);"/>
+            <text x="620" y="250" font-size="11.5" font-weight="600" class="mono-svg" style="fill: var(--accent);">0.880 / 0.913 · 1084ms</text>
+          </svg>
+        </div>
+        <figcaption class="figure-caption" data-i18n="cm.fig1Cap"><strong>해석:</strong> 공백 토크나이저 위에서 조문 청킹만 바꿨을 때는 R@1 0.400 → 0.440에 그쳤으나, 한국어 형태소(Kiwi) 적용만으로 0.780(+34.0%p)까지 상승했습니다. 최종 Hybrid RRF + Cross-Encoder Top-10 리랭킹이 Recall@1 0.8800, MRR@10 0.9125를 달성했고 Top-20 리랭킹 대비 지연 시간은 약 2배 빠르면서 Recall@1도 앞섰습니다.</figcaption>
+      </figure>
+
+      <div class="table-wrap" style="margin-top: 28px;">
+        <table class="clean-table">
+          <thead>
+            <tr>
+              <th>Query Type</th>
+              <th class="num">N</th>
+              <th class="num">3_legal_bm25_kiwi</th>
+              <th class="num">4_legal_dense_e5</th>
+              <th class="num">5_legal_hybrid_rrf</th>
+              <th class="num">6b_hybrid_rerank_k10</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">colloquial_paraphrase</td>
+              <td class="num">14</td>
+              <td class="num">0.57 / 0.714</td>
+              <td class="num">0.57 / 0.657</td>
+              <td class="num">0.64 / 0.747</td>
+              <td class="num"><strong>0.79 / 0.830</strong></td>
+            </tr>
+            <tr>
+              <td class="mono">exact_term</td>
+              <td class="num">16</td>
+              <td class="num">0.88 / 0.917</td>
+              <td class="num">0.94 / 0.958</td>
+              <td class="num">0.94 / 0.969</td>
+              <td class="num"><strong>0.94 / 0.969</strong></td>
+            </tr>
+            <tr>
+              <td class="mono">numerical_condition</td>
+              <td class="num">16</td>
+              <td class="num">0.88 / 0.912</td>
+              <td class="num">0.88 / 0.906</td>
+              <td class="num">0.94 / 0.938</td>
+              <td class="num"><strong>0.94 / 0.938</strong></td>
+            </tr>
+            <tr class="is-best">
+              <td class="mono">special_term</td>
+              <td class="num">4</td>
+              <td class="num">0.75 / 0.792</td>
+              <td class="num">0.25 / 0.403</td>
+              <td class="num">0.50 / 0.688</td>
+              <td class="num"><strong>0.75 / 0.875</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="figure-caption" data-i18n="cm.fig2Cap"><strong>질의 유형별 보완 관계:</strong> 구어체 의역(14건)은 Rerank가 Hybrid 대비 R@1을 +15%p 끌어올렸고(0.64 → 0.79), 특약 조항(4건)에서 Dense E5 단독(0.25)이 실패한 사례를 Kiwi BM25 + Rerank 결합이 0.75 / MRR 0.875로 복구했습니다.</p>
+    </section>
+
+    <section class="article-section with-divider" aria-labelledby="s3-title">
+      <h2 id="s3-title" class="sec-h2" data-i18n="cm.s3Title">ONNX INT8 리랭커 CPU 서빙 병목 해결</h2>
+      <p class="sec-sub" data-i18n="cm.s3Desc">동일 Top-10 RRF 후보 500쌍(Ryzen AI 5 340 CPU, 1회 워밍업)에서 초기 ONNX FP32 역전 현상을 프로파일링으로 해결했습니다.</p>
+
+      <figure class="figure-card">
+        <div class="figure-surface">
+          <svg class="chart-svg" viewBox="0 0 780 230" role="img" aria-label="ONNX CPU serving latency and model footprint comparison">
+            <text x="12" y="20" font-size="11.5" font-weight="600" class="mono-svg" style="fill: var(--ink);">PANEL A · AVG WARM LATENCY (ms, 500 PAIRS · LOWER IS FASTER)</text>
+            <line x1="175" y1="36" x2="175" y2="188" style="stroke: var(--border-strong);"/>
+            <line x1="245" y1="36" x2="245" y2="188" style="stroke: var(--grid-line); stroke-dasharray: 3,3;"/>
+            <line x1="315" y1="36" x2="315" y2="188" style="stroke: var(--grid-line); stroke-dasharray: 3,3;"/>
+            <line x1="385" y1="36" x2="385" y2="188" style="stroke: var(--grid-line); stroke-dasharray: 3,3;"/>
+
+            <text x="12" y="60" font-size="11.5" class="mono-svg" style="fill: var(--ink-2);">1_torch_fp32</text>
+            <rect x="175" y="45" width="87" height="20" style="fill: var(--data-2);"/>
+            <text x="270" y="60" font-size="11.5" class="mono-svg" style="fill: var(--ink);">1235.9ms (1.00×)</text>
+
+            <text x="12" y="98" font-size="11.5" class="mono-svg" style="fill: var(--ink-2);">2_onnx_fp32_full</text>
+            <rect x="175" y="83" width="209" height="20" style="fill: var(--muted); opacity: 0.65;"/>
+            <text x="392" y="98" font-size="11" class="mono-svg" style="fill: var(--muted);">2987ms (0.41×)</text>
+
+            <text x="12" y="136" font-size="11.5" class="mono-svg" style="fill: var(--ink-2);">3_onnx_sorted_bs4</text>
+            <rect x="175" y="121" width="98" height="20" style="fill: var(--data-2); opacity: 0.72;"/>
+            <text x="281" y="136" font-size="11.5" class="mono-svg" style="fill: var(--ink-2);">1401.3ms (0.88×)</text>
+
+            <rect x="4" y="154" width="484" height="32" rx="4" style="fill: var(--accent-soft);"/>
+            <text x="12" y="174" font-size="11.5" font-weight="600" class="mono-svg" style="fill: var(--accent);">4_onnx_int8_bs4</text>
+            <rect x="175" y="160" width="61" height="20" style="fill: var(--accent);"/>
+            <text x="244" y="174" font-size="11.5" font-weight="600" class="mono-svg" style="fill: var(--accent);">865.9ms (1.43×)</text>
+
+            <text x="175" y="206" text-anchor="middle" font-size="10.5" class="mono-svg" style="fill: var(--muted);">0ms</text>
+            <text x="245" y="206" text-anchor="middle" font-size="10.5" class="mono-svg" style="fill: var(--muted);">1000ms</text>
+            <text x="315" y="206" text-anchor="middle" font-size="10.5" class="mono-svg" style="fill: var(--muted);">2000ms</text>
+            <text x="385" y="206" text-anchor="middle" font-size="10.5" class="mono-svg" style="fill: var(--muted);">3000ms</text>
+
+            <line x1="504" y1="8" x2="504" y2="215" style="stroke: var(--border);"/>
+
+            <text x="524" y="20" font-size="11.5" font-weight="600" class="mono-svg" style="fill: var(--ink);">PANEL B · MODEL SIZE &amp; PARITY</text>
+            <text x="524" y="48" font-size="11" class="mono-svg" style="fill: var(--muted);">FP32 ONNX Footprint</text>
+            <rect x="524" y="55" width="176" height="16" style="fill: var(--muted); opacity: 0.45;"/>
+            <text x="766" y="67" text-anchor="end" font-size="11" class="mono-svg" style="fill: var(--ink);">448.9 MB</text>
+
+            <text x="524" y="92" font-size="11" font-weight="600" class="mono-svg" style="fill: var(--accent);">QInt8 ORT Footprint (4.0×)</text>
+            <rect x="524" y="99" width="44" height="16" style="fill: var(--accent);"/>
+            <text x="578" y="111" font-size="11.5" font-weight="600" class="mono-svg" style="fill: var(--accent);">112.7 MB</text>
+
+            <line x1="524" y1="130" x2="766" y2="130" style="stroke: var(--border);"/>
+            <text x="524" y="150" font-size="11.5" class="mono-svg" style="fill: var(--ink-2);">Recall@1:</text>
+            <text x="766" y="150" text-anchor="end" font-size="11.5" font-weight="600" class="mono-svg" style="fill: var(--accent);">0.8800 (vs 0.8600)</text>
+            <text x="524" y="170" font-size="11.5" class="mono-svg" style="fill: var(--ink-2);">MRR@10:</text>
+            <text x="766" y="170" text-anchor="end" font-size="11.5" font-weight="600" class="mono-svg" style="fill: var(--ink);">0.9129</text>
+            <text x="524" y="190" font-size="11.5" class="mono-svg" style="fill: var(--ink-2);">Top-1 Agreement:</text>
+            <text x="766" y="190" text-anchor="end" font-size="11.5" font-weight="600" class="mono-svg" style="fill: var(--ink);">98.0%</text>
+            <text x="524" y="210" font-size="11.5" class="mono-svg" style="fill: var(--ink-2);">Score Correlation:</text>
+            <text x="766" y="210" text-anchor="end" font-size="11.5" font-weight="600" class="mono-svg" style="fill: var(--ink);">0.9552</text>
+          </svg>
+        </div>
+        <figcaption class="figure-caption" data-i18n="cm.fig3Cap"><strong>실측 결과:</strong> Top-1 Agreement 98.0%, Score Corr 0.9552를 유지하면서 모델 파일 크기를 448.9 MB → 112.7 MB(4.0×)로 줄이고 PyTorch 대비 1.43× 빠른 865.91ms를 달성했습니다.</figcaption>
+      </figure>
+
+      <div class="note-line">
+        <h4 data-i18n="cm.onnxH">초기 ONNX FP32가 PyTorch보다 2.4배 느렸던 원인과 해결</h4>
+        <p data-i18n="cm.onnxP">법령 청크 길이가 46~1,800자로 편차가 커 10건 통배치(2_onnx_fp32_full) 시 최대 길이에 맞춘 패딩 연산 낭비와 그래프 미퓨전이 결합해 2,987.38ms(0.41×)까지 느려졌습니다. 이를 길이순 정렬 마이크로배칭(bs=4)으로 1,401.26ms(2.13× 단축, 로짓 상관계수 1.0000)까지 줄인 뒤, ORT 그래프 최적화와 Dynamic QInt8 양자화를 적용해 최종 865.91ms(1.43×)에 도달했습니다.</p>
+      </div>
+    </section>
+
+    <section class="article-section" aria-labelledby="s4-title">
+      <h2 id="s4-title" class="sec-h2" data-i18n="cm.s4Title">실구동 화면으로 검증한 PII 물리 삭제 및 SLM 수치 검증</h2>
+      <p class="sec-sub" data-i18n="cm.s4Desc">임대차 계약서 샘플 PDF를 Streamlit 검증 UI에서 실행해 텍스트 레이어 삭제와 SLM 응답 비교를 확인한 화면입니다.</p>
+
+      <div class="two-col">
+        <figure class="figure-card" style="margin-top: 0;">
+          <div class="figure-surface flush">
+            <button class="plate-zoom" type="button" aria-label="Zoom live redaction screenshot">
+              <img src="./assets/checkmate-redaction-live.png" alt="CheckMate v2 PyMuPDF 물리 Redaction Before/After PDF 텍스트 레이어 비교 화면">
+              <span class="plate-zoom-hint" data-i18n="common.zoomHint">원본 크기 보기</span>
+            </button>
+          </div>
+          <figcaption class="figure-caption" data-i18n="cm.fig4Cap"><strong>PyMuPDF 물리 삭제 실측:</strong> 임대인 성명·주민번호·계좌·연락처와 임대인 자택 주소를 자동 탐지·삭제(Redacted boxes: 10, PERSONAL_ADDRESS: 1)한 후에도 분석 대상 소재지(연남동 224-18 302호)는 text layer에 온전히 보존되며 잔존 PII는 0건입니다.</figcaption>
+        </figure>
+
+        <figure class="figure-card" style="margin-top: 0;">
+          <div class="figure-surface flush">
+            <button class="plate-zoom" type="button" aria-label="Zoom live template vs Ollama screenshot">
+              <img src="./assets/checkmate-llm-compare-live.png" alt="CheckMate v2 오프라인 템플릿 0.13ms 대비 로컬 Ollama exaone3.5 2.4B 수치 축약 비교 화면">
+              <span class="plate-zoom-hint" data-i18n="common.zoomHint">원본 크기 보기</span>
+            </button>
+          </div>
+          <figcaption class="figure-caption" data-i18n="cm.fig5Cap"><strong>SLM 수치 축약 탐지 사례:</strong> 동일 계약에 대해 오프라인 템플릿(0.13ms)은 합산 부채비율 92.5%를 명시한 반면, 로컬 exaone3.5:2.4b(41.65s)는 이를 누락하고 단독 전세가율 55.0%만 출력했습니다. 이 실측 버그를 근거로 생성 후 verify_advice_grounding() 검증기와 템플릿 폴백을 필수 레이어로 고정했습니다.</figcaption>
+        </figure>
+      </div>
+
+      <div class="refine-block" aria-label="CheckMate v2 limitations and refinement">
+        <div class="refine-row">
+          <div class="refine-label" data-i18n="cm.limL">01 · 한계 및 트레이드오프</div>
+          <ul class="refine-list">
+            <li data-i18n="cm.lim1"><strong>평가셋 표본 및 자기 평가 편향:</strong> 50개 질의셋(임대차 25·근로 25, 특히 <code>special_term</code> N=4)은 직접 구성한 소규모 벤치마크이므로 외부 미관측 법률 질의 전반으로 과대 일반화할 수 없습니다.</li>
+            <li data-i18n="cm.lim2"><strong>CPU 지연 &amp; 스캔 PDF 입력 경계:</strong> ONNX INT8 리랭커는 로컬 CPU 기준 평균 <code>865.91ms</code>(P95 <code>1,232.74ms</code>)로 단일 검증엔 무리가 없으나 동시 요청 환경에선 병목이 될 수 있으며, PyMuPDF 물리 삭제는 텍스트 레이어 PDF에만 동작하므로 스캔 이미지 PDF에는 OCR 좌표 연동이 필요합니다.</li>
+          </ul>
+        </div>
+        <div class="refine-row">
+          <div class="refine-label is-applied" data-i18n="cm.fixL">02 · 적용한 완화 조치</div>
+          <ul class="refine-list">
+            <li data-i18n="cm.fix1"><strong>빠른 1차 경로 &amp; 결정론적 분리:</strong> 정형·수치 조건은 <code>31.32ms</code> Hybrid RRF와 <code>0.13ms</code> 규칙 엔진·오프라인 템플릿으로 먼저 처리할 수 있게 계층을 분리하고, SLM 생성 시 <code>verify_advice_grounding()</code>으로 수치 누락(<code>92.5% → 55.0%</code>)을 차단했습니다.</li>
+            <li data-i18n="cm.fix2"><strong>단위·회귀 검증 자동화:</strong> 한국어 복합 금액 파싱·합산 비율·Redaction 유출 0건 등을 20건 결정론적 시나리오(<code>110/110</code> 체크)와 <code>pytest</code> 스위트로 고정해 수정 시 회귀를 즉시 탐지하도록 구성했습니다.</li>
+          </ul>
+        </div>
+        <div class="refine-row">
+          <div class="refine-label is-next" data-i18n="cm.nextL">03 · 후속 고도화 설계</div>
+          <ul class="refine-list">
+            <li data-i18n="cm.next1"><strong>질의 유형 기반 선택적 리랭킹 &amp; 평가셋 확장:</strong> <code>exact_term</code>·<code>numerical_condition</code>처럼 Hybrid RRF만으로 <code>R@1 0.94</code>를 기록한 질의는 리랭킹을 생략하고 구어체·특약 질의만 선별 통과시켜 평균 지연을 줄이며, 외부 질의 기반 평가셋을 확장할 계획입니다.</li>
+            <li data-i18n="cm.next2"><strong>스캔 PDF OCR 폴백 &amp; 검증기 보강:</strong> 텍스트 레이어가 비어 있는 PDF 감지 시 로컬 OCR 좌표 추출 → 이미지 마스킹 경로로 자동 분기하고, <code>verify_advice_grounding()</code>의 수치·조문 대조 규칙을 보강할 계획입니다.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="Page navigation">
+      <a class="pager-link" href="./index.html">← <span data-i18n="nav.overview">Overview</span></a>
+      <a class="pager-link" href="./systems.html"><span data-i18n="nav.systems">Agents · Voice</span> →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 문경준 (Gyeong June Mun) · m86865@naver.com</span>
+    <span data-i18n="footer.note">AI &amp; Search Systems Portfolio</span>
+  </footer>
+
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span id="lightbox-title"></span>
+        <button id="lightbox-close" class="lightbox-close" type="button" data-i18n="common.close">닫기 (ESC)</button>
+      </div>
+      <img id="lightbox-img" class="lightbox-img" src="" alt="">
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>

@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FCFCFA">
+  <title>Agents · Voice · 문경준</title>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("portfolio_vb_theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body data-title-ko="Agents · Voice · 문경준" data-title-en="Agents · Voice · Gyeong June Mun">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand-mark" href="./index.html" data-i18n="brand.name">문경준</a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <a class="nav-link" href="./index.html" data-i18n="nav.overview">Overview</a>
+        <a class="nav-link" href="./checkmate.html" data-i18n="nav.checkmate">RAG · Serving</a>
+        <a class="nav-link" href="./systems.html" aria-current="page" data-i18n="nav.systems">Agents · Voice</a>
+        <a class="nav-link" href="./research.html" data-i18n="nav.research">Research</a>
+        <a class="nav-link" href="./about.html" data-i18n="nav.about">About</a>
+      </nav>
+
+      <div class="nav-controls">
+        <button id="lang-toggle" class="ctrl-btn" type="button">EN</button>
+        <button id="theme-toggle" class="ctrl-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-shell">
+    <header class="page-header">
+      <p class="kicker" data-i18n="sys.kicker">Agents · Voice · Multimodal</p>
+      <h1 class="page-title" data-i18n="sys.title">멀티모달 비동기 · 실시간 음성 라우팅</h1>
+      <p class="page-lead" data-i18n="sys.lead">해커톤과 팀 협업에서 동시성 손실 격리와 WebSocket 상태 가드를 실제 코드 기준으로 구현한 프로젝트들입니다.</p>
+    </header>
+
+    <section class="article-section with-divider" aria-labelledby="va-title">
+      <div class="item-head">
+        <h2 id="va-title" class="sec-h2" data-i18n="sys.vaTitle">VideoAgent · KRAFTON AI R&amp;D Hackathon</h2>
+        <span class="item-meta" data-i18n="sys.vaDate">Solo Finalist · 2026.04</span>
+      </div>
+
+      <ul class="prose-points">
+        <li><strong data-i18n="common.problem">문제:</strong><span data-i18n="sys.vaP">제한 시간 900초 내에 장편 영상 20문항을 처리해야 했으며, 단일 장편 호출(기존 Google API 20분 초과 타임아웃)로는 제한 시간과 429 레이트 리밋을 견디기 어려웠습니다.</span></li>
+        <li><strong data-i18n="common.arch">구현:</strong><span data-i18n="sys.vaA">FFmpeg(720px·2fps·300s, -reset_timestamps 0) 분할과 2중 asyncio.Semaphore(5×3)·지수 백오프(4^n / 2^n), Flash-Lite Map → Pro 2단계 자기검열 Reduce 및 asyncio.Lock 증분 저장을 구축했습니다.</span></li>
+        <li><strong data-i18n="common.result">결과:</strong><span data-i18n="sys.vaO">개인 본선 진출 후 비동기 파이프라인을 분리 기록했으며, 12건의 탐색 재실행에서 190.19~666.17초(중앙값 329.36초)로 모두 900초 상한 내 완료를 확인했습니다.</span></li>
+      </ul>
+
+      <p class="meta-inline">Python · asyncio · FFmpeg · Gemini Flash-Lite / Pro</p>
+      <div class="inline-links" style="margin-top: 0; margin-bottom: 18px;">
+        <a class="quiet-link" href="https://github.com/ansrudwns/krafton-ai-rnd-hackathon/tree/main/finals/day2/videoagent" target="_blank" rel="noreferrer">VideoAgent Code ↗</a>
+        <a class="quiet-link" href="https://github.com/ansrudwns/krafton-ai-rnd-hackathon" target="_blank" rel="noreferrer">Full Archive ↗</a>
+      </div>
+
+      <figure class="figure-card">
+        <div class="figure-surface">
+          <svg class="chart-svg" viewBox="0 0 820 212" role="img" aria-label="VideoAgent Map/Reduce async concurrency architecture with dual semaphores, self-reflection, 3-tier XML parser, and lock-protected checkpoint">
+            <defs>
+              <marker id="arr-va" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 9 5 L 0 9 z" style="fill: var(--accent);"/>
+              </marker>
+            </defs>
+
+            <text x="10" y="20" font-size="11" font-weight="600" class="mono-svg" style="fill: var(--ink);">ASYNC MAP / REDUCE + 2-TIER RATE GUARD &amp; CHECKPOINT PIPELINE</text>
+
+            <rect x="10" y="40" width="132" height="96" rx="4" style="fill: var(--svg-panel); stroke: var(--border-strong);"/>
+            <text x="76" y="64" text-anchor="middle" font-size="11" font-weight="600" class="mono-svg" style="fill: var(--ink);">Input &amp; Bias</text>
+            <text x="76" y="84" text-anchor="middle" font-size="9.8" class="mono-svg" style="fill: var(--ink-2);">20 Video + Prompt</text>
+            <text x="76" y="102" text-anchor="middle" font-size="9.5" class="mono-svg" style="fill: var(--muted);">extract_options()</text>
+            <text x="76" y="119" text-anchor="middle" font-size="9.5" class="mono-svg" style="fill: var(--muted);">MC Target Bias</text>
+
+            <line x1="142" y1="88" x2="158" y2="88" style="stroke: var(--accent); stroke-width: 1.5;" marker-end="url(#arr-va)"/>
+
+            <rect x="162" y="40" width="144" height="96" rx="4" style="fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.4;"/>
+            <text x="234" y="64" text-anchor="middle" font-size="11" font-weight="600" class="mono-svg" style="fill: var(--accent);">FFmpeg + Sem(5)</text>
+            <text x="234" y="84" text-anchor="middle" font-size="9.8" class="mono-svg" style="fill: var(--ink-2);">scale=720:-2, fps=2</text>
+            <text x="234" y="102" text-anchor="middle" font-size="9.5" class="mono-svg" style="fill: var(--ink-2);">300s · crf 28 · -an</text>
+            <text x="234" y="119" text-anchor="middle" font-size="9.5" class="mono-svg" style="fill: var(--accent);">Retry ×3 (4^n on 429)</text>
+
+            <line x1="306" y1="88" x2="322" y2="88" style="stroke: var(--accent); stroke-width: 1.5;" marker-end="url(#arr-va)"/>
+
+            <rect x="326" y="40" width="162" height="96" rx="4" style="fill: var(--data-2-soft); stroke: var(--data-2); stroke-width: 1.4;"/>
+            <text x="407" y="64" text-anchor="middle" font-size="11" font-weight="600" class="mono-svg" style="fill: var(--data-2);">Worker Map · Sem(3)</text>
+            <text x="407" y="84" text-anchor="middle" font-size="9.8" class="mono-svg" style="fill: var(--ink-2);">gemini-3.1-flash-lite</text>
+            <text x="407" y="102" text-anchor="middle" font-size="9.5" class="mono-svg" style="fill: var(--ink-2);">Pool Cap: 5 × 3 = 15</text>
+            <text x="407" y="119" text-anchor="middle" font-size="9.5" class="mono-svg" style="fill: var(--muted);">Retry ×4 (2^n) · LOW res</text>
+
+            <line x1="488" y1="88" x2="504" y2="88" style="stroke: var(--accent); stroke-width: 1.5;" marker-end="url(#arr-va)"/>
+
+            <rect x="508" y="40" width="154" height="96" rx="4" style="fill: var(--svg-panel); stroke: var(--border-strong);"/>
+            <text x="585" y="64" text-anchor="middle" font-size="11" font-weight="600" class="mono-svg" style="fill: var(--ink);">Pro Reduce (×2 Pass)</text>
+            <text x="585" y="84" text-anchor="middle" font-size="9.8" class="mono-svg" style="fill: var(--ink-2);">gemini-3.1-pro (T=0)</text>
+            <text x="585" y="102" text-anchor="middle" font-size="9.5" class="mono-svg" style="fill: var(--muted);">1) PoE  2) Self-Critique</text>
+            <text x="585" y="119" text-anchor="middle" font-size="9.5" class="mono-svg" style="fill: var(--muted);">Err Fallback → Pass 1</text>
+
+            <line x1="662" y1="88" x2="678" y2="88" style="stroke: var(--accent); stroke-width: 1.5;" marker-end="url(#arr-va)"/>
+
+            <rect x="682" y="40" width="128" height="96" rx="4" style="fill: var(--svg-panel); stroke: var(--border-strong);"/>
+            <text x="746" y="64" text-anchor="middle" font-size="11" font-weight="600" class="mono-svg" style="fill: var(--ink);">Parser + Lock</text>
+            <text x="746" y="84" text-anchor="middle" font-size="9.5" class="mono-svg" style="fill: var(--ink-2);">&lt;ANSWER&gt; → Tail → \b</text>
+            <text x="746" y="102" text-anchor="middle" font-size="9.5" class="mono-svg" style="fill: var(--muted);">asyncio.Lock Write</text>
+            <text x="746" y="119" text-anchor="middle" font-size="9.5" class="mono-svg" style="fill: var(--muted);">submission.txt</text>
+
+            <rect x="10" y="156" width="256" height="42" rx="4" style="fill: var(--svg-panel); stroke: var(--border);"/>
+            <text x="22" y="173" font-size="9.2" font-weight="600" class="mono-svg" style="fill: var(--ink);">ABSOLUTE TIMESTAMPS</text>
+            <text x="22" y="189" font-size="9.2" class="mono-svg" style="fill: var(--muted);">-reset_timestamps 0 keeps [MM:SS]</text>
+
+            <rect x="282" y="156" width="256" height="42" rx="4" style="fill: var(--svg-panel); stroke: var(--border);"/>
+            <text x="294" y="173" font-size="9.2" font-weight="600" class="mono-svg" style="fill: var(--ink);">BOUNDED TEMP STORAGE</text>
+            <text x="294" y="189" font-size="9.2" class="mono-svg" style="fill: var(--muted);">finally: unlink video*_chunk_*.mp4</text>
+
+            <rect x="554" y="156" width="256" height="42" rx="4" style="fill: var(--svg-panel); stroke: var(--border);"/>
+            <text x="566" y="173" font-size="9.2" font-weight="600" class="mono-svg" style="fill: var(--ink);">FAULT ISOLATION</text>
+            <text x="566" y="189" font-size="9.2" class="mono-svg" style="fill: var(--muted);">Max-retry fail → NO_RELEVANT_EVENTS</text>
+          </svg>
+        </div>
+        <figcaption class="figure-caption" data-i18n="sys.vaArchCap"><strong>비동기 Map/Reduce 파이프라인:</strong> 영상별 외부 풀(Semaphore 5)과 청크별 내부 풀(Semaphore 3)로 최대 동시 호출을 15건으로 제한하고, 각 단계의 실패를 지수 백오프·대체 문자열·Lock 저장으로 격리했습니다.</figcaption>
+      </figure>
+
+      <figure class="figure-card" style="margin-top: 24px;">
+        <div class="figure-surface">
+          <svg class="chart-svg" viewBox="0 0 820 340" role="img" aria-label="12 exploratory post-contest runs plotted across 4 configuration stages against the 900 second limit">
+            <text x="10" y="20" font-size="11" font-weight="600" class="mono-svg" style="fill: var(--ink);">EXPLORATORY RERUNS (N = 12) ACROSS 4 CONFIGURATION STAGES VS 900S LIMIT</text>
+
+            <!-- Legend -->
+            <circle cx="232" cy="40" r="4" style="fill: var(--data-2);"/>
+            <text x="242" y="44" font-size="10.5" class="mono-svg" style="fill: var(--ink-2);">Logged Run (s)</text>
+            <line x1="348" y1="33" x2="348" y2="47" style="stroke: var(--accent); stroke-width: 2.2;"/>
+            <text x="356" y="44" font-size="10.5" class="mono-svg" style="fill: var(--accent);">Stage Median / Mid</text>
+            <line x1="498" y1="40" x2="520" y2="40" style="stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 3,3;"/>
+            <text x="526" y="44" font-size="10.5" class="mono-svg" style="fill: var(--muted);">Overall Med 329.36s</text>
+
+            <!-- Scale: 0s at x=225 to 900s at x=765 (540px => 0.6 px/s) -->
+            <line x1="225" y1="62" x2="225" y2="298" style="stroke: var(--border-strong);"/>
+            <line x1="405" y1="62" x2="405" y2="298" style="stroke: var(--grid-line); stroke-dasharray: 3,3;"/>
+            <line x1="585" y1="62" x2="585" y2="298" style="stroke: var(--grid-line); stroke-dasharray: 3,3;"/>
+            <line x1="765" y1="62" x2="765" y2="298" style="stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 4,3;"/>
+            <!-- Overall median line: 329.36s -> x = 225 + 197.6 = 423 -->
+            <line x1="423" y1="62" x2="423" y2="298" style="stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 3,3; opacity: 0.7;"/>
+
+            <!-- Stage 1: 1fps / 640px (+temp=1) -> 190.19, 199.02, 199.88 (med 199.02s => 344) -->
+            <text x="212" y="88" text-anchor="end" font-size="10.8" font-weight="600" class="mono-svg" style="fill: var(--ink);">Stage 1 · n=3</text>
+            <text x="212" y="103" text-anchor="end" font-size="9.5" class="mono-svg" style="fill: var(--muted);">1fps / 640px</text>
+            <line x1="225" y1="90" x2="765" y2="90" style="stroke: var(--grid-line);"/>
+            <rect x="339" y="83" width="8" height="14" rx="3" style="fill: var(--data-2-soft); stroke: var(--data-2); stroke-width: 1.2;"/>
+            <circle cx="339" cy="90" r="4" style="fill: var(--data-2);"/>
+            <circle cx="344" cy="90" r="4" style="fill: var(--data-2);"/>
+            <circle cx="345" cy="90" r="4" style="fill: var(--data-2);"/>
+            <line x1="344" y1="78" x2="344" y2="102" style="stroke: var(--accent); stroke-width: 2;"/>
+            <rect x="353" y="81" width="160" height="18" rx="2" style="fill: var(--surface);"/>
+            <text x="357" y="94" font-size="10.2" class="mono-svg" style="fill: var(--ink-2);">190.19 · 199.02 · 199.88s</text>
+
+            <!-- Stage 2: 2fps / 720px -> 234.61 (366), 242.62 (371), 343.07 (431) -->
+            <text x="212" y="148" text-anchor="end" font-size="10.8" font-weight="600" class="mono-svg" style="fill: var(--ink);">Stage 2 · n=3</text>
+            <text x="212" y="163" text-anchor="end" font-size="9.5" class="mono-svg" style="fill: var(--muted);">2fps / 720px</text>
+            <line x1="225" y1="150" x2="765" y2="150" style="stroke: var(--grid-line);"/>
+            <rect x="366" y="143" width="65" height="14" rx="3" style="fill: var(--data-2-soft); stroke: var(--data-2); stroke-width: 1.2;"/>
+            <circle cx="366" cy="150" r="4" style="fill: var(--data-2);"/>
+            <circle cx="371" cy="150" r="4" style="fill: var(--data-2);"/>
+            <circle cx="431" cy="150" r="4" style="fill: var(--data-2);"/>
+            <line x1="371" y1="138" x2="371" y2="162" style="stroke: var(--accent); stroke-width: 2;"/>
+            <text x="356" y="154" text-anchor="end" font-size="10.2" class="mono-svg" style="fill: var(--ink-2);">234.61 · 242.62s</text>
+            <text x="441" y="154" font-size="10.2" class="mono-svg" style="fill: var(--ink-2);">343.07s</text>
+
+            <!-- Stage 3: +Smart Chunk + Bias + Self-Critique -> 385.92 (457), 402.87 (467), 653.67 (617), 663.07 (623); Med 528.27s (542) -->
+            <text x="212" y="208" text-anchor="end" font-size="10.8" font-weight="600" class="mono-svg" style="fill: var(--ink);">Stage 3 · n=4</text>
+            <text x="212" y="223" text-anchor="end" font-size="9.5" class="mono-svg" style="fill: var(--muted);">+Self-Critique / Bias</text>
+            <line x1="225" y1="210" x2="765" y2="210" style="stroke: var(--grid-line);"/>
+            <rect x="457" y="203" width="166" height="14" rx="3" style="fill: var(--data-2-soft); stroke: var(--data-2); stroke-width: 1.2;"/>
+            <circle cx="457" cy="210" r="4" style="fill: var(--data-2);"/>
+            <circle cx="467" cy="210" r="4" style="fill: var(--data-2);"/>
+            <circle cx="617" cy="210" r="4" style="fill: var(--data-2);"/>
+            <circle cx="623" cy="210" r="4" style="fill: var(--data-2);"/>
+            <line x1="542" y1="198" x2="542" y2="222" style="stroke: var(--accent); stroke-width: 2.2;"/>
+            <text x="542" y="191" text-anchor="middle" font-size="9.5" font-weight="600" class="mono-svg" style="fill: var(--accent);">Med 528.27s</text>
+            <text x="447" y="214" text-anchor="end" font-size="10.2" class="mono-svg" style="fill: var(--ink-2);">385.92 · 402.87s</text>
+            <text x="633" y="214" font-size="10.2" class="mono-svg" style="fill: var(--ink-2);">653.67 · 663.07s</text>
+
+            <!-- Stage 4: +Chunk Sem(3) + Worker Retry -> 315.64 (414), 666.17 (625); Mid 490.91s (520) -->
+            <text x="212" y="268" text-anchor="end" font-size="10.8" font-weight="600" class="mono-svg" style="fill: var(--ink);">Stage 4 · n=2</text>
+            <text x="212" y="283" text-anchor="end" font-size="9.5" class="mono-svg" style="fill: var(--muted);">+Chunk Sem(3) · Retry</text>
+            <line x1="225" y1="270" x2="765" y2="270" style="stroke: var(--grid-line);"/>
+            <rect x="414" y="263" width="211" height="14" rx="3" style="fill: var(--data-2-soft); stroke: var(--data-2); stroke-width: 1.2;"/>
+            <circle cx="414" cy="270" r="4" style="fill: var(--data-2);"/>
+            <circle cx="625" cy="270" r="4" style="fill: var(--data-2);"/>
+            <line x1="520" y1="258" x2="520" y2="282" style="stroke: var(--accent); stroke-width: 2.2;"/>
+            <text x="520" y="251" text-anchor="middle" font-size="9.5" font-weight="600" class="mono-svg" style="fill: var(--accent);">Mid 490.91s</text>
+            <text x="404" y="274" text-anchor="end" font-size="10.2" class="mono-svg" style="fill: var(--ink-2);">315.64s</text>
+            <text x="635" y="274" font-size="10.2" class="mono-svg" style="fill: var(--ink-2);">666.17s</text>
+
+            <!-- X Axis Labels -->
+            <text x="225" y="318" text-anchor="middle" font-size="10.5" class="mono-svg" style="fill: var(--muted);">0s</text>
+            <text x="405" y="318" text-anchor="middle" font-size="10.5" class="mono-svg" style="fill: var(--muted);">300s</text>
+            <text x="585" y="318" text-anchor="middle" font-size="10.5" class="mono-svg" style="fill: var(--muted);">600s</text>
+            <text x="765" y="318" text-anchor="end" font-size="10.5" font-weight="600" class="mono-svg" style="fill: var(--accent);">900s Limit</text>
+          </svg>
+        </div>
+        <figcaption class="figure-caption" data-i18n="sys.vaRunsCap"><strong>단계별 탐색 실행 시간(N=12):</strong> 기존 단일 장편 호출(20분 초과 타임아웃)과 달리 4단계 개선 실험의 12건 모두 190.19~666.17s(전체 중앙값 329.36s)로 900s 상한 내 완료를 기록했습니다. Stage 3~4는 스마트 청킹과 Pro 자기검열 패스가 추가되며 실행 폭이 넓어졌습니다.</figcaption>
+      </figure>
+
+      <div class="table-wrap" style="margin-top: 26px;">
+        <table class="clean-table">
+          <thead>
+            <tr>
+              <th data-i18n="sys.vaTh1">설계 요소</th>
+              <th data-i18n="sys.vaTh2">구현 파라미터 (실코드)</th>
+              <th data-i18n="sys.vaTh3">설계 근거 및 트레이드오프</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong data-i18n="sys.vaR1K">FFmpeg 전처리 · 분할</strong></td>
+              <td class="mono">scale=720:-2, fps=2, crf 28, -an, segment_time=300, -reset_timestamps 0</td>
+              <td data-i18n="sys.vaR1V">페이로드 크기와 API 타임아웃 위험을 줄이면서 구간 간 절대 시각 [MM:SS]을 유지</td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="sys.vaR2K">2중 Semaphore · 백오프</strong></td>
+              <td class="mono">Semaphore(5) × Semaphore(3), 4^n (×3) / 2^n (×4)</td>
+              <td data-i18n="sys.vaR2V">최대 15개 동시 청크 호출로 429 폭주를 제한하고, 초과 실패 청크는 NO_RELEVANT_EVENTS로 격리</td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="sys.vaR3K">Map/Reduce · 3단 파서</strong></td>
+              <td class="mono">Flash-Lite Map → Pro ×2 (PoE + Self-Critique) → extract_answer_letter()</td>
+              <td data-i18n="sys.vaR3V">추론 단가를 낮추되 자기검열로 중복 계수 오류를 점검하고, XML 누락 시 후미·단독 대문자·1차 응답 순 폴백</td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="sys.vaR4K">Lock 저장 · 실험 경계</strong></td>
+              <td class="mono">asyncio.Lock → submission.txt, finally chunk unlink</td>
+              <td data-i18n="sys.vaR4V">비동기 완료 순서와 무관하게 중간 결과를 보존. 단, 12건 로그는 가변 설정 탐색 기록이며 통제 벤치마크가 아님</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="refine-block" aria-label="VideoAgent limitations and refinement">
+        <div class="refine-row">
+          <div class="refine-label" data-i18n="sys.vaLimL">01 · 한계 및 원인 분석</div>
+          <ul class="refine-list">
+            <li data-i18n="sys.vaLim1"><strong>결선 중단 코드 회고 (postmortem_blog.md):</strong> 업로드 <code>PROCESSING</code> 상태 폴링의 타임아웃 부재, <code>asyncio.gather()</code> 예외 시 잔여 태스크의 세마포어 점유, 429 재시도 시 동일 API 키 재사용 경로를 잠재 중단 원인으로 식별했습니다 <em>(외부 API 장애 단정과 코드상 중단 가능 경로를 분리 기록)</em>.</li>
+            <li data-i18n="sys.vaLim2"><strong>잔여 구조 한계 (P07):</strong> 300초 분할·2fps 압축 특성상 짧은 이벤트나 청크 경계 장면이 누락될 수 있고, <code>asyncio.Lock</code> 저장은 동시 쓰기 경합 방지 목적이며 강제 종료 자동 복구까지 보장하지 않습니다. 12회 재실행은 가변 설정 탐색 로그이므로 통제된 정답 평가셋이 부재합니다.</li>
+          </ul>
+        </div>
+        <div class="refine-row">
+          <div class="refine-label is-applied" data-i18n="sys.vaFixL">02 · 사후 코드 개선</div>
+          <ul class="refine-list">
+            <li data-i18n="sys.vaFix1"><strong>인라인 업로드 + 2중 세마포어:</strong> 파일 상태 폴링 대신 인라인 바이트(<code>Part.from_bytes</code>)로 전환하고 <code>Semaphore(5) × Semaphore(3)</code>(최대 15 호출)·지수 백오프(<code>4^n</code>/<code>2^n</code>)·청크 실패 시 <code>NO_RELEVANT_EVENTS</code> 격리를 적용해 12건 탐색 실행 모두 900s 내 완료를 확인했습니다.</li>
+            <li data-i18n="sys.vaFix2"><strong>리소스·결과 격리:</strong> <code>asyncio.Lock</code> 증분 저장(<code>submission.txt</code>)과 <code>finally</code> 임시 청크 즉시 삭제로 장시간 실행 중 누적 손실과 디스크 점유를 줄였습니다.</li>
+          </ul>
+        </div>
+        <div class="refine-row">
+          <div class="refine-label is-next" data-i18n="sys.vaNextL">03 · 후속 보완 설계</div>
+          <ul class="refine-list">
+            <li data-i18n="sys.vaNext1"><strong>Hard Timeout &amp; 태스크 취소 정리 (refined-after-review):</strong> 청크별 <code>asyncio.wait_for</code> 상한, <code>asyncio.gather(..., return_exceptions=True)</code>, 재시도 루프 내 동적 클라이언트 로테이션으로 좀비 태스크와 키 고착을 원천 차단하는 구조를 설계했습니다.</li>
+            <li data-i18n="sys.vaNext2"><strong>경계 손실 보완 &amp; 통제 평가셋:</strong> 300초 청크 경계에 짧은 오버랩 버퍼와 오디오/프레임 샘플링 분리를 검토하고, 공개 가능한 소규모 샘플 평가셋으로 완료 시간·답변 일관성·실패 모드 로그를 통제 측정할 계획입니다.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="article-section" aria-labelledby="aira-title">
+      <div class="item-head">
+        <h2 id="aira-title" class="sec-h2" data-i18n="sys.airaTitle">Aira Voice Companion</h2>
+        <span class="item-meta" data-i18n="sys.airaDate">Team Backend + Module PoC · 2026.01–02</span>
+      </div>
+
+      <ul class="prose-points">
+        <li><strong data-i18n="common.problem">문제:</strong><span data-i18n="sys.airaP">실시간 WebSocket 음성 대화에서 정형 명령을 매번 LLM으로 분류하는 지연과, 외부 도구 결과 주입 전 모델이 먼저 오디오를 발화해 턴이 겹치는 문제가 핵심이었습니다.</span></li>
+        <li><strong data-i18n="common.arch">구현:</strong><span data-i18n="sys.airaA">개인 PoC 레포에서 Azure STT·Gemini Tool Calling·Vision·AI Search 메모리를 독립 검증한 뒤, 팀 백엔드에 7종 규칙 분기(fast_route_intent)·4.0초 폴백 라우터·arm_live_response_gate() 상태 가드를 통합했습니다.</span></li>
+        <li><strong data-i18n="common.result">결과:</strong><span data-i18n="sys.airaO">직접 오디오 차단(2.0s/2.2s)과 후속 뉴스·교통 턴 가드(1.2s + 0.8s)를 코드로 고정했으며, 개인 PoC 레포와 팀 백엔드 포크의 기여 경계를 커밋 단위로 분리 문서화했습니다.</span></li>
+      </ul>
+
+      <p class="meta-inline">FastAPI WebSocket · Gemini Native Audio · Intent Router · Azure AI Search</p>
+      <div class="inline-links" style="margin-top: 0; margin-bottom: 18px;">
+        <a class="quiet-link" href="https://github.com/ansrudwns/aira_backend" target="_blank" rel="noreferrer">Backend Fork ↗</a>
+        <a class="quiet-link" href="https://github.com/ansrudwns/3rd_Project_Modules" target="_blank" rel="noreferrer">3rd Modules PoC ↗</a>
+      </div>
+
+      <figure class="figure-card">
+        <div class="figure-surface">
+          <svg class="chart-svg" viewBox="0 0 820 320" role="img" aria-label="Aira Voice Companion 2-zone architecture separating personal PoC modules from the integrated FastAPI WebSocket runtime">
+            <defs>
+              <marker id="arr-ai" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 9 5 L 0 9 z" style="fill: var(--ink-2);"/>
+              </marker>
+            </defs>
+
+            <!-- Zone 1: Personal Module PoCs -->
+            <rect x="10" y="14" width="238" height="292" rx="6" style="fill: none; stroke: var(--border-strong); stroke-dasharray: 4,3;"/>
+            <text x="24" y="36" font-size="10.5" font-weight="600" class="mono-svg" style="fill: var(--muted);">PERSONAL POC (3rd_Project_Modules)</text>
+
+            <rect x="24" y="52" width="210" height="50" rx="4" style="fill: var(--svg-panel); stroke: var(--border-strong);"/>
+            <text x="129" y="73" text-anchor="middle" font-size="11" font-weight="600" class="mono-svg" style="fill: var(--ink);">Azure Speech STT</text>
+            <text x="129" y="91" text-anchor="middle" font-size="9.8" class="mono-svg" style="fill: var(--muted);">Streaming Korean ASR</text>
+
+            <rect x="24" y="114" width="210" height="50" rx="4" style="fill: var(--svg-panel); stroke: var(--border-strong);"/>
+            <text x="129" y="135" text-anchor="middle" font-size="11" font-weight="600" class="mono-svg" style="fill: var(--ink);">Gemini Tool Calling</text>
+            <text x="129" y="153" text-anchor="middle" font-size="9.8" class="mono-svg" style="fill: var(--muted);">set_timer · capture_visual</text>
+
+            <rect x="24" y="176" width="210" height="50" rx="4" style="fill: var(--svg-panel); stroke: var(--border-strong);"/>
+            <text x="129" y="197" text-anchor="middle" font-size="11" font-weight="600" class="mono-svg" style="fill: var(--ink);">Vision &amp; Urgent Alert</text>
+            <text x="129" y="215" text-anchor="middle" font-size="9.8" class="mono-svg" style="fill: var(--muted);">Frame + Trigger Handlers</text>
+
+            <rect x="24" y="238" width="210" height="50" rx="4" style="fill: var(--svg-panel); stroke: var(--border-strong);"/>
+            <text x="129" y="259" text-anchor="middle" font-size="11" font-weight="600" class="mono-svg" style="fill: var(--ink);">AI Search Memory</text>
+            <text x="129" y="277" text-anchor="middle" font-size="9.8" class="mono-svg" style="fill: var(--muted);">Summary Index Retrieval</text>
+
+            <!-- Bridge arrow between zones -->
+            <line x1="248" y1="162" x2="300" y2="162" style="stroke: var(--accent); stroke-width: 1.6;" marker-end="url(#arr-ai)"/>
+            <text x="274" y="148" text-anchor="middle" font-size="9.5" font-weight="600" class="mono-svg" style="fill: var(--accent);">I/O Spec</text>
+
+            <!-- Zone 2: Integrated Team Backend Fork -->
+            <rect x="304" y="14" width="506" height="292" rx="6" style="fill: none; stroke: var(--border-strong);"/>
+            <text x="322" y="36" font-size="10.5" font-weight="600" class="mono-svg" style="fill: var(--ink);">TEAM BACKEND RUNTIME (aira_backend · FastAPI WebSocket)</text>
+
+            <!-- Turn State Guard -->
+            <rect x="322" y="72" width="142" height="186" rx="4" style="fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5;"/>
+            <text x="393" y="102" text-anchor="middle" font-size="11" font-weight="600" class="mono-svg" style="fill: var(--accent);">Turn State Guard</text>
+            <line x1="336" y1="116" x2="450" y2="116" style="stroke: var(--border);"/>
+            <text x="393" y="140" text-anchor="middle" font-size="9" class="mono-svg" style="fill: var(--ink-2);">live_response_gate()</text>
+            <text x="393" y="166" text-anchor="middle" font-size="9" class="mono-svg" style="fill: var(--ink-2);">Audio Gate: 2.0 / 2.2s</text>
+            <text x="393" y="192" text-anchor="middle" font-size="9" class="mono-svg" style="fill: var(--ink-2);">Transit: 1.2s + 0.8s</text>
+            <text x="393" y="218" text-anchor="middle" font-size="9" class="mono-svg" style="fill: var(--muted);">action_instruction</text>
+
+            <!-- Branch arrows -->
+            <path d="M 464 134 L 478 134 L 478 100 L 490 100" fill="none" style="stroke: var(--ink-2); stroke-width: 1.4;" marker-end="url(#arr-ai)"/>
+            <path d="M 464 196 L 478 196 L 478 228 L 490 228" fill="none" style="stroke: var(--ink-2); stroke-width: 1.4;" marker-end="url(#arr-ai)"/>
+
+            <!-- Upper Fast Rule Path -->
+            <rect x="494" y="54" width="154" height="92" rx="4" style="fill: var(--svg-panel); stroke: var(--data-2); stroke-width: 1.4;"/>
+            <text x="571" y="80" text-anchor="middle" font-size="11" font-weight="600" class="mono-svg" style="fill: var(--data-2);">fast_route_intent</text>
+            <text x="571" y="100" text-anchor="middle" font-size="9.8" class="mono-svg" style="fill: var(--ink-2);">7 Deterministic Rules</text>
+            <text x="571" y="118" text-anchor="middle" font-size="9.8" class="mono-svg" style="fill: var(--muted);">Bypass LLM · 5–21,600s</text>
+
+            <!-- Lower Intent Router -->
+            <rect x="494" y="176" width="154" height="106" rx="4" style="fill: var(--svg-panel); stroke: var(--border-strong);"/>
+            <text x="571" y="202" text-anchor="middle" font-size="11" font-weight="600" class="mono-svg" style="fill: var(--ink);">IntentRouter</text>
+            <text x="571" y="222" text-anchor="middle" font-size="9.8" class="mono-svg" style="fill: var(--ink-2);">AzureOpenAI (4.0s)</text>
+            <text x="571" y="240" text-anchor="middle" font-size="9.8" class="mono-svg" style="fill: var(--ink-2);">News Context Service</text>
+            <text x="571" y="258" text-anchor="middle" font-size="9.5" class="mono-svg" style="fill: var(--muted);">_fallback() Safety Net</text>
+
+            <!-- Converge to output & post-session persistence -->
+            <path d="M 648 100 L 662 100 L 662 140 L 672 140" fill="none" style="stroke: var(--ink-2); stroke-width: 1.4;" marker-end="url(#arr-ai)"/>
+            <path d="M 648 228 L 662 228 L 662 186 L 672 186" fill="none" style="stroke: var(--ink-2); stroke-width: 1.4;" marker-end="url(#arr-ai)"/>
+
+            <rect x="676" y="72" width="118" height="186" rx="4" style="fill: var(--svg-panel); stroke: var(--border-strong);"/>
+            <text x="735" y="102" text-anchor="middle" font-size="11" font-weight="600" class="mono-svg" style="fill: var(--ink);">WS Out &amp; Sync</text>
+            <line x1="688" y1="116" x2="782" y2="116" style="stroke: var(--border);"/>
+            <text x="735" y="142" text-anchor="middle" font-size="10" class="mono-svg" style="fill: var(--ink-2);">Audio Response</text>
+            <text x="735" y="168" text-anchor="middle" font-size="10" class="mono-svg" style="fill: var(--ink-2);">Module Fallback</text>
+            <text x="735" y="200" text-anchor="middle" font-size="9.8" class="mono-svg" style="fill: var(--muted);">Session Close:</text>
+            <text x="735" y="218" text-anchor="middle" font-size="9.8" class="mono-svg" style="fill: var(--muted);">Cosmos Memory</text>
+          </svg>
+        </div>
+        <figcaption class="figure-caption" data-i18n="sys.fig7Cap"><strong>듀얼 패스 &amp; 상태 가드 구조:</strong> 개인 PoC 모듈(왼쪽, 09ed2ae/b36e817)을 입출력 계약 기준으로 팀 FastAPI WebSocket 런타임(오른쪽, 0b8ae4e)에 통합했습니다. 정형 발화는 규칙 분기로 즉시 처리하고 복합 요청만 IntentRouter(4.0s 타임아웃)로 보내며, 턴 상태 가드로 오디오 충돌을 차단합니다.</figcaption>
+      </figure>
+
+      <figure class="figure-card" style="margin-top: 24px;">
+        <div class="figure-surface">
+          <svg class="chart-svg" viewBox="0 0 820 264" role="img" aria-label="Aira WebSocket audio gate and router timing windows from 0.0s to 4.0s">
+            <text x="10" y="20" font-size="11" font-weight="600" class="mono-svg" style="fill: var(--ink);">REAL-TIME TURN GATE &amp; ROUTER TIMING WINDOWS (CODE CONSTANTS)</text>
+
+            <!-- X axis scale: 0.0s at x=220 to 4.0s at x=760 (540px => 135 px/s) -->
+            <line x1="220" y1="42" x2="220" y2="232" style="stroke: var(--border-strong);"/>
+            <line x1="382" y1="42" x2="382" y2="232" style="stroke: var(--grid-line); stroke-dasharray: 3,3;"/>
+            <line x1="490" y1="42" x2="490" y2="232" style="stroke: var(--grid-line); stroke-dasharray: 3,3;"/>
+            <line x1="760" y1="42" x2="760" y2="232" style="stroke: var(--accent); stroke-width: 1.4; stroke-dasharray: 4,3;"/>
+
+            <!-- Track A: Direct Audio Gate (2.0s standard, 2.2s weather/air) -->
+            <text x="208" y="66" text-anchor="end" font-size="10.5" font-weight="600" class="mono-svg" style="fill: var(--ink);">Direct Audio Gate</text>
+            <text x="208" y="80" text-anchor="end" font-size="9.2" class="mono-svg" style="fill: var(--muted);">arm_live_response_gate</text>
+            <rect x="220" y="52" width="270" height="32" rx="4" style="fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.4;"/>
+            <text x="355" y="72" text-anchor="middle" font-size="10.2" font-weight="600" class="mono-svg" style="fill: var(--accent);">block_direct_audio_until (2.0s)</text>
+            <rect x="490" y="52" width="27" height="32" rx="3" style="fill: var(--accent-soft); stroke: var(--accent); stroke-dasharray: 3,2;"/>
+            <text x="526" y="72" font-size="9.8" class="mono-svg" style="fill: var(--ink-2);">2.2s if weather / air_quality</text>
+
+            <!-- Track B: Fast Intent Bypass -->
+            <text x="208" y="114" text-anchor="end" font-size="10.5" font-weight="600" class="mono-svg" style="fill: var(--ink);">Fast Rule Bypass</text>
+            <text x="208" y="128" text-anchor="end" font-size="9.2" class="mono-svg" style="fill: var(--muted);">fast_route_intent()</text>
+            <rect x="220" y="100" width="112" height="32" rx="4" style="fill: var(--data-2-soft); stroke: var(--data-2); stroke-width: 1.4;"/>
+            <text x="276" y="120" text-anchor="middle" font-size="10" font-weight="600" class="mono-svg" style="fill: var(--data-2);">Regex · No LLM</text>
+            <text x="342" y="120" font-size="9.8" class="mono-svg" style="fill: var(--ink-2);">timer (5–21,600s), cancel, air, weather, dining, news, subway</text>
+
+            <!-- Track C: IntentRouter Timeout + Fallback -->
+            <text x="208" y="162" text-anchor="end" font-size="10.5" font-weight="600" class="mono-svg" style="fill: var(--ink);">LLM Classifier Pool</text>
+            <text x="208" y="176" text-anchor="end" font-size="9.2" class="mono-svg" style="fill: var(--muted);">IntentRouter</text>
+            <rect x="220" y="148" width="540" height="32" rx="4" style="fill: var(--svg-panel); stroke: var(--border-strong);"/>
+            <text x="490" y="168" text-anchor="middle" font-size="10" class="mono-svg" style="fill: var(--ink-2);">AzureOpenAI (timeout=4.0s) + _extract_timer_seconds() → _fallback()</text>
+
+            <!-- Track D: Transit & Post-Context Gate -->
+            <text x="208" y="210" text-anchor="end" font-size="10.5" font-weight="600" class="mono-svg" style="fill: var(--ink);">Transit / Context</text>
+            <text x="208" y="224" text-anchor="end" font-size="9.2" class="mono-svg" style="fill: var(--muted);">extend_post_context</text>
+            <rect x="220" y="196" width="162" height="32" rx="4" style="fill: var(--data-2-soft); stroke: var(--data-2); stroke-width: 1.4;"/>
+            <text x="301" y="216" text-anchor="middle" font-size="9.8" font-weight="600" class="mono-svg" style="fill: var(--data-2);">transit_gate (1.2s)</text>
+            <rect x="382" y="196" width="108" height="32" rx="4" style="fill: var(--accent-soft); stroke: var(--accent); stroke-dasharray: 3,2;"/>
+            <text x="436" y="216" text-anchor="middle" font-size="9.8" class="mono-svg" style="fill: var(--accent);">extend (+0.8s)</text>
+            <text x="500" y="216" font-size="9.8" class="mono-svg" style="fill: var(--ink-2);">Holds turn until context brief injects</text>
+
+            <!-- Bottom Axis -->
+            <text x="220" y="250" text-anchor="middle" font-size="10.2" class="mono-svg" style="fill: var(--muted);">0.0s</text>
+            <text x="382" y="250" text-anchor="middle" font-size="10.2" class="mono-svg" style="fill: var(--muted);">1.2s</text>
+            <text x="490" y="250" text-anchor="middle" font-size="10.2" class="mono-svg" style="fill: var(--muted);">2.0s</text>
+            <text x="760" y="250" text-anchor="end" font-size="10.2" font-weight="600" class="mono-svg" style="fill: var(--accent);">4.0s Timeout</text>
+          </svg>
+        </div>
+        <figcaption class="figure-caption" data-i18n="sys.airaTimeCap"><strong>턴 가드 &amp; 타임아웃 윈도우:</strong> WsOrchestratorService는 도구 실행 직후 2.0s(날씨·미세먼지 2.2s) 동안 모델의 직접 음성 선행 발화를 차단하고, 교통·후속 컨텍스트는 1.2s + 0.8s 윈도우로 응답 순서를 보장합니다.</figcaption>
+      </figure>
+
+      <div class="table-wrap" style="margin-top: 26px;">
+        <table class="clean-table">
+          <thead>
+            <tr>
+              <th data-i18n="sys.airaTh1">모듈 / 파일</th>
+              <th data-i18n="sys.airaTh2">검증된 동작 및 코드 기준</th>
+              <th data-i18n="sys.airaTh3">기여 경계 및 한계</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">fast_intent_router.py</td>
+              <td data-i18n="sys.airaR1V">fast_route_intent() 정규식·키워드 7종 분기 (timer_cancel, timer 5~21,600s, 미세먼지·날씨·식당·뉴스·지하철 경로)</td>
+              <td data-i18n="sys.airaR1K">정형 발화에서 LLM 호출 왕복을 생략하고 즉시 도구 라우트로 전달</td>
+            </tr>
+            <tr>
+              <td class="mono">ws_orchestrator_service.py</td>
+              <td data-i18n="sys.airaR2V">arm_live_response_gate()(2.0s / env 2.2s), transit_turn_gate(1.2s), extend_post_context_gate(+0.8s), build_action_instruction()</td>
+              <td data-i18n="sys.airaR2K">도구 결과 주입 전 네이티브 오디오 선행 발화로 턴이 겹치는 race condition 방지</td>
+            </tr>
+            <tr>
+              <td class="mono">intent_router.py · news_context_service.py</td>
+              <td data-i18n="sys.airaR3V">AzureOpenAI(timeout=4.0) + _fallback(); 뉴스 extract_topic(), is_detail_query(), is_followup_query() (2~3문장 브리핑 지시)</td>
+              <td data-i18n="sys.airaR3K">분류 지연 시 세션 중단을 막고, 뉴스 상세·후속 질의 맥락을 단일 턴 지시문에 반영</td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="sys.airaR4K">기여 분리 및 평가 경계</strong></td>
+              <td class="mono">aira_backend (0b8ae4e) · 3rd_Project_Modules (09ed2ae, b36e817)</td>
+              <td data-i18n="sys.airaR4V">4인 팀 백엔드 내 담당 영역과 개인 PoC를 분리 검증. 종단 지연 시간에 대한 별도 정량 A/B 벤치마크는 미측정</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="refine-block" aria-label="Aira limitations and refinement">
+        <div class="refine-row">
+          <div class="refine-label" data-i18n="sys.airaLimL">01 · 식별된 운영 한계</div>
+          <ul class="refine-list">
+            <li data-i18n="sys.airaLim1"><strong>실시간 도착정보·집정보 누락 경로 (AIRA_FIX_PLAN.md):</strong> 경로(TMAP/ODSay)와 ETA(<code>realtimeStationArrival</code>)가 분리된 구조에서 도착 질의 분류 실패(<code>is_arrival_eta_query</code>), 역명 추출 누락, ENV 키 충돌(<code>SEOUL_API_KEY</code> vs <code>Seoul_API</code>), 네트워크 실패(<code>WinError 10061</code>), Cosmos DB 미연결(<code>container is None</code>) 시 무음 누락 경로를 식별했습니다.</li>
+            <li data-i18n="sys.airaLim2"><strong>고정 타이머 &amp; 정량 검증 한계 (P06):</strong> <code>2.0s / 2.2s / 1.2s + 0.8s</code> 고정 차단 창은 네트워크 편차에 따라 불필요한 대기나 조기 해제가 발생할 수 있으며, 전 구간 종단 지연(E2E latency)이나 도구 호출 성공률의 통제 A/B 수치는 미측정 상태입니다.</li>
+          </ul>
+        </div>
+        <div class="refine-row">
+          <div class="refine-label is-applied" data-i18n="sys.airaFixL">02 · 적용한 런타임 가드</div>
+          <ul class="refine-list">
+            <li data-i18n="sys.airaFix1"><strong>규칙 우회 &amp; 4.0s 안전망 (0b8ae4e):</strong> <code>fast_route_intent()</code> 7종 정형 분기와 <code>IntentRouter(timeout=4.0s)</code> + <code>_fallback()</code>을 연결해 분류 지연 시 음성 세션이 끊기지 않도록 구성했습니다.</li>
+            <li data-i18n="sys.airaFix2"><strong>선행 발화·후속 문맥 제어:</strong> <code>arm_live_response_gate()</code>와 <code>NewsContextService</code>(<code>extract_topic</code>, <code>is_detail_query</code>, <code>is_followup_query</code>)로 도구 결과 주입 전 오디오 충돌과 뉴스 후속 질문 문맥 유실을 억제했습니다.</li>
+          </ul>
+        </div>
+        <div class="refine-row">
+          <div class="refine-label is-next" data-i18n="sys.airaNextL">03 · 4단계 개선 계획</div>
+          <ul class="refine-list">
+            <li data-i18n="sys.airaNext1"><strong>Fail-Closed &amp; 역명 우선순위 (AIRA_FIX_PLAN.md):</strong> <code>발화 역명 &gt; 출발역 &gt; 근처역</code> 순으로 조회를 통일하고, API 실패 시 명시적 안내 문구와 <code>row 수·선택 역명·ETA</code> 진단 로그, 집정보 추출 실패 시 1회 확인 질문·DB 미연결 시 세션 임시 반영 + 경고 로그, <code>SEOUL_API_KEY</code> 단일화 및 각 5종 회귀 테스트를 계획했습니다.</li>
+            <li data-i18n="sys.airaNext2"><strong>이벤트 기반 턴 동기화 전환:</strong> 고정 초 단위 차단 창을 도구 완료 시그널(<code>asyncio.Event</code>) 기반 게이트로 전환하고, 단계별(STT → Router → Tool → Audio) 지연 계측 로그를 수집해 실제 단축 폭을 정량 검증할 계획입니다.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="Page navigation">
+      <a class="pager-link" href="./checkmate.html">← <span data-i18n="nav.checkmate">RAG · Serving</span></a>
+      <a class="pager-link" href="./research.html"><span data-i18n="nav.research">Research</span> →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 문경준 (Gyeong June Mun) · m86865@naver.com</span>
+    <span data-i18n="footer.note">AI &amp; Search Systems Portfolio</span>
+  </footer>
+
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span id="lightbox-title"></span>
+        <button id="lightbox-close" class="lightbox-close" type="button" data-i18n="common.close">닫기 (ESC)</button>
+      </div>
+      <img id="lightbox-img" class="lightbox-img" src="" alt="">
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>

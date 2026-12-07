@@ -1,955 +1,130 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="dark">
+<html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="AI의 실패 조건과 검증 방법부터 설계하는 문경준의 포트폴리오입니다. 이상 탐지, RAG, 음성 에이전트와 실제 서비스 운영 경험을 담았습니다.">
-  <meta name="author" content="문경준 (Gyeong June Mun)">
-  <meta name="theme-color" content="#101114">
-  <link rel="canonical" href="https://ansrudwns.github.io/portfolio/">
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="문경준 | AI Engineer Portfolio">
-  <meta property="og:description" content="문제 구조화부터 기술 선택, 검증과 운영까지 연결하는 AI Engineer의 프로젝트 기록입니다.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://ansrudwns.github.io/portfolio/">
-  <meta property="og:image" content="https://ansrudwns.github.io/portfolio/assets/profile/gyeongjun-profile.jpg">
-  <meta property="og:locale" content="ko_KR">
-  <meta property="og:locale:alternate" content="en_US">
-
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="문경준 | AI Engineer Portfolio">
-  <meta name="twitter:description" content="문제 구조화부터 기술 선택, 검증과 운영까지 연결하는 AI Engineer의 프로젝트 기록입니다.">
-  <meta name="twitter:image" content="https://ansrudwns.github.io/portfolio/assets/profile/gyeongjun-profile.jpg">
-
-  <title>문경준 | AI Engineer Portfolio</title>
-
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101114'/%3E%3Ctext x='50%25' y='52%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-size='38' font-weight='700' fill='%2354d18a'%3EM%3C/text%3E%3C/svg%3E">
-
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="preconnect" href="https://unpkg.com" crossorigin>
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
-  <link rel="stylesheet" href="style.css?v=29">
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
-  <script src="script.js?v=31" defer></script>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "문경준",
-    "alternateName": "Gyeong June Mun",
-    "jobTitle": "AI Engineer",
-    "url": "https://ansrudwns.github.io/portfolio/",
-    "image": "https://ansrudwns.github.io/portfolio/assets/profile/gyeongjun-profile.jpg",
-    "email": "mailto:m86865@naver.com",
-    "knowsAbout": ["Computer Vision", "RAG", "LLMOps", "Anomaly Detection", "Azure AI", "FastAPI"],
-    "alumniOf": [
-      { "@type": "CollegeOrUniversity", "name": "Chonnam National University" },
-      { "@type": "EducationalOrganization", "name": "Microsoft AI School" }
-    ],
-    "sameAs": [
-      "https://github.com/ansrudwns",
-      "https://www.linkedin.com/in/gyeong-june-mun-4bb9b6387",
-      "https://m86865.tistory.com/"
-    ]
-  }
+  <meta name="theme-color" content="#FCFCFA">
+  <title>문경준 · AI Systems Engineer</title>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("portfolio_vb_theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (_) {}
+    })();
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable.css">
+  <link rel="stylesheet" href="./style.css">
 </head>
-<body>
-  <a class="skip-link" href="#top" data-i18n="a11y.skip">본문으로 건너뛰기</a>
+<body data-title-ko="문경준 · AI Systems Engineer" data-title-en="Gyeong June Mun · AI Systems Engineer">
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <header class="site-header">
-    <a class="brand" href="#top" aria-label="홈으로 이동">
-      <span class="brand-name">문경준</span>
-    </a>
-    <nav id="primary-nav" class="nav" aria-label="주요 메뉴">
-      <a href="#experience" data-i18n="nav.experience">Experience</a>
-      <a href="#projects" data-i18n="nav.projects">Projects</a>
-      <a href="#collaboration" data-i18n="nav.collaboration">Collaboration</a>
-      <a href="#contact" data-i18n="nav.contact">Contact</a>
-    </nav>
-    <div class="header-controls">
-      <button type="button" class="icon-button" data-lang-toggle aria-label="View in English">EN</button>
-      <button type="button" class="icon-button" data-theme-toggle aria-pressed="false" aria-label="라이트 모드로 전환">
-        <i data-lucide="moon"></i>
-      </button>
-      <button type="button" class="icon-button nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="메뉴 열기">
-        <i data-lucide="menu"></i>
-      </button>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand-mark" href="./index.html" data-i18n="brand.name">문경준</a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <a class="nav-link" href="./index.html" aria-current="page" data-i18n="nav.overview">Overview</a>
+        <a class="nav-link" href="./checkmate.html" data-i18n="nav.checkmate">RAG · Serving</a>
+        <a class="nav-link" href="./systems.html" data-i18n="nav.systems">Agents · Voice</a>
+        <a class="nav-link" href="./research.html" data-i18n="nav.research">Research</a>
+        <a class="nav-link" href="./about.html" data-i18n="nav.about">About</a>
+      </nav>
+
+      <div class="nav-controls">
+        <button id="lang-toggle" class="ctrl-btn" type="button">EN</button>
+        <button id="theme-toggle" class="ctrl-btn" type="button">Dark</button>
+      </div>
     </div>
   </header>
 
-  <main id="top" data-circuit-main>
-    <span class="circuit-signal" aria-hidden="true"></span>
+  <main id="main-content" class="page-shell">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow" data-i18n="hero.eyebrow">Problem Framing · AI Engineering · Validation</p>
-        <h1 id="hero-title">문경준</h1>
-        <p class="hero-subtitle" data-i18n="hero.subtitle">Portfolio</p>
-        <p class="hero-text" data-i18n="hero.text">
-          문제를 구조화하고, 필요한 AI를 구현하며, 결과를 검증합니다. 지반 위험 탐지, 계약 RAG, 음성 에이전트, AI R&amp;D 파이프라인을 만들며 데이터·모델·사람의 판단을 연결해 왔습니다.
-        </p>
-        <div class="hero-actions">
-          <a class="button primary" href="#projects">
-            <i data-lucide="layout-grid"></i>
-            <span data-i18n="hero.viewProjects">프로젝트 보기</span>
-          </a>
-          <a class="button secondary" href="https://github.com/ansrudwns" target="_blank" rel="noreferrer">
-            <i data-lucide="github"></i>
-            GitHub
-          </a>
-          <a class="button secondary" href="https://www.linkedin.com/in/gyeong-june-mun-4bb9b6387" target="_blank" rel="noreferrer">
-            <i data-lucide="linkedin"></i>
-            LinkedIn
-          </a>
-        </div>
-      </div>
-      <div class="hero-core" data-circuit-node data-stage="00 · INPUT" aria-hidden="true">
-        <span class="hero-core-orbit"></span>
-        <span class="hero-core-mark">AI</span>
-        <small>EXECUTION</small>
-      </div>
-      <aside class="hero-panel" aria-label="포트폴리오 요약">
-        <div class="profile-summary">
-          <img src="assets/profile/gyeongjun-profile.jpg" alt="문경준 프로필 사진" loading="eager" decoding="async">
-          <span>
-            <strong>Gyeong June Mun</strong>
-            <small data-i18n="panel.portfolio">Portfolio</small>
-          </span>
-        </div>
-        <div>
-          <span class="metric">전남대학교</span>
-          <span class="metric-label">
-            <span data-i18n="panel.univDept">에너지자원공학과</span>
-            <span data-i18n="panel.gpa">주전공 GPA 3.98 / 4.5</span>
-            <span>2019.03 - 2026.02</span>
-          </span>
-        </div>
-        <div>
-          <span class="metric">Microsoft AI School</span>
-          <span class="metric-label">
-            <span>Microsoft</span>
-            <span>Azure AI · RAG/LLMOps</span>
-            <span>2025.09 - 2026.02</span>
-          </span>
-        </div>
-        <div>
-          <span class="metric">SSAFY</span>
-          <span class="metric-label">
-            <span data-i18n="panel.ssafyDesc">삼성 청년 SW 아카데미 · 16기</span>
-            <span>2026.07 ~ (진행 중)</span>
-          </span>
-        </div>
-      </aside>
-    </section>
-
-    <section id="skills" class="section" aria-labelledby="skills-title">
-      <div class="section-heading" data-circuit-node data-stage="01 · FRAME">
-        <p class="section-kicker" data-i18n="skills.kicker">Core Skills</p>
-        <h2 id="skills-title" data-i18n="skills.title">핵심 역량 — 기획 · 구현 · 운영</h2>
-      </div>
-      <div class="capability-grid">
-        <article class="capability-card">
-          <i data-lucide="compass"></i>
-          <h3 data-i18n="skills.aiTitle">AX 기획</h3>
-          <p data-i18n="skills.aiDesc">사용자 문제를 입력·판정·검증·운영 단계로 구조화합니다. CheckMate에서는 PM 겸 백엔드 담당으로 분석 흐름과 역할 경계를 정리했습니다.</p>
-        </article>
-        <article class="capability-card">
-          <i data-lucide="brain-circuit"></i>
-          <h3 data-i18n="skills.beTitle">AI 구현</h3>
-          <p data-i18n="skills.beDesc">YOLO·모션 결합, IF·LOF·OCSVM 비교, Azure RAG, 음성 도구·메모리 모듈처럼 문제에 맞는 AI 구조를 직접 구현합니다.</p>
-        </article>
-        <article class="capability-card">
-          <i data-lucide="cloud"></i>
-          <h3 data-i18n="skills.cloudTitle">Cloud / 운영</h3>
-          <p data-i18n="skills.cloudDesc">Azure OpenAI·AI Search·Document Intelligence 연동과 GitHub Actions 워크플로우를 구현했습니다. AWS는 아키텍처·Bedrock 교육 범위에서 확장 중입니다.</p>
-        </article>
+      <p class="kicker" data-i18n="idx.kicker">문경준 · AI Systems Engineer</p>
+      <h1 id="hero-title" class="hero-title" data-i18n="idx.title">AI 시스템의 병목을<br>측정하고 개선합니다.</h1>
+      <p class="hero-summary" data-i18n="idx.summary">법률 하이브리드 RAG와 ONNX INT8 CPU 추론 최적화(CheckMate v2), 비동기 멀티모달·실시간 음성 파이프라인, 지반 시계열 이상탐지 프로젝트를 기록했습니다.</p>
+      <div class="inline-links">
+        <a class="btn-primary" href="./checkmate.html" data-i18n="idx.ctaPrimary">CheckMate v2 보기 →</a>
+        <a class="quiet-link" href="./about.html" data-i18n="idx.ctaSecondary">이력 · 연락처</a>
+        <a class="quiet-link" href="https://github.com/ansrudwns" target="_blank" rel="noreferrer">GitHub ↗</a>
       </div>
     </section>
 
-    <section id="experience" class="section" aria-labelledby="experience-title">
-      <div class="section-heading" data-circuit-node data-stage="02 · RESEARCH">
-        <p class="section-kicker" data-i18n="exp.kicker">Experience</p>
-        <h2 id="experience-title" data-i18n="exp.title">연구 경험</h2>
+    <section class="metrics-strip" aria-label="Key Benchmarks">
+      <div class="metric-item">
+        <span class="metric-num accent">0.40 → 0.88</span>
+        <span class="metric-label" data-i18n="idx.l1Label">법률 조문 검색 Recall@1</span>
+        <span class="metric-sub" data-i18n="idx.l1Sub">50개 질의 · MRR@10 0.9125</span>
       </div>
-      <div class="experience-list">
-        <article class="experience-item">
-          <div>
-            <span class="type" data-i18n="exp.role">학부연구생 · Research Assistant · 2024.11 - 2025.07</span>
-            <h3 data-i18n="exp.lab">암석역학 및 지하공간 연구실</h3>
-          </div>
-          <div>
-            <p data-i18n="exp.labDesc">암반 사면과 터널 시공 현장의 위험 구간을 데이터로 탐지하는 연구를 수행했습니다.</p>
-          </div>
-          <div class="research-topic-grid">
-              <article class="research-topic-card">
-                <div class="research-topic-body">
-                  <span class="type" data-i18n="exp.rockType">Computer Vision</span>
-                  <h4 data-i18n="exp.rockTitle">CCTV 기반 낙석 탐지</h4>
-                  <p data-i18n="exp.rockSummary">YOLOv8 객체 탐지와 프레임 차분 기반 움직임 검출을 결합해 낙석 후보를 필터링하는 연구 프로토타입을 구현했습니다.</p>
-                  <ul class="project-points">
-                    <li data-i18n="exp.rockP1">역할: 학습 실험, 추론 파이프라인, MotionDetector 결합, 조정용 GUI 구현</li>
-                    <li data-i18n="exp.rockP2">선택: YOLO 단독 오탐을 실제 움직임 신호로 한 번 더 필터링</li>
-                    <li data-i18n="exp.rockP3">검증: 학습 조건과 임계값에 따른 precision·recall 변화 확인</li>
-                  </ul>
-                  <details class="project-detail">
-                    <summary data-i18n="common.details">상세 내용</summary>
-                    <div class="detail-content">
-                      <figure class="detail-figure">
-                        <img src="assets/research/rockfall-detection-preview.jpg" alt="YOLOv8 기반 낙석 탐지 결과" loading="lazy" decoding="async">
-                        <figcaption data-i18n="exp.rockCap">YOLOv8와 움직임 검출을 결합한 낙석 후보 탐지 결과</figcaption>
-                      </figure>
-                      <div class="detail-block">
-                        <strong data-i18n="exp.rockRoleH">담당 역할</strong>
-                        <p data-i18n="exp.rockRole">현장 영상용 데이터셋 구성과 YOLOv8 학습 실험, 영상 추론, OpenCV 움직임 검출 결합, 결과 확인용 GUI까지 연구 프로토타입 전 과정을 구현했습니다.</p>
-                      </div>
-                      <div class="detail-block">
-                        <strong data-i18n="exp.rockProblemH">문제 정의</strong>
-                        <p data-i18n="exp.rockProblem">작고 빠른 낙석, 조명 변화, 배경 흔들림이 오탐을 만들었습니다. YOLOv8 후보 영역과 프레임 차분 움직임 영역이 겹치는 경우만 최종 후보로 남겼습니다.</p>
-                      </div>
-                      <div class="detail-block">
-                        <strong data-i18n="exp.rockImplH">해결 방식</strong>
-                        <p data-i18n="exp.rockImpl">영상 프레임을 순차 처리하면서 YOLOv8로 암석 후보 박스를 만들고, OpenCV 기반 MotionDetector로 움직임 박스를 계산했습니다. 두 박스가 IoU/IoM 기준을 만족하는 경우만 최종 낙석 후보로 남기고, GUI에서 confidence, iou threshold, 타일 크기, step, 표시 방식(box/dot/none)을 조정할 수 있도록 구성했습니다.</p>
-                      </div>
-                      <div class="detail-block">
-                        <strong data-i18n="exp.rockFlowH">처리 파이프라인</strong>
-                        <div class="architecture-map" aria-label="낙석 탐지 처리 파이프라인">
-                          <div class="architecture-map-head">
-                            <span>EXECUTION PATH</span>
-                            <code>video_gui.py → process_video()</code>
-                          </div>
-                          <div class="architecture-track architecture-track--rock">
-                            <section class="architecture-node">
-                              <small>01 · CONTROL</small>
-                              <h5 data-i18n="flow.rock.control">GUI 설정과 영상 입력</h5>
-                              <ul><li>model · confidence</li><li>tile size · step</li><li>box · dot · none</li></ul>
-                            </section>
-                            <section class="architecture-node">
-                              <small>02 · PREPROCESS</small>
-                              <h5 data-i18n="flow.rock.preprocess">프레임 전처리</h5>
-                              <ul><li data-i18n="flow.rock.sr">선택적 EDSR ×2</li><li data-i18n="flow.rock.tile">전체 프레임 또는 타일 순회</li></ul>
-                            </section>
-                            <section class="architecture-node architecture-node--cluster">
-                              <small>03 · DUAL SIGNAL</small>
-                              <h5 data-i18n="flow.rock.dual">두 신호를 독립 계산</h5>
-                              <div class="architecture-lanes">
-                                <div><b>YOLOv8</b><span data-i18n="flow.rock.yolo">암석 클래스 후보 박스</span></div>
-                                <div><b>MotionDetector</b><span data-i18n="flow.rock.motion">회색조·블러·프레임 차·팽창·세로 윤곽</span></div>
-                              </div>
-                            </section>
-                            <section class="architecture-node architecture-node--gate">
-                              <small>04 · OVERLAP GATE</small>
-                              <h5 data-i18n="flow.rock.gate">교차 후보만 통과</h5>
-                              <ul><li>IoU &gt; 0.4</li><li>intersection / motion &gt; 0.5</li></ul>
-                            </section>
-                            <section class="architecture-node architecture-node--output">
-                              <small>05 · OUTPUT</small>
-                              <h5 data-i18n="flow.rock.render">표시·경고·영상 저장</h5>
-                              <ul><li data-i18n="flow.rock.display">박스·중심점·표시 없음</li><li data-i18n="flow.rock.video">타임스탬프 MP4</li></ul>
-                            </section>
-                          </div>
-                          <p class="architecture-source"><span>SOURCE</span><code>src/video_gui.py</code><code>src/motion_detector.py</code><code>src/yolov8_motion_detection.py</code></p>
-                        </div>
-                        <p data-i18n="exp.rockFlow">GUI에서 받은 조건으로 프레임을 순회합니다. YOLO 후보와 프레임 차분 기반 움직임 후보가 겹칠 때만 낙석으로 남기고, 선택한 표시 방식으로 결과 영상을 저장합니다.</p>
-                      </div>
-                      <div class="detail-block">
-                        <strong data-i18n="exp.rockDecisionH">기술 선택</strong>
-                        <p data-i18n="exp.rockDecision">YOLOv8로 학습과 추론 실험을 반복했습니다. 프레임 차분을 결합해 복잡한 추적 모델 없이 정적 오탐을 걸러냈습니다. 카메라 흔들림에는 취약했습니다.</p>
-                        <div class="decision-comparison">
-                          <span class="decision-comparison-badge">DECISION LOG</span>
-                          <div class="decision-comparison-summary">
-                            <article><small data-i18n="decision.context">CONTEXT · 당시 조건</small><strong data-i18n="exp.rockLogContext">YOLOv8가 암석 후보를 찾더라도 조명 변화와 정적인 배경 물체가 오탐으로 남았습니다.</strong></article>
-                            <article><small data-i18n="decision.chosen">CHOSEN · 선택한 기술</small><strong data-i18n="exp.rockLogChosen">YOLOv8 후보 영역과 OpenCV 프레임 차분 움직임 영역이 겹칠 때만 최종 낙석 후보로 남겼습니다.</strong></article>
-                            <article><small data-i18n="decision.rationale">RATIONALE · 선택 근거</small><strong data-i18n="exp.rockLogRationale">학습 기반 탐지와 실제 움직임 신호를 결합하면서 별도의 복잡한 추적 모델 없이 기존 영상 처리 흐름에 넣을 수 있었습니다.</strong></article>
-                          </div>
-                          <div class="decision-comparison-notes">
-                            <p><span data-i18n="decision.tradeoffs">TRADE-OFFS · 대안별 장단점</span><strong data-i18n="exp.rockLogTradeoffs">객체 추적은 프레임 간 이동을 이어 볼 수 있지만 추적 실패와 추가 튜닝을 관리해야 합니다. Optical Flow는 세밀한 움직임을 볼 수 있지만 카메라 흔들림과 연산량에 민감합니다.</strong></p>
-                            <p><span data-i18n="decision.revisit">REVISIT · 현재의 선택</span><strong data-i18n="exp.rockLogRevisit">현재 보완 우선순위는 카메라 흔들림 보정입니다. 프레임 차분을 기준선으로 두고 경량 추적 모델과 같은 조건에서 비교할 수 있습니다.</strong></p>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="detail-block">
-                        <strong data-i18n="exp.rockExpH">실험 방향</strong>
-                        <p data-i18n="exp.rockExp">이미지 크기, batch size, learning rate 조합을 바꿔 학습했습니다. Recall 중심 설정은 작은 낙석 누락을 줄였습니다. Precision 중심 설정은 오탐을 줄였습니다.</p>
-                      </div>
-                      <p class="detail-evidence" data-i18n="exp.rockEvidence">구현 기록: YOLOv8·MotionDetector 코드, IoU/IoM fusion, GUI 기반 영상 처리 흐름.</p>
-                    </div>
-                  </details>
-                  <a class="button small primary detail-link" href="https://github.com/ansrudwns/rockfall-detection-yolov8" target="_blank" rel="noreferrer">
-                    <i data-lucide="github"></i>
-                    Rockfall GitHub
-                  </a>
-                </div>
-              </article>
-              <article class="research-topic-card">
-                <div class="research-topic-body">
-                  <span class="type" data-i18n="exp.mwdType">Anomaly Detection</span>
-                  <h4 data-i18n="exp.mwdTitle">터널 MWD 이상 탐지</h4>
-                  <p data-i18n="exp.mwdSummary">터널 시공 현장의 MWD 신호와 RMR 변화 데이터를 연결해 지반 위험 구간을 추정하고 비지도 이상 탐지 모델을 비교했습니다.</p>
-                  <ul class="project-points">
-                    <li data-i18n="exp.mwdP1">역할: 현장 데이터 정렬·전처리, 3개 모델 실험, GUI·평가 파이프라인 구현</li>
-                    <li data-i18n="exp.mwdP2">선택: 현장에서 판정한 위험 구간 데이터가 부족해 비지도 이상 탐지 모델을 비교</li>
-                    <li data-i18n="exp.mwdP3">검증: RMR 저하 구간을 대체 기준으로 두고 0.5m depth-bin 평가</li>
-                  </ul>
-                  <details class="project-detail">
-                    <summary data-i18n="common.details">상세 내용</summary>
-                    <div class="detail-content">
-                      <figure class="detail-figure wide">
-                        <img src="assets/research/mwd-anomaly-preview.png" alt="MWD 터널 시공 현장 데이터 이상 구간 탐지 결과" loading="lazy" decoding="async">
-                        <figcaption data-i18n="exp.mwdCap">MWD 신호와 RMR 변화를 함께 시각화한 이상 구간 탐지 결과</figcaption>
-                      </figure>
-                      <div class="detail-block">
-                        <strong data-i18n="exp.mwdRoleH">담당 역할</strong>
-                        <p data-i18n="exp.mwdRole">깊이 기준 데이터 정렬과 feature 구성부터 IF·LOF·OCSVM 실험, 이상 구간 후처리, GUI, 지표 계산과 결과 시각화까지 분석 흐름을 구현했습니다.</p>
-                      </div>
-                      <div class="detail-block">
-                        <strong data-i18n="exp.mwdProblemH">문제 정의</strong>
-                        <p data-i18n="exp.mwdProblem">터널 굴진 중 장비에서 수집되는 boring speed, rotation pressure, feed pressure 등의 MWD 신호가 지반 상태 변화를 간접적으로 반영한다는 점에서 출발했습니다. 원본 현장 데이터를 깊이 기준으로 정렬하고, RMR 값이 저하되는 구간을 위험 구간을 가늠하는 대체 기준으로 삼았습니다.</p>
-                      </div>
-                      <div class="detail-block">
-                        <strong data-i18n="exp.mwdFlowH">분석 파이프라인</strong>
-                        <div class="architecture-map" aria-label="MWD 이상 탐지 분석 파이프라인">
-                          <div class="architecture-map-head">
-                            <span>EXPERIMENT HARNESS</span>
-                            <code>experiment_gui.py → run_experiment()</code>
-                          </div>
-                          <div class="architecture-track architecture-track--mwd">
-                            <section class="architecture-node">
-                              <small>01 · LOAD</small>
-                              <h5 data-i18n="flow.mwd.load">두 Excel을 깊이 축으로 정리</h5>
-                              <ul><li>boring · rotation · feed</li><li>depth · RMR</li><li>numeric coercion · dropna</li></ul>
-                            </section>
-                            <section class="architecture-node">
-                              <small>02 · GRID</small>
-                              <h5 data-i18n="flow.mwd.grid">특징·모델 조건 조합</h5>
-                              <ul><li data-i18n="flow.mwd.features">7개 특징 조합</li><li>StandardScaler</li><li>Pool(processes=2)</li></ul>
-                            </section>
-                            <section class="architecture-node architecture-node--cluster">
-                              <small>03 · MODEL RUNNERS</small>
-                              <h5 data-i18n="flow.mwd.models">같은 평가 틀의 세 실험기</h5>
-                              <div class="architecture-lanes">
-                                <div><b>Isolation Forest</b><span>contamination</span></div>
-                                <div><b>LOF</b><span>contamination · n_neighbors</span></div>
-                                <div><b>One-Class SVM</b><span>RBF · nu · gamma</span></div>
-                              </div>
-                            </section>
-                            <section class="architecture-node architecture-node--gate">
-                              <small>04 · SEGMENT</small>
-                              <h5 data-i18n="flow.mwd.post">이상값을 깊이 구간으로 변환</h5>
-                              <ul><li data-i18n="flow.mwd.merge">인접 구간 병합</li><li data-i18n="flow.mwd.filter">최소 길이 필터</li><li data-i18n="flow.mwd.rmr">RMR 감소 구간 확장</li></ul>
-                            </section>
-                            <section class="architecture-node architecture-node--output">
-                              <small>05 · SCORE</small>
-                              <h5 data-i18n="flow.mwd.score">0.5m bin 비교</h5>
-                              <ul><li>Precision · Recall · F1</li><li>Accuracy</li><li>OMC = FP + 10 × FN</li></ul>
-                            </section>
-                          </div>
-                          <p class="architecture-source"><span>SOURCE</span><code>src/isolation_forest/experiment_gui.py</code><code>src/lof/experiment_gui.py</code><code>src/one_class_svm/experiment_gui.py</code></p>
-                        </div>
-                        <p data-i18n="exp.mwdFlow">세 실험기는 같은 입력·구간화·평가 구조를 공유합니다. 특징 조합과 모델별 하이퍼파라미터를 병렬 실행하고, 예측 구간을 RMR 감소 구간과 0.5m 단위로 비교합니다.</p>
-                      </div>
-                      <div class="detail-block">
-                        <strong data-i18n="exp.mwdModelH">기술 선택 이유</strong>
-                        <p data-i18n="exp.mwdModel">현장 전문가가 위험 구간으로 판정한 데이터가 충분하지 않아 비지도 이상 탐지를 선택했습니다. Isolation Forest는 전역 고립값, LOF는 국소 밀도, One-Class SVM은 정상 영역의 경계를 봅니다. 서로 다른 세 가정을 같은 데이터에서 검증했습니다.</p>
-                        <div class="decision-comparison">
-                          <span class="decision-comparison-badge">DECISION LOG</span>
-                          <div class="decision-comparison-summary">
-                            <article>
-                              <small data-i18n="exp.mwdContextLabel">CONTEXT · 당시 조건</small>
-                              <strong data-i18n="exp.mwdContext">현장 전문가가 판정한 위험 구간 데이터가 충분하지 않았습니다.</strong>
-                            </article>
-                            <article>
-                              <small data-i18n="exp.mwdSelectedLabel">CHOSEN · 선택한 기술</small>
-                              <strong data-i18n="exp.mwdSelected">위험 구간 판정 데이터 없이 사용할 수 있는 세 가지 비지도 이상 탐지 모델을 같은 평가 방식으로 비교했습니다.</strong>
-                            </article>
-                            <article>
-                              <small data-i18n="exp.mwdRationaleLabel">RATIONALE · 선택 근거</small>
-                              <strong data-i18n="exp.mwdRationale">세 모델이 이상을 판단하는 기준이 달라 모델의 가정에 따른 결과 차이를 확인할 수 있었습니다.</strong>
-                            </article>
-                          </div>
-                          <span class="decision-comparison-validated">VALIDATED COMPARISON</span>
-                          <div class="decision-comparison-grid">
-                            <article>
-                              <small>MODEL A</small>
-                              <h5>Isolation Forest</h5>
-                              <p data-i18n="exp.mwdIfCompare">전역적으로 고립된 값을 찾고 contamination 변화에 따른 탐지 구간을 확인했습니다.</p>
-                            </article>
-                            <article>
-                              <small>MODEL B</small>
-                              <h5>Local Outlier Factor</h5>
-                              <p data-i18n="exp.mwdLofCompare">주변 밀도와 다른 국소 이상을 찾고 n_neighbors 변화의 영향을 비교했습니다.</p>
-                            </article>
-                            <article>
-                              <small>MODEL C</small>
-                              <h5>One-Class SVM</h5>
-                              <p data-i18n="exp.mwdSvmCompare">정상 영역의 경계를 학습하며 gamma와 nu 조합에 따른 결과를 확인했습니다.</p>
-                            </article>
-                          </div>
-                          <div class="decision-comparison-notes">
-                            <p><span data-i18n="exp.mwdExcludedLabel">TRADE-OFFS · 대안별 장단점</span><strong data-i18n="exp.mwdExcluded">지도학습은 위험 구간 판정 데이터가 필요해 현재 데이터로는 비교하기 어려웠습니다. 비지도 모델은 이 제약을 피하지만 결과 해석에 대체 기준을 사용해야 했습니다.</strong></p>
-                            <p><span data-i18n="exp.mwdRevisitLabel">REVISIT · 현재의 선택</span><strong data-i18n="exp.mwdRevisit">위험 구간 판정 데이터를 확보한다면 지도학습 모델과 Autoencoder를 같은 depth-bin 평가에 추가하겠습니다.</strong></p>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="detail-block">
-                        <strong data-i18n="exp.mwdEvalH">평가 방식과 한계</strong>
-                        <p data-i18n="exp.mwdEval">예측 위험 구간과 RMR 저하 구간을 0.5m depth-bin 단위로 비교해 Precision, Recall, F1 Score, Accuracy를 산출했습니다. RMR 저하 구간은 실제 위험 판정이 아닌 대체 기준입니다. 평가는 feature와 모델 간 상대 비교로 제한했습니다.</p>
-                      </div>
-                      <p class="detail-evidence" data-i18n="exp.mwdEvidence">구현 기록: IF/LOF/OCSVM 실험 GUI, depth-bin 평가, 결과 CSV와 시각화 그래프.</p>
-                    </div>
-                  </details>
-                  <a class="button small primary detail-link" href="https://github.com/ansrudwns/tunnel-mwd-anomaly-detection" target="_blank" rel="noreferrer">
-                    <i data-lucide="github"></i>
-                    MWD GitHub
-                  </a>
-                </div>
-              </article>
-          </div>
-        </article>
+      <div class="metric-item">
+        <span class="metric-num">1.43× · 112.7MB</span>
+        <span class="metric-label" data-i18n="idx.l2Label">ONNX INT8 CPU 리랭커</span>
+        <span class="metric-sub" data-i18n="idx.l2Sub">865.9ms · 크기 4.0× 압축</span>
+      </div>
+      <div class="metric-item">
+        <span class="metric-num">20/20 · 0 Leaks</span>
+        <span class="metric-label" data-i18n="idx.l3Label">규칙 판정 · PDF 물리 삭제</span>
+        <span class="metric-sub" data-i18n="idx.l3Sub">110/110 체크 · PII 유출 0건</span>
+      </div>
+      <div class="metric-item">
+        <span class="metric-num">71.7% / 84.4%</span>
+        <span class="metric-label" data-i18n="idx.l4Label">터널 천공(MWD) 이상탐지 F1</span>
+        <span class="metric-sub" data-i18n="idx.l4Sub">기준선 대비 +9.22%p / +5.37%p</span>
       </div>
     </section>
 
-    <section id="projects" class="section" aria-labelledby="projects-title">
-      <div class="section-heading" data-circuit-node data-stage="03 · BUILD">
-        <p class="section-kicker" data-i18n="proj.kicker">Personal Project</p>
-        <h2 id="projects-title" data-i18n="proj.title">개인 프로젝트</h2>
-      </div>
-      <div class="project-grid">
-        <article class="project-card">
-          <img src="assets/projects/news2skill-v2.webp" alt="News2Skill AI R&D 파이프라인 콘셉트 이미지" loading="lazy" decoding="async">
-          <div class="card-body">
-            <div class="card-topline">
-              <span class="type" data-i18n="proj.n2sType">AI R&D Pipeline</span>
-              <span class="status">Latest</span>
-            </div>
-            <h3>News2Skill</h3>
-            <p data-i18n="proj.n2sDesc">AI 기술 동향을 검토 가능한 초안과 재사용할 Skills·설계 기록으로 전환하는 개인 R&D 파이프라인입니다.</p>
-            <ul class="project-points">
-              <li data-i18n="proj.n2sP1">역할: 수집·분석·감사·승인·지식 반영 파이프라인 전체 설계·구현</li>
-              <li data-i18n="proj.n2sP2">선택: GitHub Actions는 후보 수집, 로컬 LLM은 분석으로 실행 경계 분리</li>
-              <li data-i18n="proj.n2sP3">운영: 자동 반영 차단, 정적 감사·provenance 검증·사람의 승인 적용</li>
-            </ul>
-            <div class="tags">
-              <span>Python</span>
-              <span>GitHub Actions</span>
-              <span>LLM Workflow</span>
-              <span>Provenance</span>
-            </div>
-            <details class="project-detail">
-              <summary data-i18n="common.details">상세 내용</summary>
-              <div class="detail-content">
-                <div class="detail-block">
-                  <strong data-i18n="proj.n2sScopeH">담당 역할</strong>
-                  <p data-i18n="proj.n2sScope">개인 프로젝트로 데이터 수집 스크립트, GitHub Actions, 로컬 LLM 워크플로우, 감사·승인 게이트와 Skills·Diaries 저장 구조를 처음부터 끝까지 설계하고 구현했습니다.</p>
-                </div>
-                <div class="detail-block">
-                  <strong data-i18n="proj.n2sTrustH">신뢰성 장치</strong>
-                  <p data-i18n="proj.n2sTrust">LLM 생성물은 staging에 보관합니다. 정적 감사, provenance 검증, 다운그레이드 방지 검사, 사람의 승인을 통과한 결과만 지식 자산으로 승격합니다.</p>
-                </div>
-                <div class="detail-block">
-                  <strong data-i18n="proj.n2sFlowH">지식 전환 파이프라인</strong>
-                  <div class="architecture-map architecture-map--lanes" aria-label="News2Skill 지식 전환 파이프라인">
-                    <div class="architecture-map-head">
-                      <span>APPROVAL-GATED R&amp;D</span>
-                      <code>cloud collection → local judgment</code>
-                    </div>
-                    <div class="architecture-lane-row">
-                      <b>CLOUD</b>
-                      <div class="architecture-lane-track architecture-lane-track--3">
-                        <section class="architecture-node"><small>01 · SOURCES</small><h5 data-i18n="flow.n2s.sources">RSS·ArXiv·기업 블로그·커뮤니티</h5></section>
-                        <section class="architecture-node"><small>02 · COLLECT</small><h5>GitHub Actions</h5><ul><li>fetch_ai_trends.py</li><li data-i18n="flow.n2s.dedupe">연도별 URL 중복 제거</li></ul></section>
-                        <section class="architecture-node architecture-node--handoff"><small>03 · QUEUE</small><h5>pending_queue.json</h5><ul><li data-i18n="flow.n2s.queue">수집과 분석의 경계</li></ul></section>
-                      </div>
-                    </div>
-                    <div class="architecture-lane-row architecture-lane-row--local">
-                      <b>LOCAL</b>
-                      <div class="architecture-lane-track architecture-lane-track--5">
-                        <section class="architecture-node"><small>04 · SIEVE</small><h5 data-i18n="flow.n2s.sieve">배치 분석·Frontier Sieve</h5><ul><li data-i18n="flow.n2s.brief">한국어 Daily Briefing</li></ul></section>
-                        <section class="architecture-node"><small>05 · DRAFT</small><h5 data-i18n="flow.n2s.route">Skill·Diary·Archive·Backlog 분류</h5><ul><li>.agents/staging</li></ul></section>
-                        <section class="architecture-node architecture-node--gate"><small>06 · VERIFY</small><h5 data-i18n="flow.n2s.verify">정적 감사와 출처 증명</h5><ul><li>P0/P1 reject</li><li data-i18n="flow.n2s.signature">SHA-256 · 서명 검증</li><li>.intoto.json</li></ul></section>
-                        <section class="architecture-node architecture-node--gate"><small>07 · APPROVE</small><h5 data-i18n="flow.n2s.human">사람이 승격을 승인</h5></section>
-                        <section class="architecture-node architecture-node--output"><small>08 · PROMOTE</small><h5 data-i18n="flow.n2s.assets">지식 자산 이동·인덱스 등록</h5><ul><li>Skills · Diaries · Archives</li><li>AGENTS.md</li></ul></section>
-                      </div>
-                    </div>
-                    <p class="architecture-source"><span>SOURCE</span><code>ai-daily-pipeline.yml</code><code>fetch_ai_trends.py</code><code>sign_drafts.py</code><code>auto_commit.py</code></p>
-                  </div>
-                  <p data-i18n="proj.n2sFlow">GitHub Actions는 외부 자료를 큐까지만 옮깁니다. 로컬 워크플로가 분석·초안 생성을 맡고, 정적 감사와 provenance 검증 뒤 사람이 승인해야 지식 자산과 AGENTS.md에 반영됩니다.</p>
-                </div>
-                <div class="detail-block">
-                  <strong data-i18n="proj.n2sDecisionH">기술 선택</strong>
-                  <p data-i18n="proj.n2sDecision">GitHub Actions로 별도 서버 없이 수집 이력을 남겼습니다. 수집된 자료는 로컬 LLM으로 분석하고, 제가 확인한 결과만 지식 자산으로 반영합니다. 지금은 필요할 때 수동으로 실행합니다.</p>
-                  <div class="decision-comparison">
-                    <span class="decision-comparison-badge">DECISION LOG</span>
-                    <div class="decision-comparison-summary">
-                      <article><small data-i18n="decision.context">CONTEXT · 당시 조건</small><strong data-i18n="proj.n2sLogContext">개인 프로젝트 규모에서 별도 서버를 운영하지 않고 수집 이력을 남기며, LLM 결과가 자동으로 지식에 반영되지 않게 해야 했습니다.</strong></article>
-                      <article><small data-i18n="decision.chosen">CHOSEN · 선택한 기술</small><strong data-i18n="proj.n2sLogChosen">GitHub Actions는 자료 수집에 사용하고, 로컬 LLM은 분석과 초안 생성에 사용했습니다. 최종 반영 전에는 감사와 사람의 승인을 거치게 했습니다.</strong></article>
-                      <article><small data-i18n="decision.rationale">RATIONALE · 선택 근거</small><strong data-i18n="proj.n2sLogRationale">수집과 분석의 실행 경계를 나누면 외부 자동화가 생성한 결과를 staging에서 멈추고 검토할 수 있습니다. 별도 서버 없이 실행 기록도 레포에 남습니다.</strong></article>
-                    </div>
-                    <div class="decision-comparison-notes">
-                      <p><span data-i18n="decision.tradeoffs">TRADE-OFFS · 대안별 장단점</span><strong data-i18n="proj.n2sLogTradeoffs">cron 서버는 단순하지만 운영 상태를 직접 관리해야 합니다. Airflow는 재시도와 의존성 관리가 강하지만 개인 규모에서는 구성과 운영 부담이 큽니다. 클라우드 LLM API는 원격 실행이 쉽지만 호출 비용과 승인 경계를 따로 관리해야 합니다.</strong></p>
-                      <p><span data-i18n="decision.revisit">REVISIT · 현재의 선택</span><strong data-i18n="proj.n2sLogRevisit">수집량과 작업 단계가 늘어날 경우 큐 기반 실행과 작업별 재시도가 다음 보완 대상입니다. 사람의 승인과 provenance 검사는 운영 경계로 남습니다.</strong></p>
-                    </div>
-                  </div>
-                </div>
-                <p class="detail-evidence" data-i18n="proj.n2sEvidence">구현 기록: <code>.github/workflows</code>, <code>scripts/sign_drafts.py</code>, <code>scripts/audit_index.py</code>, <code>.agents/workflows</code>.</p>
-              </div>
-            </details>
-            <div class="card-actions">
-              <a class="button small primary" href="https://github.com/ansrudwns/news2skill" target="_blank" rel="noreferrer">
-                <i data-lucide="github"></i>
-                GitHub
-              </a>
-            </div>
+    <section aria-labelledby="work-heading">
+      <h2 id="work-heading" class="section-heading" data-i18n="idx.dirHead">Selected Work</h2>
+
+      <div class="work-index">
+        <a class="work-row" href="./checkmate.html">
+          <div class="work-main">
+            <span class="work-title" data-i18n="idx.d2Title">CheckMate v2 — 법률 하이브리드 RAG · ONNX INT8 · 가드레일</span>
+            <span class="work-desc" data-i18n="idx.d2Desc">v1 팀 프로젝트의 클라우드 구조를 로컬 환경으로 확장하고 8-Way 검색 비교, ONNX INT8 최적화, 물리 Redaction을 구축</span>
           </div>
-        </article>
-
-        <article class="project-card">
-          <img src="assets/projects/krafton-ai-rnd-v2.webp" alt="KRAFTON AI R&D Hackathon 문제 해결 콘셉트 이미지" loading="lazy" decoding="async">
-          <div class="card-body">
-            <div class="card-topline">
-              <span class="type" data-i18n="proj.kraftonType">AI R&D Hackathon</span>
-              <span class="status">Finalist</span>
-            </div>
-            <h3>KRAFTON AI R&D Hackathon</h3>
-            <p data-i18n="proj.kraftonDesc">KRAFTON AI R&D Hackathon 본선 진출 경험을 문제별 풀이와 회고로 정리한 개인 아카이브입니다.</p>
-            <ul class="project-points">
-              <li data-i18n="proj.kraftonP1">역할: 개인 참가자로 예선·본선의 수학·모델링·멀티모달 문제 수행</li>
-              <li data-i18n="proj.kraftonP2">선택: 문제별로 Transformer, GF(2), 확률 모델, Gemini 영상 파이프라인 적용</li>
-              <li data-i18n="proj.kraftonP3">결과: 본선 진출, 대회 제출본·다시 실행한 코드·다음 개선점을 분리해 기록</li>
-            </ul>
-            <div class="tags">
-              <span>AI Steering</span>
-              <span>LLMOps</span>
-              <span>Problem Solving</span>
-              <span>VideoAgent</span>
-              <span>Finalist</span>
-            </div>
-            <details class="project-detail">
-              <summary data-i18n="common.details">상세 내용</summary>
-              <div class="detail-content">
-                <div class="detail-block">
-                  <strong data-i18n="proj.kraftonOrgH">담당 역할과 제약</strong>
-                  <p data-i18n="proj.kraftonOrg">혼자 참가해 제한 시간 안에 문제 구조를 파악하고 풀이와 코드를 완성했습니다. 공개 레포에는 대회에서 낸 코드, 대회 직후 다시 실행한 코드, 다음에 바꿀 점을 따로 기록했습니다.</p>
-                </div>
-                <div class="detail-block">
-                  <strong data-i18n="proj.kraftonRepH">사용 기술과 대표 문제</strong>
-                  <p data-i18n="proj.kraftonRep">대회 직후 VideoAgent를 Vertex AI 기반으로 다시 구성했습니다. 재시도, 중간 결과 저장, 파일 정리를 추가했습니다. 반복 실행 시간은 약 190~666초였습니다. 강제 타임아웃, 실패 태스크 취소, 정답 평가셋은 아직 완성하지 못했습니다.</p>
-                </div>
-                <div class="detail-block">
-                  <strong data-i18n="proj.kraftonFlowH">VideoAgent 파이프라인</strong>
-                  <div class="architecture-map architecture-map--lanes" aria-label="VideoAgent 영상 처리 파이프라인">
-                    <div class="architecture-map-head">
-                      <span>TWO-LEVEL ORCHESTRATION</span>
-                      <code>main.py → agent_pipeline.py</code>
-                    </div>
-                    <div class="architecture-lane-row">
-                      <b>20 JOBS</b>
-                      <div class="architecture-lane-track architecture-lane-track--3">
-                        <section class="architecture-node"><small>01 · DISCOVER</small><h5 data-i18n="flow.krafton.discover">videoN + promptN 쌍 탐색</h5></section>
-                        <section class="architecture-node architecture-node--cluster"><small>02 · SCHEDULE</small><h5 data-i18n="flow.krafton.schedule">영상 작업 최대 5개 동시 실행</h5><ul><li>asyncio.Semaphore(5)</li></ul></section>
-                        <section class="architecture-node architecture-node--handoff"><small>03 · WORKER</small><h5 data-i18n="flow.krafton.worker">영상별 파이프라인 진입</h5></section>
-                      </div>
-                    </div>
-                    <div class="architecture-lane-row architecture-lane-row--local">
-                      <b>1 VIDEO</b>
-                      <div class="architecture-lane-stack">
-                        <div class="architecture-lane-track architecture-lane-track--4">
-                          <section class="architecture-node"><small>04 · COMPRESS</small><h5>FFmpeg</h5><ul><li>720px · 2fps · CRF 28</li><li data-i18n="flow.krafton.chunk">5분 구간·절대 시간 유지</li></ul></section>
-                          <section class="architecture-node architecture-node--cluster"><small>05 · MAP</small><h5>Gemini Flash Lite</h5><ul><li>chunk semaphore = 3</li><li data-i18n="flow.krafton.events">질문 관련 사건만 타임라인화</li></ul></section>
-                          <section class="architecture-node"><small>06 · REDUCE</small><h5>Gemini Pro</h5><ul><li data-i18n="flow.krafton.reason">보기별 추론·소거</li><li data-i18n="flow.krafton.reflect">자기검토 후 XML 정답</li></ul></section>
-                          <section class="architecture-node architecture-node--output"><small>07 · COMMIT</small><h5>submission.txt</h5><ul><li>asyncio.Lock</li><li data-i18n="flow.krafton.incremental">20자리 결과를 매 작업마다 갱신</li></ul></section>
-                        </div>
-                        <div class="architecture-loop-note"><b>RECOVERY LOOPS ↺</b><span data-i18n="flow.krafton.recover">청크 호출은 최대 4회, 영상 작업은 속도 제한 시 최대 3회 재시도</span><code>2^attempt / 4^attempt backoff</code></div>
-                      </div>
-                    </div>
-                    <p class="architecture-source"><span>SOURCE</span><code>post-contest-before-review/main.py</code><code>agent_pipeline.py</code><code>video_processor.py</code></p>
-                  </div>
-                  <p data-i18n="proj.kraftonFlow">바깥에서는 20개 영상 문제를 최대 5개씩 처리합니다. 각 영상 안에서는 5분 청크를 최대 3개씩 분석하고, 시간순 로그를 Pro 모델이 추론·자기검토해 한 글자 정답으로 줄입니다. 결과는 작업이 끝날 때마다 잠금 후 저장합니다.</p>
-                </div>
-                <div class="detail-block">
-                  <strong data-i18n="proj.kraftonDecisionH">기술 선택</strong>
-                  <p data-i18n="proj.kraftonDecision">긴 영상을 한 번에 맡기면 시간 초과나 전체 실패 위험이 컸습니다. 5분 구간을 병렬 분석하고 청크 호출 안에서 재시도했습니다. 각 영상의 답은 즉시 저장해 다음 작업이 실패해도 이미 끝난 결과를 보존했습니다.</p>
-                  <div class="decision-comparison">
-                    <span class="decision-comparison-badge">DECISION LOG</span>
-                    <div class="decision-comparison-summary">
-                      <article><small data-i18n="decision.context">CONTEXT · 당시 조건</small><strong data-i18n="proj.kraftonLogContext">긴 영상을 한 번에 처리하면 제한 시간을 넘기거나 한 번의 오류로 전체 결과를 잃는 문제가 있었습니다.</strong></article>
-                      <article><small data-i18n="decision.chosen">CHOSEN · 선택한 기술</small><strong data-i18n="proj.kraftonLogChosen">영상을 5분 구간으로 나눠 Map/Reduce로 처리하고, 청크 호출 재시도와 영상별 결과 즉시 저장을 넣었습니다.</strong></article>
-                      <article><small data-i18n="decision.rationale">RATIONALE · 선택 근거</small><strong data-i18n="proj.kraftonLogRationale">영상 안에서는 청크 오류를 다시 호출하고, 영상 사이에서는 완료 답을 보존해 전체 실행의 손실 범위를 줄였습니다.</strong></article>
-                    </div>
-                    <div class="decision-comparison-notes">
-                      <p><span data-i18n="decision.tradeoffs">TRADE-OFFS · 대안별 장단점</span><strong data-i18n="proj.kraftonLogTradeoffs">단일 호출은 구현이 단순하고 전체 맥락을 유지하기 쉽습니다. 분할 처리는 재시도와 부분 저장에 유리하지만 구간 결과를 합칠 때 맥락이 빠질 수 있습니다.</strong></p>
-                      <p><span data-i18n="decision.revisit">REVISIT · 현재의 선택</span><strong data-i18n="proj.kraftonLogRevisit">현재 보완 우선순위는 작업별 강제 시간 제한, 실패 작업 취소, 구간 중복 처리, 정답 평가셋입니다.</strong></p>
-                    </div>
-                  </div>
-                </div>
-                <p class="detail-evidence" data-i18n="proj.kraftonEvidence">구현 기록: 문제별 README, VideoAgent FFmpeg 처리 코드, BattlePredict <code>correct_solve.py</code>, SparseTap GF(2) 풀이.</p>
-              </div>
-            </details>
-            <div class="card-actions">
-              <a class="button small primary" href="https://github.com/ansrudwns/krafton-ai-rnd-hackathon" target="_blank" rel="noreferrer">
-                <i data-lucide="github"></i>
-                GitHub
-              </a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="collaboration" class="section" aria-labelledby="collab-title">
-      <div class="section-heading" data-circuit-node data-stage="04 · COLLABORATE">
-        <p class="section-kicker" data-i18n="collab.kicker">Team Experience</p>
-        <h2 id="collab-title" data-i18n="collab.title">협업 프로젝트</h2>
-      </div>
-      <div class="project-grid collab-grid">
-        <article class="project-card">
-          <img src="assets/projects/busan-eobo-v2.webp" alt="부산어보 낚시 정보 서비스 콘셉트 이미지" loading="lazy" decoding="async">
-          <div class="card-body">
-            <div class="card-topline">
-              <span class="type" data-i18n="collab.busanType">Hackathon · Service</span>
-              <span class="status" data-i18n="collab.busanStatus">Award</span>
-            </div>
-            <h3>부산어보 (Busan-eobo)</h3>
-            <p data-i18n="collab.busanDesc">Busan Ralphton Host Voting Award 수상작입니다. 대회 후 실제 부산 낚시 정보 서비스로 발전시켜 운영하고 있습니다.</p>
-            <ul class="project-points">
-              <li data-i18n="collab.busanP1">역할: 모바일 UI/UX 재구조화, 브랜드 비주얼, 프론트엔드 구현</li>
-              <li data-i18n="collab.busanP2">선택: React·zustand·Leaflet로 가벼운 모바일 웹 흐름 구성</li>
-              <li data-i18n="collab.busanP3">결과: Host Voting Award 수상 후 실제 웹 서비스로 운영</li>
-            </ul>
-            <div class="tags">
-              <span>React</span>
-              <span>TypeScript</span>
-              <span>Zustand</span>
-              <span>Leaflet</span>
-            </div>
-            <details class="project-detail">
-              <summary data-i18n="common.details">상세 내용</summary>
-              <div class="detail-content">
-                <div class="detail-block">
-                  <strong data-i18n="collab.busanScopeH">담당 범위</strong>
-                  <p data-i18n="collab.busanScope"><code>/app</code> 모바일 화면의 정보 위계와 낚시 준비·기록·어보·도감·공유 흐름을 다시 설계했습니다. 브랜드 비주얼과 프론트엔드도 맡았습니다. LLM 호출, 결제, DB 스키마, 서버 API는 팀원이 담당했습니다.</p>
-                </div>
-                <div class="detail-block">
-                  <strong data-i18n="collab.busanApproachH">문제와 실행</strong>
-                  <p data-i18n="collab.busanApproach">한 화면에 정보가 과밀한 모바일 UX는 핵심 정보 우선 배치와 접힘·팝업 구조로 정리했습니다. 동시에 미사용 에셋을 제거하고 대표 이미지를 WebP로 변환해 초기 로딩 부담을 줄였습니다.</p>
-                </div>
-                <div class="detail-block">
-                  <strong data-i18n="collab.busanResultH">확인된 결과</strong>
-                  <p data-i18n="collab.busanResult"><code>public/assets</code>를 13.3MB에서 5.78MB로 줄이고, 대표 샘플 이미지는 909.7KB에서 30.2KB로 줄였습니다. Host Voting Award 수상 후에도 작업을 이어가 현재 라이브 서비스로 운영하고 있습니다.</p>
-                </div>
-                <div class="detail-block">
-                  <strong data-i18n="collab.busanDecisionH">기술 선택</strong>
-                  <p data-i18n="collab.busanDecision">Vite·React로 모바일 화면을 구현하고 zustand로 상태를 관리했습니다. 지도는 Leaflet을 사용해 별도 과금 없이 낚시 포인트를 표시했습니다.</p>
-                  <div class="decision-comparison">
-                    <span class="decision-comparison-badge">DECISION LOG</span>
-                    <div class="decision-comparison-summary">
-                      <article><small data-i18n="decision.context">CONTEXT · 당시 조건</small><strong data-i18n="collab.busanLogContext">해커톤 이후에도 이어서 운영할 모바일 웹이었고, 빠른 화면 개발과 가벼운 상태 관리, 낚시 포인트 지도가 필요했습니다.</strong></article>
-                      <article><small data-i18n="decision.chosen">CHOSEN · 선택한 기술</small><strong data-i18n="collab.busanLogChosen">Vite·React로 화면을 만들고 zustand로 클라이언트 상태를 관리했습니다. 지도는 Leaflet으로 구성했습니다.</strong></article>
-                      <article><small data-i18n="decision.rationale">RATIONALE · 선택 근거</small><strong data-i18n="collab.busanLogRationale">SPA 중심의 모바일 흐름을 빠르게 수정할 수 있었고, 상태 구조를 작게 유지했습니다. Leaflet은 별도 지도 사용료 없이 포인트를 표시할 수 있었습니다.</strong></article>
-                    </div>
-                    <div class="decision-comparison-notes">
-                      <p><span data-i18n="decision.tradeoffs">TRADE-OFFS · 대안별 장단점</span><strong data-i18n="collab.busanLogTradeoffs">Next.js는 서버 렌더링과 검색 노출이 필요할 때 유리하지만 현재 앱 흐름에는 추가 구성이 생깁니다. Redux는 큰 상태 구조에 강하지만 이 프로젝트에는 관리 코드가 늘어납니다. 상용 지도는 국내 장소 데이터가 풍부하지만 비용과 공급자 의존성을 함께 관리해야 합니다.</strong></p>
-                      <p><span data-i18n="decision.revisit">REVISIT · 현재의 선택</span><strong data-i18n="collab.busanLogRevisit">검색 유입이 중요해질 경우 서버 렌더링이 다음 검토 대상입니다. 낚시 포인트 정확도가 우선일 경우 국내 지도 API와 Leaflet을 같은 조건에서 비교할 수 있습니다.</strong></p>
-                    </div>
-                  </div>
-                </div>
-                <p class="detail-evidence" data-i18n="collab.busanEvidence">라이브 서비스, Host Voting Award, 에셋 최적화 커밋으로 작업 결과를 확인할 수 있습니다.</p>
-              </div>
-            </details>
-            <div class="card-actions">
-              <a class="button small primary" href="https://www.busaneobo.co.kr/" target="_blank" rel="noreferrer">
-                <i data-lucide="external-link"></i>
-                <span data-i18n="collab.openSite">사이트 열기</span>
-              </a>
-            </div>
-          </div>
-        </article>
-        <article class="project-card">
-          <img src="assets/projects/checkmate-v2.webp" alt="CheckMate 계약서 분석 시스템 콘셉트 이미지" loading="lazy" decoding="async">
-          <div class="card-body">
-            <div class="card-topline">
-              <span class="type" data-i18n="collab.checkmateType">RAG Contract Analysis</span>
-              <span class="status">Team</span>
-            </div>
-            <h3>CheckMate</h3>
-            <p data-i18n="collab.checkmateDesc">Azure OpenAI와 AI Search 기반 RAG로 계약서를 검토하는 시스템입니다. 명시 조건은 Rule Engine으로 판정하고, 독소조항 후보와 실패 규칙의 설명에는 법령·판례 검색과 LLM을 연결했습니다.</p>
-            <ul class="project-points">
-              <li data-i18n="collab.checkmateP1">역할: PM·백엔드, OCR 좌표 기반 PII 마스킹과 법률 RAG 구현</li>
-              <li data-i18n="collab.checkmateP2">선택: 명확한 판정은 Rule Engine, 해석이 필요한 조항은 LLM으로 분리</li>
-              <li data-i18n="collab.checkmateP3">결과: 임대차·근로계약 분석과 8개 언어 리포트 프로토타입 구현</li>
-            </ul>
-            <div class="tags">
-              <span>FastAPI</span>
-              <span>Next.js</span>
-              <span>Azure OpenAI</span>
-              <span>RAG</span>
-            </div>
-            <details class="project-detail">
-              <summary data-i18n="common.details">상세 내용</summary>
-              <div class="detail-content">
-                <div class="detail-block">
-                  <strong data-i18n="collab.checkmateScopeH">담당 범위</strong>
-                  <p data-i18n="collab.checkmateScope">PM과 백엔드를 맡아 문서 분석 흐름과 역할을 정리했습니다. Azure Language PII 결과를 OCR 좌표와 연결해 개인정보를 가렸습니다. 임대차·근로계약 법률 데이터를 Azure AI Search에 적재하고 검색 흐름도 구현했습니다.</p>
-                </div>
-                <div class="detail-block">
-                  <strong data-i18n="collab.checkmateArchH">아키텍처 구조</strong>
-                  <div class="architecture-map architecture-map--lanes" aria-label="CheckMate 계약서 분석 파이프라인">
-                    <div class="architecture-map-head">
-                      <span>SEQUENTIAL PIPELINE</span>
-                      <code>PipelineRunner.execute(steps)</code>
-                    </div>
-                    <div class="architecture-input-split">
-                      <section><small>LEASE</small><span data-i18n="flow.checkmate.lease">임대차계약서 + 등기부등본 + 시세</span></section>
-                      <section><small>LABOR</small><span data-i18n="flow.checkmate.labor">근로계약서</span></section>
-                    </div>
-                    <div class="architecture-track architecture-track--checkmate">
-                      <section class="architecture-node"><small>01 · INTAKE</small><h5 data-i18n="flow.checkmate.intake">검증·최적화·OCR·문서 분류</h5><ul><li>Document Intelligence</li><li data-i18n="flow.checkmate.coords">텍스트 + polygon 좌표</li></ul></section>
-                      <section class="architecture-node"><small>02 · NORMALIZE</small><h5 data-i18n="flow.checkmate.normalize">LLM 구조화</h5><ul><li>Contract · Registry</li><li>LaborContract schema</li></ul></section>
-                      <section class="architecture-node architecture-node--cluster"><small>03 · JUDGE</small><h5 data-i18n="flow.checkmate.judge">결정 규칙과 독소조항 검증</h5><div class="architecture-lanes"><div><b>Rule Engine</b><span data-i18n="flow.checkmate.explicit">명시 조건 판정</span></div><div><b>RAG + LLM</b><span data-i18n="flow.checkmate.toxic">후보 조항의 법령·판례 확인</span></div></div></section>
-                      <section class="architecture-node architecture-node--gate"><small>04 · PRIVACY</small><h5 data-i18n="flow.checkmate.privacy">PII를 OCR 좌표에 재매핑</h5><ul><li>Azure Language + custom regex</li><li data-i18n="flow.checkmate.mask">원문 위치 마스킹 박스</li></ul></section>
-                      <section class="architecture-node"><small>05 · EXPLAIN</small><h5 data-i18n="flow.checkmate.explain">실패 규칙별 근거 검색·조언</h5><ul><li>Azure AI Search</li><li>Azure OpenAI</li><li data-i18n="flow.checkmate.translate">선택 언어 번역</li></ul></section>
-                      <section class="architecture-node architecture-node--output"><small>06 · RENDER</small><h5 data-i18n="flow.checkmate.render">위험 위치가 표시된 결과 생성</h5><ul><li>masked PDF → Blob</li><li>summary · rules · URLs</li><li>analysis history</li></ul></section>
-                    </div>
-                    <p class="architecture-source"><span>SOURCE</span><code>analysis.py</code><code>pipeline.py</code><code>pii.py</code><code>rag.py</code><code>rule_engine.py</code></p>
-                  </div>
-                  <p data-i18n="collab.checkmateArch">FastAPI의 PipelineRunner가 임대차·근로 분석 단계를 순서대로 실행합니다. OCR과 스키마 정규화 뒤 규칙 판정과 독소조항 검증을 수행하고, PII를 원문 좌표에 다시 연결합니다. 실패 규칙의 근거를 검색해 설명한 뒤 마스킹 PDF와 다국어 결과를 생성합니다.</p>
-                </div>
-                <div class="detail-block">
-                  <strong data-i18n="collab.checkmateDecisionH">기술 선택</strong>
-                  <p data-i18n="collab.checkmateDecision">개인정보를 원문 위치에서 가리려면 텍스트와 좌표가 모두 필요해 Azure Document Intelligence를 선택했습니다. 명시 조건은 Rule Engine으로 재현 가능하게 판정하고, 독소조항 후보 검증과 실패 규칙 설명에는 RAG와 LLM을 사용했습니다. 비용 효과는 수치로 확인하지 못했습니다.</p>
-                  <div class="decision-comparison">
-                    <span class="decision-comparison-badge">DECISION LOG</span>
-                    <div class="decision-comparison-summary">
-                      <article><small data-i18n="decision.context">CONTEXT · 당시 조건</small><strong data-i18n="collab.checkmateLogContext">계약서에는 규칙으로 판정할 수 있는 명확한 위반과 문맥 해석이 필요한 조항이 함께 있었고, 개인정보는 원문 위치에서 가려야 했습니다.</strong></article>
-                      <article><small data-i18n="decision.chosen">CHOSEN · 선택한 기술</small><strong data-i18n="collab.checkmateLogChosen">Document Intelligence로 텍스트와 좌표를 추출했습니다. 명시 조건은 Rule Engine으로 판정하고, 독소조항 후보와 실패 규칙은 RAG·LLM으로 검증하고 설명했습니다.</strong></article>
-                      <article><small data-i18n="decision.rationale">RATIONALE · 선택 근거</small><strong data-i18n="collab.checkmateLogRationale">좌표 정보로 개인정보를 원문 위치에 다시 매핑할 수 있습니다. 규칙 판정과 LLM 해석을 분리하면 명확한 조항의 결과를 반복해서 확인하기 쉽습니다.</strong></article>
-                    </div>
-                    <div class="decision-comparison-notes">
-                      <p><span data-i18n="decision.tradeoffs">TRADE-OFFS · 대안별 장단점</span><strong data-i18n="collab.checkmateLogTradeoffs">LLM 단독 구조는 구현 흐름이 단순하지만 같은 조항의 판정이 달라질 수 있고 모든 요청에 모델 호출이 필요합니다. Rule Engine은 결과가 일정하지만 법률 규칙을 계속 관리해야 합니다. 텍스트만 추출하는 OCR은 원문 마스킹에 필요한 좌표가 부족합니다.</strong></p>
-                      <p><span data-i18n="decision.revisit">REVISIT · 현재의 선택</span><strong data-i18n="collab.checkmateLogRevisit">현재 보완 우선순위는 법률 전문가가 판정한 평가셋, 검색 품질 지표, 규칙과 LLM의 불일치 기록, 요청별 비용 측정입니다.</strong></p>
-                    </div>
-                  </div>
-                </div>
-                <div class="detail-block">
-                  <strong data-i18n="collab.checkmateResultH">결과와 한계</strong>
-                  <p data-i18n="collab.checkmateResult">임대차·근로계약 규칙 검증, RAG 근거 검색, PII 마스킹, 8개 언어 리포트를 하나의 프로토타입으로 연결했습니다. 실제 서비스로 발전시키려면 법률 전문가가 검증한 데이터셋이 더 필요합니다.</p>
-                </div>
-                <p class="detail-evidence" data-i18n="collab.checkmateEvidence">구현 기록: <code>backend/app/api/endpoints/analysis.py</code>, <code>rule_engine.py</code>, <code>labor_rules.py</code>, <code>rag.py</code>, README.</p>
-              </div>
-            </details>
-            <div class="card-actions">
-              <a class="button small primary" href="https://github.com/ansrudwns/2nd-project" target="_blank" rel="noreferrer">
-                <i data-lucide="github"></i>
-                GitHub
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <img src="assets/projects/aira-v2.webp" alt="Aira 음성 컴패니언 아키텍처 콘셉트 이미지" loading="lazy" decoding="async">
-          <div class="card-body">
-            <div class="card-topline">
-              <span class="type" data-i18n="collab.airaType">AI Voice Companion</span>
-              <span class="status">Team</span>
-            </div>
-            <h3>Aira Voice Companion</h3>
-            <p data-i18n="collab.airaDesc">음성 입력, 도구 호출, 벡터 메모리 PoC를 분리 구현하고 팀의 실시간 음성 컴패니언 백엔드에 통합한 프로젝트입니다.</p>
-            <ul class="project-points">
-              <li data-i18n="collab.airaP1">역할: Azure STT, Gemini 도구 호출, Vision, Azure AI Search 메모리 모듈 구현</li>
-              <li data-i18n="collab.airaP2">선택: 기능별 PoC를 분리해 각 모듈을 독립 검증한 뒤 팀 백엔드에 통합</li>
-              <li data-i18n="collab.airaP3">구조: FastAPI WebSocket·Gemini Native Audio·Intent Router 기반 실시간 흐름</li>
-            </ul>
-            <div class="tags">
-              <span>FastAPI</span>
-              <span>Next.js</span>
-              <span>WebSocket</span>
-              <span>RAG Memory</span>
-            </div>
-            <details class="project-detail">
-              <summary data-i18n="common.details">상세 내용</summary>
-              <div class="detail-content">
-                <div class="detail-block">
-                  <strong data-i18n="collab.airaScopeH">담당 범위</strong>
-                  <p data-i18n="collab.airaScope"><code>3rd_Project_Modules</code>에서 Azure Speech STT, Gemini 도구 호출, Vision, 긴급 알림, Azure AI Search 메모리 PoC를 만들었습니다. 이 모듈들을 팀 백엔드의 Intent Router와 실시간 API 흐름에 연결했습니다.</p>
-                </div>
-                <div class="detail-block">
-                  <strong data-i18n="collab.airaArchH">아키텍처 구조</strong>
-                  <div class="architecture-map architecture-map--aira" aria-label="Aira 음성 컴패니언 아키텍처">
-                    <div class="architecture-map-head">
-                      <span>REAL-TIME SYSTEM + CONTRIBUTION BOUNDARY</span>
-                      <code>modules PoC ↔ team runtime</code>
-                    </div>
-                    <div class="aira-boundary aira-boundary--mine">
-                      <b data-i18n="flow.aira.mine">내가 구현한 독립 모듈 PoC</b>
-                      <div class="aira-module-grid">
-                        <section><small>VOICE</small><h5>Azure Speech STT</h5><span>PCM Push Stream → callbacks</span></section>
-                        <section><small>VISION</small><h5>Azure OpenAI Vision</h5><span>Base64 → structured scene</span></section>
-                        <section><small>TOOL CALLING PoC</small><h5>Gemini Function Calling</h5><span>set_timer · capture_visual</span></section>
-                        <section><small>MEMORY</small><h5>Azure AI Search</h5><span>summary → embedding → vector search</span></section>
-                      </div>
-                    </div>
-                    <div class="architecture-bridge"><span data-i18n="flow.aira.contracts">입출력 계약을 검증한 뒤 팀 런타임에 연결</span></div>
-                    <div class="aira-boundary aira-boundary--team">
-                      <b data-i18n="flow.aira.team">팀 통합 런타임</b>
-                      <div class="architecture-track architecture-track--aira">
-                        <section class="architecture-node"><small>01 · SESSION</small><h5>Next.js → FastAPI WebSocket</h5><ul><li>token · location · audio</li></ul></section>
-                        <section class="architecture-node"><small>02 · TRANSCRIBE</small><h5>Azure STT</h5><ul><li>16kHz user PCM</li><li>dedupe · speech window</li></ul></section>
-                        <section class="architecture-node architecture-node--gate"><small>03 · ROUTE</small><h5 data-i18n="flow.aira.route">빠른 규칙 → GPT Intent Router</h5><ul><li data-i18n="flow.aira.routerModel">Azure OpenAI · 기본 GPT-4o mini</li><li>JSON: intent · destination · timer</li><li>error → keyword fallback</li></ul></section>
-                        <section class="architecture-node architecture-node--cluster"><small>04 · CONTEXT</small><h5 data-i18n="flow.aira.live">의도에 필요한 실시간 컨텍스트</h5><div class="architecture-lanes"><div><b>Transit</b><span>TMAP · ODsay</span></div><div><b>Environment</b><span>weather · air</span></div><div><b>State</b><span>news · vision · timer</span></div></div></section>
-                        <section class="architecture-node"><small>05 · GUARD</small><h5 data-i18n="flow.aira.guard">이전 오디오 차단·컨텍스트 주입</h5><ul><li>response guard</li><li>context dedupe</li></ul></section>
-                        <section class="architecture-node architecture-node--output"><small>06 · RESPOND</small><h5>Gemini Native Audio</h5><ul><li>audio → WebSocket</li><li data-i18n="flow.aira.save">세션 종료 후 Cosmos 메모리 저장</li></ul></section>
-                      </div>
-                    </div>
-                    <p class="architecture-source"><span>SOURCE</span><code>3rd_Project_Modules/*</code><code>backend/server.py</code><code>intent_router.py</code><code>ws_orchestrator_service.py</code></p>
-                  </div>
-                  <p data-i18n="collab.airaArch">개인 모듈 저장소에서는 Gemini의 set_timer·capture_visual 도구 호출을 독립 PoC로 만들었습니다. 팀 백엔드의 실행 경로는 별개입니다. 빠른 규칙이 먼저 발화를 분류하고, 결정되지 않은 요청은 GPT Intent Router가 JSON intent로 변환합니다. 선택된 실시간 컨텍스트를 주입한 뒤 Gemini Native Audio가 응답합니다.</p>
-                </div>
-                <div class="detail-block">
-                  <strong data-i18n="collab.airaDecisionH">기술 선택</strong>
-                  <p data-i18n="collab.airaDecision">Gemini Tool Calling은 모델이 대화 중 동작을 요청하는 PoC로 만들었습니다. 서비스 라우팅은 서버가 통제하도록 분리했습니다. 명확한 발화는 빠른 규칙으로 처리하고, 나머지는 GPT가 제한된 intent JSON으로 분류해 실행 범위를 고정했습니다.</p>
-                  <div class="decision-comparison">
-                    <span class="decision-comparison-badge">DECISION LOG</span>
-                    <div class="decision-comparison-summary">
-                      <article><small data-i18n="decision.context">CONTEXT · 당시 조건</small><strong data-i18n="collab.airaLogContext">실시간 음성 대화에 STT, 외부 도구, Vision, 장기 메모리를 함께 연결해야 했고 각 기능의 실패가 전체 대화를 멈추지 않게 해야 했습니다.</strong></article>
-                      <article><small data-i18n="decision.chosen">CHOSEN · 선택한 기술</small><strong data-i18n="collab.airaLogChosen">기능별 PoC를 독립 모듈로 만든 뒤 Intent Router와 Orchestrator를 통해 팀 백엔드에 연결했습니다.</strong></article>
-                      <article><small data-i18n="decision.rationale">RATIONALE · 선택 근거</small><strong data-i18n="collab.airaLogRationale">각 모듈의 입력·출력과 실패 처리를 따로 확인할 수 있고, 필요한 기능만 호출하도록 대화 흐름을 나눌 수 있습니다.</strong></article>
-                    </div>
-                    <div class="decision-comparison-notes">
-                      <p><span data-i18n="decision.tradeoffs">TRADE-OFFS · 대안별 장단점</span><strong data-i18n="collab.airaLogTradeoffs">단일 에이전트는 호출 구조가 단순하지만 도구 선택, 지연 시간, 실패 범위를 예측하기 어렵습니다. 모듈형 구조는 동작 경계가 분명하지만 새로운 기능을 추가할 때 라우팅 규칙과 인터페이스를 함께 관리해야 합니다.</strong></p>
-                      <p><span data-i18n="decision.revisit">REVISIT · 현재의 선택</span><strong data-i18n="collab.airaLogRevisit">현재 보완 우선순위는 도구 입력 스키마, 호출별 시간 제한, 모듈 상태 추적, 실패 시 대체 응답의 공통 규칙입니다.</strong></p>
-                    </div>
-                  </div>
-                </div>
-                <div class="detail-block">
-                  <strong data-i18n="collab.airaLimitH">작업 범위</strong>
-                  <p data-i18n="collab.airaLimit">개인 레포에는 맡았던 모듈 PoC를 담았습니다. 프로젝트가 끝난 뒤 보완한 보안·안정성 코드는 백엔드 포크에 따로 남겼습니다.</p>
-                </div>
-                <p class="detail-evidence" data-i18n="collab.airaEvidence"><code>3rd_Project_Modules</code>에서 STT·도구·메모리 코드를 확인할 수 있습니다. 백엔드 포크에는 통합 구조와 이후 보완 내용을 남겼습니다.</p>
-              </div>
-            </details>
-            <div class="card-actions">
-              <a class="button small primary" href="https://github.com/ansrudwns/aira_backend" target="_blank" rel="noreferrer">
-                <i data-lucide="github"></i>
-                <span data-i18n="collab.airaFork">Backend Fork</span>
-              </a>
-              <a class="button small secondary" href="https://github.com/ansrudwns/3rd_Project_Modules" target="_blank" rel="noreferrer">
-                <i data-lucide="blocks"></i>
-                <span data-i18n="collab.aira3rd">3rd Modules</span>
-              </a>
-            </div>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <section class="section credentials" aria-labelledby="training-title">
-      <div class="section-heading" data-circuit-node data-stage="05 · LEARN">
-        <p class="section-kicker" data-i18n="train.kicker">Training</p>
-        <h2 id="training-title" data-i18n="train.title">교육 이수</h2>
-      </div>
-      <div class="credential-grid">
-        <article class="credential-item">
-          <span class="credential-name">AWS Cloud Solutions Architect</span>
-          <span class="credential-meta">Amazon Web Services · 62h · EC2·S3·VPC·IAM, 3-tier/서버리스 설계</span>
-        </article>
-        <article class="credential-item">
-          <span class="credential-name">AWS Generative AI Applications</span>
-          <span class="credential-meta">Amazon Web Services · 18h · Bedrock, 프롬프트 엔지니어링, Guardrails</span>
-        </article>
-        <article class="credential-item">
-          <span class="credential-name">Mathematics for Machine Learning</span>
-          <span class="credential-meta">Imperial College London · 58h · 선형대수, 다변수 미적분, PCA</span>
-        </article>
-        <article class="credential-item">
-          <span class="credential-name">Microsoft AI School</span>
-          <span class="credential-meta">Microsoft · 956h · Azure AI, RAG, OCR, 객체탐지, 클라우드 배포</span>
-        </article>
-        <article class="credential-item">
-          <span class="credential-name">AI 반도체 활용·응용 교육 (AI Chip Camp)</span>
-          <span class="credential-meta">KAIT · 12h · LLM 연산구조, LPU 아키텍처, 추론 성능 관점</span>
-        </article>
-      </div>
-    </section>
-
-    <section class="section credentials" aria-labelledby="credentials-title">
-      <div class="section-heading" data-circuit-node data-stage="06 · VERIFY">
-        <p class="section-kicker" data-i18n="cred.kicker">Credentials</p>
-        <h2 id="credentials-title">Certifications</h2>
-      </div>
-      <div class="credential-grid">
-        <article class="credential-item">
-          <span class="credential-name">Microsoft Certified: Azure AI Fundamentals</span>
-          <span class="credential-meta">Microsoft · 2026.01.23</span>
-        </article>
-        <article class="credential-item">
-          <span class="credential-name">Google Analytics Certification</span>
-          <span class="credential-meta">Google · 2026.04.11</span>
-        </article>
-        <article class="credential-item">
-          <span class="credential-name">ADsP (데이터분석 준전문가)</span>
-          <span class="credential-meta">한국데이터산업진흥원 · 2026.06 · ADsP-049016802</span>
-        </article>
-        <article class="credential-item">
-          <span class="credential-name">6Sigma Green Belt</span>
-          <span class="credential-meta">한국자격검정평가진흥원 · 2026.03.24 · 등록번호 2023-005394</span>
-        </article>
-      </div>
-    </section>
-
-    <section id="contact" class="section contact" aria-labelledby="contact-title">
-      <div class="section-heading contact-node" data-circuit-node data-stage="07 · OUTPUT">
-        <p class="section-kicker" data-i18n="contact.kicker">Contact</p>
-        <h2 id="contact-title">Connect</h2>
-      </div>
-      <div class="hero-actions">
-        <a class="button primary" href="https://github.com/ansrudwns" target="_blank" rel="noreferrer">
-          <i data-lucide="github"></i>
-          ansrudwns GitHub
+          <span class="work-metric">R@1 0.880 · 1.43× CPU</span>
+          <span class="work-arrow" aria-hidden="true">→</span>
         </a>
-        <a class="button secondary" href="https://m86865.tistory.com/" target="_blank" rel="noreferrer">
-          <i data-lucide="book-open"></i>
-          Blog
+
+        <a class="work-row" href="./systems.html">
+          <div class="work-main">
+            <span class="work-title" data-i18n="idx.d3Title">Agents · Voice — VideoAgent · Aira Voice Companion</span>
+            <span class="work-desc" data-i18n="idx.d3Desc">멀티모달 비동기 동시성 제어, WebSocket 상태 가드 기반 실시간 음성 라우팅</span>
+          </div>
+          <span class="work-metric">12 Runs · Dual-Path WS</span>
+          <span class="work-arrow" aria-hidden="true">→</span>
         </a>
-        <a class="button secondary" href="https://www.linkedin.com/in/gyeong-june-mun-4bb9b6387" target="_blank" rel="noreferrer">
-          <i data-lucide="linkedin"></i>
-          LinkedIn
+
+        <a class="work-row" href="./research.html">
+          <div class="work-main">
+            <span class="work-title" data-i18n="idx.d4Title">Research — 터널 MWD 이상탐지 · CCTV 낙석 탐지</span>
+            <span class="work-desc" data-i18n="idx.d4Desc">전남대 암석역학 및 지하공간 연구실 학부연구생 시절 수행한 비지도 지반 이상탐지 및 프레임 차분 결합 비전 필터링</span>
+          </div>
+          <span class="work-metric">IF F1 71.72% / 84.44%</span>
+          <span class="work-arrow" aria-hidden="true">→</span>
         </a>
-        <a class="button secondary" href="mailto:m86865@naver.com">
-          <i data-lucide="mail"></i>
-          Email
-        </a>
-        <a class="button secondary" href="#top">
-          <i data-lucide="arrow-up"></i>
-          <span data-i18n="contact.top">맨 위로</span>
+
+        <a class="work-row" href="./about.html">
+          <div class="work-main">
+            <span class="work-title" data-i18n="idx.d5Title">About — 학력 · 자원/AI 교육 · 자격 · 기술 스택</span>
+            <span class="work-desc" data-i18n="idx.d5Desc">전남대 에너지자원공학(전공 3.98/4.5), MS AI School 8기(956h), SSAFY 16기, 석유·자원·AI 교육 및 자격 이력</span>
+          </div>
+          <span class="work-metric">GPA 3.98 · 6 Credentials</span>
+          <span class="work-arrow" aria-hidden="true">→</span>
         </a>
       </div>
     </section>
-    <div class="circuit-terminal" data-circuit-end aria-hidden="true">
-      <span></span>
-      <small>PROCESS COMPLETE</small>
-    </div>
   </main>
 
-  <dialog class="project-modal" data-project-modal aria-labelledby="project-modal-title">
-    <div class="project-modal-shell">
-      <header class="project-modal-header">
-        <h2 id="project-modal-title" data-project-modal-title></h2>
-        <button type="button" class="project-modal-close" data-project-modal-close>
-          <i data-lucide="x"></i>
-          <span data-i18n="common.close">닫기</span>
-        </button>
-      </header>
-      <div class="project-modal-body" data-project-modal-body></div>
-    </div>
-  </dialog>
-
-  <footer class="footer">
-    <span>© 2026 문경준</span>
-    <span data-i18n="footer.built">Built with HTML, CSS, JavaScript</span>
+  <footer class="site-footer">
+    <span>© 2026 문경준 (Gyeong June Mun) · m86865@naver.com</span>
+    <span data-i18n="footer.note">AI &amp; Search Systems Portfolio</span>
   </footer>
+
+  <script src="./script.js"></script>
 </body>
 </html>

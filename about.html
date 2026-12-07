@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FCFCFA">
+  <title>About · 문경준</title>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("portfolio_vb_theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body data-title-ko="About · 문경준" data-title-en="About · Gyeong June Mun">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand-mark" href="./index.html" data-i18n="brand.name">문경준</a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <a class="nav-link" href="./index.html" data-i18n="nav.overview">Overview</a>
+        <a class="nav-link" href="./checkmate.html" data-i18n="nav.checkmate">RAG · Serving</a>
+        <a class="nav-link" href="./systems.html" data-i18n="nav.systems">Agents · Voice</a>
+        <a class="nav-link" href="./research.html" data-i18n="nav.research">Research</a>
+        <a class="nav-link" href="./about.html" aria-current="page" data-i18n="nav.about">About</a>
+      </nav>
+
+      <div class="nav-controls">
+        <button id="lang-toggle" class="ctrl-btn" type="button">EN</button>
+        <button id="theme-toggle" class="ctrl-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-shell">
+    <header class="page-header" style="border-bottom: 0; margin-bottom: 24px; padding-bottom: 0;">
+      <p class="kicker" data-i18n="abt.kicker">Background · Education · Credentials</p>
+      <h1 class="page-title" data-i18n="abt.title">학력 · 교육 · 자격 · 기술 스택</h1>
+    </header>
+
+    <section class="profile-row" aria-label="Profile">
+      <img class="profile-photo" src="./assets/profile/gyeongjun-profile.jpg" alt="문경준 프로필 사진">
+      <div>
+        <h2 class="profile-name" data-i18n="abt.name">문경준</h2>
+        <p class="profile-role" data-i18n="abt.role">Gyeong June Mun · AI / Search Systems Engineer</p>
+        <p class="profile-bio" data-i18n="abt.bio">기능을 만든 뒤에는 직접 수치를 재고 병목을 줄여 나가는 방식을 선호합니다. 법률 문서 검색·CPU 추론 경량화(CheckMate v2), 비동기 영상·음성 파이프라인, 지반 데이터 이상탐지 프로젝트를 진행했습니다.</p>
+        <div class="inline-links" style="margin-top: 0;">
+          <button type="button" class="btn-primary copy-email-btn" data-email="m86865@naver.com">
+            <span class="copy-email-label">m86865@naver.com</span>
+          </button>
+          <a class="quiet-link" href="https://github.com/ansrudwns" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a class="quiet-link" href="https://www.linkedin.com/in/gyeong-june-mun-4bb9b6387" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          <a class="quiet-link" href="https://m86865.tistory.com/" target="_blank" rel="noreferrer">Tistory ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="article-section" aria-labelledby="edu-title">
+      <h2 id="edu-title" class="sec-h2" style="margin-bottom: 16px;" data-i18n="abt.eduH">학력 및 집중 교육 이력</h2>
+      <div class="table-wrap">
+        <table class="clean-table">
+          <thead>
+            <tr>
+              <th>Period</th>
+              <th>Program / Institution</th>
+              <th>Focus &amp; Record</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono" style="white-space: nowrap;">2026.07 – Present</td>
+              <td><strong data-i18n="abt.ssafy">삼성청년SW·AI아카데미 (SSAFY 16기)</strong></td>
+              <td data-i18n="abt.ssafySub">Python 트랙 · 알고리즘 · SQL · Django/DRF · 실전 AI 프로젝트 (진행 중)</td>
+            </tr>
+            <tr>
+              <td class="mono" style="white-space: nowrap;">2025.09 – 2026.02</td>
+              <td><strong data-i18n="abt.ms">Microsoft AI School 8기 (대한상공회의소 956시간)</strong></td>
+              <td data-i18n="abt.msSub">Azure AI · RAG · FastAPI 서비스 설계 및 클라우드 배포 수료</td>
+            </tr>
+            <tr>
+              <td class="mono" style="white-space: nowrap;">2024.11 – 2025.07</td>
+              <td><strong data-i18n="abt.lab">전남대학교 암석역학 및 지하공간 연구실 (학부연구생)</strong></td>
+              <td data-i18n="abt.labSub">터널 천공(MWD) 비지도 이상탐지 · 노천광산 CCTV 낙석 후보 탐지 연구</td>
+            </tr>
+            <tr>
+              <td class="mono" style="white-space: nowrap;">2019.03 – 2026.02</td>
+              <td><strong data-i18n="abt.cn">전남대학교 에너지자원공학과 공학사</strong></td>
+              <td data-i18n="abt.cnSub">총 평점 3.68 / 4.5 · 전공 평점 3.98 / 4.5 · 석유공학실험(공극률·투과도) 및 저류공학 수치해(Hall–Yarborough) 이수</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="article-section" aria-labelledby="train-title">
+      <h2 id="train-title" class="sec-h2" style="margin-bottom: 16px;" data-i18n="abt.trainH">자원·에너지 및 AI 추가 교육 수료</h2>
+      <div class="table-wrap">
+        <table class="clean-table">
+          <thead>
+            <tr>
+              <th>Completed</th>
+              <th>Course / Program</th>
+              <th>Provider</th>
+              <th class="num">Hours / Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono" style="white-space: nowrap;">2026.05</td>
+              <td><strong data-i18n="abt.tr1">AI반도체 활용·응용 교육</strong></td>
+              <td data-i18n="abt.tr1Org">한국정보통신진흥협회(KAIT)</td>
+              <td class="num">12h</td>
+            </tr>
+            <tr>
+              <td class="mono" style="white-space: nowrap;">2026.03</td>
+              <td><strong data-i18n="abt.tr2">Claude with the Anthropic API</strong></td>
+              <td data-i18n="abt.tr2Org">Anthropic Skilljar</td>
+              <td class="num" data-i18n="abt.done">수료</td>
+            </tr>
+            <tr>
+              <td class="mono" style="white-space: nowrap;">2025.11</td>
+              <td><strong data-i18n="abt.tr3">Mathematics for Machine Learning (3 Courses)</strong></td>
+              <td data-i18n="abt.tr3Org">Imperial College London / Coursera</td>
+              <td class="num" data-i18n="abt.done">수료</td>
+            </tr>
+            <tr>
+              <td class="mono" style="white-space: nowrap;">2025.10</td>
+              <td><strong data-i18n="abt.tr4">AWS Cloud Solutions Architect · Generative AI Applications</strong></td>
+              <td data-i18n="abt.tr4Org">AWS / Coursera (수료 과정)</td>
+              <td class="num" data-i18n="abt.done">수료</td>
+            </tr>
+            <tr>
+              <td class="mono" style="white-space: nowrap;">2025.07</td>
+              <td><strong data-i18n="abt.tr5">탄소 포집·운송 및 저장(CCS) 전주기 경제성 평가</strong></td>
+              <td data-i18n="abt.tr5Org">한국해외자원산업협회</td>
+              <td class="num">18h</td>
+            </tr>
+            <tr>
+              <td class="mono" style="white-space: nowrap;">2025.06</td>
+              <td><strong data-i18n="abt.tr6">전략광물자원개발 전주기 핵심기술</strong></td>
+              <td data-i18n="abt.tr6Org">한국해외자원산업협회</td>
+              <td class="num">16h</td>
+            </tr>
+            <tr>
+              <td class="mono" style="white-space: nowrap;">2024.05</td>
+              <td><strong data-i18n="abt.tr7">자원개발 AI 실무교육</strong></td>
+              <td data-i18n="abt.tr7Org">한국해외자원산업협회 (교육 과정)</td>
+              <td class="num">15h</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="article-section" aria-labelledby="cert-title">
+      <h2 id="cert-title" class="sec-h2" style="margin-bottom: 16px;" data-i18n="abt.certH">보유 자격 및 어학</h2>
+      <div class="table-wrap">
+        <table class="clean-table">
+          <thead>
+            <tr>
+              <th>Credential</th>
+              <th>Issuer</th>
+              <th class="num">Date / ID</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>AICE Associate</strong></td>
+              <td>KT · 한국경제신문</td>
+              <td class="num">2026.08.29</td>
+            </tr>
+            <tr>
+              <td><strong>ADsP (데이터분석 준전문가)</strong></td>
+              <td>한국데이터산업진흥원</td>
+              <td class="num">2026.06.05 · ADsP-049016802</td>
+            </tr>
+            <tr>
+              <td><strong>Google Analytics Certification</strong></td>
+              <td>Google</td>
+              <td class="num">2026.04.11</td>
+            </tr>
+            <tr>
+              <td><strong>6Sigma Green Belt 1급</strong></td>
+              <td>한국자격검정평가진흥원</td>
+              <td class="num">2026.03.24 · 2023-005394</td>
+            </tr>
+            <tr>
+              <td><strong>Microsoft Certified: Azure AI Fundamentals (AI-900)</strong></td>
+              <td>Microsoft</td>
+              <td class="num">2026.01.23</td>
+            </tr>
+            <tr>
+              <td><strong>TOEIC Speaking 150 / 200 (Intermediate High)</strong></td>
+              <td>ETS</td>
+              <td class="num">2025.03.30</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="article-section" aria-labelledby="stack-title">
+      <h2 id="stack-title" class="sec-h2" style="margin-bottom: 16px;" data-i18n="abt.stackH">기술 스택 (활용 범위 기준)</h2>
+      <div class="stack-tiers">
+        <div class="stack-tier">
+          <h3 data-i18n="abt.s1H">주력 활용 · Core</h3>
+          <p data-i18n="abt.s1P">Python, FastAPI, RAG (BM25 · Dense · RRF), PyMuPDF, scikit-learn, pandas, pytest</p>
+        </div>
+        <div class="stack-tier">
+          <h3 data-i18n="abt.s2H">프로젝트 적용 · Applied</h3>
+          <p data-i18n="abt.s2P">ONNX Runtime (INT8), Cross-Encoder, Ollama, OpenAI / Gemini / Azure AI API, asyncio, WebSocket, OpenCV, YOLOv8, Docker, SQLite</p>
+        </div>
+        <div class="stack-tier">
+          <h3 data-i18n="abt.s3H">협업 · 학습 중 · Working / Learning</h3>
+          <p data-i18n="abt.s3P">Django / DRF (SSAFY), SQL, Git / GitHub</p>
+        </div>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="Page navigation">
+      <a class="pager-link" href="./research.html">← <span data-i18n="nav.research">Research</span></a>
+      <a class="pager-link" href="./index.html"><span data-i18n="nav.overview">Overview</span> →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 문경준 (Gyeong June Mun) · m86865@naver.com</span>
+    <span data-i18n="footer.note">AI &amp; Search Systems Portfolio</span>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
