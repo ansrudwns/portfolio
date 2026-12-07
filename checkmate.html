@@ -44,9 +44,9 @@
 
   <main id="main-content" class="page-shell">
     <header class="page-header">
-      <p class="kicker" data-i18n="cm.kicker">CheckMate v1 → v2 · Case Study</p>
-      <h1 class="page-title" data-i18n="cm.title">CheckMate v1 → v2: 측정 가능한 로컬 법률 계약 검증 시스템</h1>
-      <p class="page-lead" data-i18n="cm.lead">4인 팀 프로젝트(v1)에서 FastAPI 규칙·RAG 분리와 Azure 기반 마스킹·배포를 구현한 경험을 바탕으로, 외부 클라우드 의존을 제거하고 정량 평가가 가능한 로컬 버전(v2)을 단독 구축했습니다.</p>
+      <p class="kicker" data-i18n="cm.kicker">RAG · Serving · Case Study</p>
+      <h1 class="page-title" data-i18n="cm.title">CheckMate v1 → v2</h1>
+      <p class="page-lead" data-i18n="cm.lead">4인 팀 프로젝트(v1)로 만들었던 법률 계약 검증 서비스를 외부 클라우드 없이 로컬에서 돌아가게 다시 짜고, 검색·속도·개인정보 삭제까지 직접 수치로 확인한 v2입니다.</p>
       <p class="meta-inline" style="margin: 14px 0 0;" data-i18n="cm.meta">14개 법령 PDF · 2,315 조문 청크 · 19/19 pytest · ruff 0 errors · v1 Team (2025.12) → v2 Solo (2026.12)</p>
       <div class="inline-links">
         <a class="quiet-link" href="https://github.com/ansrudwns/checkmate-v2" target="_blank" rel="noreferrer">CheckMate v2 Repo ↗</a>
@@ -55,8 +55,8 @@
     </header>
 
     <section class="article-section with-divider" aria-labelledby="s1-title">
-      <h2 id="s1-title" class="sec-h2" data-i18n="cm.s1Title">v1 팀 프로젝트에서 v2 로컬 아키텍처로의 확장</h2>
-      <p class="sec-sub" data-i18n="cm.s1Desc">단기간 팀 협업으로 동작 검증까지 마친 v1 구조를 로컬 실행과 재현 가능한 벤치마크 중심으로 고도화했습니다.</p>
+      <h2 id="s1-title" class="sec-h2" data-i18n="cm.s1Title">팀 데모(v1)에서 로컬 검증본(v2)으로 옮기며 바뀐 점</h2>
+      <p class="sec-sub" data-i18n="cm.s1Desc">짧은 팀 기간에 돌아가는 데모부터 만들었던 v1 구조를 바탕으로, 클라우드 의존성을 덜어내고 각 단계를 로컬에서 다시 재볼 수 있게 뜯어고쳤습니다.</p>
 
       <figure class="figure-card" style="margin-bottom: 28px;">
         <div class="figure-surface">
@@ -132,38 +132,38 @@
             <text x="736" y="214" text-anchor="middle" font-size="10" class="mono-svg" style="fill: var(--muted);">FastAPI · Streamlit</text>
           </svg>
         </div>
-        <figcaption class="figure-caption" data-i18n="cm.archCap"><strong>로컬 전체 파이프라인:</strong> PDF 물리 삭제 후 결정론적 규칙 판정과 법령 하이브리드 RAG + ONNX INT8 리랭킹을 병렬 수행하고, SLM 생성 결과를 수치·조문 검증기로 점검해 API·UI로 반환합니다.</figcaption>
+        <figcaption class="figure-caption" data-i18n="cm.archCap"><strong>로컬 처리 흐름:</strong> PDF 개인정보를 먼저 물리 삭제한 뒤, 규칙 판정과 하이브리드 법령 RAG(+ONNX INT8 리랭킹)를 나란히 돌리고, SLM 답변도 수치 검증기로 한 번 더 확인해 내보냅니다.</figcaption>
       </figure>
 
       <div class="table-wrap">
         <table class="clean-table">
           <thead>
             <tr>
-              <th data-i18n="cm.t1Col1">계층</th>
+              <th data-i18n="cm.t1Col1">단계</th>
               <th data-i18n="cm.t1Col2">v1 팀 프로젝트 (2025.12 · 4인)</th>
-              <th data-i18n="cm.t1Col3">v2 단독 고도화 (2026.12 · 로컬)</th>
+              <th data-i18n="cm.t1Col3">v2 로컬 개선본 (2026.12 · 단독)</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong data-i18n="cm.r1K">조문 청킹 · 검색</strong></td>
-              <td data-i18n="cm.r1V1">Azure AI Search 3종 인덱스(법령·사례·서식) 기반 하이브리드 검색 분리 적용</td>
-              <td data-i18n="cm.r1V2">조/항 계층 법령 청킹(2,315청크) + Kiwi BM25 + E5 RRF + Cross-Encoder Rerank(R@1 0.8800)로 자체 벤치마크 구축</td>
+              <td data-i18n="cm.r1V1">Azure AI Search 3종 인덱스(법령·사례·서식)에 하이브리드 검색을 연결해 사용</td>
+              <td data-i18n="cm.r1V2">조/항 단위로 2,315청크를 자르고 Kiwi BM25 + E5 RRF + Cross-Encoder(R@1 0.8800)까지 8가지 조합을 직접 비교</td>
             </tr>
             <tr>
               <td><strong data-i18n="cm.r2K">CPU 리랭커 서빙</strong></td>
-              <td data-i18n="cm.r2V1">외부 클라우드 검색·임베딩 API 호출 중심(로컬 2차 리랭킹 미적용)</td>
-              <td data-i18n="cm.r2V2">길이 정렬 마이크로배칭(bs=4) + ORT 그래프 최적화 + Dynamic QInt8로 PyTorch 대비 1.43× 가속(865.91ms), 크기 4.0× 압축(112.7MB)</td>
+              <td data-i18n="cm.r2V1">외부 클라우드 검색·임베딩 API만 호출해 로컬 2차 리랭킹은 적용하지 못함</td>
+              <td data-i18n="cm.r2V2">길이순 정렬 마이크로배칭(bs=4) + ORT 그래프 최적화 + Dynamic QInt8로 PyTorch보다 1.43× 빠르게(865.91ms), 크기는 4.0× 작게(112.7MB) 줄임</td>
             </tr>
             <tr>
               <td><strong data-i18n="cm.r3K">계약 위험도 · LLM</strong></td>
-              <td data-i18n="cm.r3V1">FastAPI Python 규칙 판정·LLM 연동 구현 (한국어 복합 금액·소형 LLM 수치 검증 보강 필요 확인)</td>
-              <td data-i18n="cm.r3V2">복합 금액 파싱·합산 비율 보완(20/20 케이스 · 110/110 체크) + 오프라인 템플릿(0.13ms) + SLM 수치·조문 사후 검증기</td>
+              <td data-i18n="cm.r3V1">FastAPI 규칙 판정과 LLM 연동을 구현 (이후 한국어 복합 금액과 소형 LLM 수치 검증 보완 필요 확인)</td>
+              <td data-i18n="cm.r3V2">복합 금액·합산 비율 규칙 보강(20/20 케이스 · 110/110 체크) + 오프라인 템플릿(0.13ms) + SLM 수치·조문 검증기 추가</td>
             </tr>
             <tr>
               <td><strong data-i18n="cm.r4K">개인정보 보호 (PII)</strong></td>
-              <td data-i18n="cm.r4V1">Azure Document Intelligence OCR 좌표 + Language 탐지 기반 시각적 오버레이 마스킹</td>
-              <td data-i18n="cm.r4V2">PyMuPDF 물리 삭제(apply_redactions)로 텍스트 레이어까지 제거, 당사자 주소 자동 탐지 및 목적물 주소 보존(유출 0건)</td>
+              <td data-i18n="cm.r4V1">Azure Document Intelligence OCR 좌표 + Language 탐지로 PDF 위에 검은 박스 마스킹</td>
+              <td data-i18n="cm.r4V2">PyMuPDF(apply_redactions)로 텍스트 객체 자체를 지워 추출 유출 0건을 확인했고, 당사자 주소는 가리고 목적물 주소는 남김</td>
             </tr>
           </tbody>
         </table>
@@ -171,8 +171,8 @@
     </section>
 
     <section class="article-section with-divider" aria-labelledby="s2-title">
-      <h2 id="s2-title" class="sec-h2" data-i18n="cm.s2Title">50개 실제 질의 기반 8-Way 검색 성능 비교</h2>
-      <p class="sec-sub" data-i18n="cm.s2Desc">동일 코퍼스(2,315 조문 청크)에서 워밍업 지연 시간(ms)과 Recall@1 · MRR@10을 통제 측정했습니다.</p>
+      <h2 id="s2-title" class="sec-h2" data-i18n="cm.s2Title">50개 실제 질의로 해본 8-Way 검색 비교</h2>
+      <p class="sec-sub" data-i18n="cm.s2Desc">같은 2,315개 조문 청크 위에서 워밍업 후 지연 시간(ms)과 Recall@1 · MRR@10을 맞춰 비교해 봤습니다.</p>
 
       <figure class="figure-card">
         <div class="figure-surface">
@@ -227,7 +227,7 @@
             <text x="620" y="250" font-size="11.5" font-weight="600" class="mono-svg" style="fill: var(--accent);">0.880 / 0.913 · 1084ms</text>
           </svg>
         </div>
-        <figcaption class="figure-caption" data-i18n="cm.fig1Cap"><strong>해석:</strong> 공백 토크나이저 위에서 조문 청킹만 바꿨을 때는 R@1 0.400 → 0.440에 그쳤으나, 한국어 형태소(Kiwi) 적용만으로 0.780(+34.0%p)까지 상승했습니다. 최종 Hybrid RRF + Cross-Encoder Top-10 리랭킹이 Recall@1 0.8800, MRR@10 0.9125를 달성했고 Top-20 리랭킹 대비 지연 시간은 약 2배 빠르면서 Recall@1도 앞섰습니다.</figcaption>
+        <figcaption class="figure-caption" data-i18n="cm.fig1Cap"><strong>살펴본 결과:</strong> 공백 토크나이저 상태에서는 조문 단위로 잘라도 R@1이 0.400 → 0.440에 그쳤지만, 한국어 형태소(Kiwi)를 붙이자 0.780(+34.0%p)까지 올랐습니다. 최종 Hybrid RRF + Top-10 리랭킹이 Recall@1 0.8800, MRR@10 0.9125로 가장 좋았고 Top-20 리랭킹보다 약 2배 빠르면서도 Top-1 적중이 앞섰습니다.</figcaption>
       </figure>
 
       <div class="table-wrap" style="margin-top: 28px;">
@@ -278,12 +278,12 @@
           </tbody>
         </table>
       </div>
-      <p class="figure-caption" data-i18n="cm.fig2Cap"><strong>질의 유형별 보완 관계:</strong> 구어체 의역(14건)은 Rerank가 Hybrid 대비 R@1을 +15%p 끌어올렸고(0.64 → 0.79), 특약 조항(4건)에서 Dense E5 단독(0.25)이 실패한 사례를 Kiwi BM25 + Rerank 결합이 0.75 / MRR 0.875로 복구했습니다.</p>
+      <p class="figure-caption" data-i18n="cm.fig2Cap"><strong>질의 유형별 차이:</strong> 구어체 의역(14건)은 리랭킹을 붙이자 R@1이 0.64 → 0.79(+15%p)로 올랐고, 특약 조항(4건)은 Dense E5 혼자선 0.25에 그쳤지만 Kiwi BM25 + 리랭크 조합이 0.75 / MRR 0.875로 건져 올렸습니다.</p>
     </section>
 
     <section class="article-section with-divider" aria-labelledby="s3-title">
-      <h2 id="s3-title" class="sec-h2" data-i18n="cm.s3Title">ONNX INT8 리랭커 CPU 서빙 병목 해결</h2>
-      <p class="sec-sub" data-i18n="cm.s3Desc">동일 Top-10 RRF 후보 500쌍(Ryzen AI 5 340 CPU, 1회 워밍업)에서 초기 ONNX FP32 역전 현상을 프로파일링으로 해결했습니다.</p>
+      <h2 id="s3-title" class="sec-h2" data-i18n="cm.s3Title">ONNX INT8 리랭커 CPU 속도 역전 풀기</h2>
+      <p class="sec-sub" data-i18n="cm.s3Desc">같은 Top-10 RRF 후보 500쌍(Ryzen AI 5 340 CPU, 워밍업 1회)에서 처음에 ONNX FP32가 오히려 느려졌던 원인을 찾아 손봤습니다.</p>
 
       <figure class="figure-card">
         <div class="figure-surface">
@@ -338,18 +338,18 @@
             <text x="766" y="210" text-anchor="end" font-size="11.5" font-weight="600" class="mono-svg" style="fill: var(--ink);">0.9552</text>
           </svg>
         </div>
-        <figcaption class="figure-caption" data-i18n="cm.fig3Cap"><strong>실측 결과:</strong> Top-1 Agreement 98.0%, Score Corr 0.9552를 유지하면서 모델 파일 크기를 448.9 MB → 112.7 MB(4.0×)로 줄이고 PyTorch 대비 1.43× 빠른 865.91ms를 달성했습니다.</figcaption>
+        <figcaption class="figure-caption" data-i18n="cm.fig3Cap"><strong>측정 결과:</strong> Top-1 일치율 98.0%, 점수 상관계수 0.9552를 지키면서 모델 크기를 448.9 MB → 112.7 MB(4.0×)로 줄이고 PyTorch 대비 1.43× 빠른 865.91ms를 만들었습니다.</figcaption>
       </figure>
 
       <div class="note-line">
-        <h4 data-i18n="cm.onnxH">초기 ONNX FP32가 PyTorch보다 2.4배 느렸던 원인과 해결</h4>
-        <p data-i18n="cm.onnxP">법령 청크 길이가 46~1,800자로 편차가 커 10건 통배치(2_onnx_fp32_full) 시 최대 길이에 맞춘 패딩 연산 낭비와 그래프 미퓨전이 결합해 2,987.38ms(0.41×)까지 느려졌습니다. 이를 길이순 정렬 마이크로배칭(bs=4)으로 1,401.26ms(2.13× 단축, 로짓 상관계수 1.0000)까지 줄인 뒤, ORT 그래프 최적화와 Dynamic QInt8 양자화를 적용해 최종 865.91ms(1.43×)에 도달했습니다.</p>
+        <h4 data-i18n="cm.onnxH">왜 처음엔 ONNX FP32가 PyTorch보다 2.4배 느렸을까?</h4>
+        <p data-i18n="cm.onnxP">법령 청크 길이가 46자부터 1,800자까지 들쭉날쭉해서 10건을 한 배치(2_onnx_fp32_full)로 묶어 넣으니 가장 긴 문서에 맞춰 패딩 연산이 불필요하게 불어나 2,987.38ms(0.41×)까지 느려졌습니다. 길이순으로 정렬해 bs=4로 나눠 패딩을 줄이자 1,401.26ms(2.13× 단축, 점수 상관계수 1.0000)로 내려왔고, 여기에 ORT 그래프 최적화와 Dynamic QInt8 양자화를 더해 865.91ms(1.43×)까지 끌어내렸습니다.</p>
       </div>
     </section>
 
     <section class="article-section" aria-labelledby="s4-title">
-      <h2 id="s4-title" class="sec-h2" data-i18n="cm.s4Title">실구동 화면으로 검증한 PII 물리 삭제 및 SLM 수치 검증</h2>
-      <p class="sec-sub" data-i18n="cm.s4Desc">임대차 계약서 샘플 PDF를 Streamlit 검증 UI에서 실행해 텍스트 레이어 삭제와 SLM 응답 비교를 확인한 화면입니다.</p>
+      <h2 id="s4-title" class="sec-h2" data-i18n="cm.s4Title">실행 화면으로 확인한 PII 삭제와 SLM 수치 검증</h2>
+      <p class="sec-sub" data-i18n="cm.s4Desc">샘플 임대차 계약서 PDF를 Streamlit 화면에서 돌려 텍스트 레이어 삭제 결과와 SLM 출력 차이를 확인했습니다.</p>
 
       <div class="two-col">
         <figure class="figure-card" style="margin-top: 0;">
@@ -359,7 +359,7 @@
               <span class="plate-zoom-hint" data-i18n="common.zoomHint">원본 크기 보기</span>
             </button>
           </div>
-          <figcaption class="figure-caption" data-i18n="cm.fig4Cap"><strong>PyMuPDF 물리 삭제 실측:</strong> 임대인 성명·주민번호·계좌·연락처와 임대인 자택 주소를 자동 탐지·삭제(Redacted boxes: 10, PERSONAL_ADDRESS: 1)한 후에도 분석 대상 소재지(연남동 224-18 302호)는 text layer에 온전히 보존되며 잔존 PII는 0건입니다.</figcaption>
+          <figcaption class="figure-caption" data-i18n="cm.fig4Cap"><strong>PyMuPDF 물리 삭제 화면:</strong> 임대인 성명·주민번호·계좌·연락처와 자택 주소까지 10곳(PERSONAL_ADDRESS: 1)을 지운 뒤에도 분석에 필요한 목적물 주소(연남동 224-18 302호)는 text layer에 그대로 남고 PII 유출은 0건이었습니다.</figcaption>
         </figure>
 
         <figure class="figure-card" style="margin-top: 0;">
@@ -369,30 +369,30 @@
               <span class="plate-zoom-hint" data-i18n="common.zoomHint">원본 크기 보기</span>
             </button>
           </div>
-          <figcaption class="figure-caption" data-i18n="cm.fig5Cap"><strong>SLM 수치 축약 탐지 사례:</strong> 동일 계약에 대해 오프라인 템플릿(0.13ms)은 합산 부채비율 92.5%를 명시한 반면, 로컬 exaone3.5:2.4b(41.65s)는 이를 누락하고 단독 전세가율 55.0%만 출력했습니다. 이 실측 버그를 근거로 생성 후 verify_advice_grounding() 검증기와 템플릿 폴백을 필수 레이어로 고정했습니다.</figcaption>
+          <figcaption class="figure-caption" data-i18n="cm.fig5Cap"><strong>SLM 수치 누락 포착:</strong> 같은 계약서에 대해 오프라인 템플릿(0.13ms)은 합산 부채비율 92.5%를 짚어낸 반면, 로컬 exaone3.5:2.4b(41.65s)는 이 수치를 빼먹고 단독 전세가율 55.0%만 적었습니다. 이 사례를 보고 답변 뒤 verify_advice_grounding() 검증과 템플릿 폴백을 필수로 붙였습니다.</figcaption>
         </figure>
       </div>
 
       <div class="refine-block" aria-label="CheckMate v2 limitations and refinement">
         <div class="refine-row">
-          <div class="refine-label" data-i18n="cm.limL">01 · 한계 및 트레이드오프</div>
+          <div class="refine-label" data-i18n="cm.limL">01 · 아쉬운 점과 한계</div>
           <ul class="refine-list">
-            <li data-i18n="cm.lim1"><strong>평가셋 표본 및 자기 평가 편향:</strong> 50개 질의셋(임대차 25·근로 25, 특히 <code>special_term</code> N=4)은 직접 구성한 소규모 벤치마크이므로 외부 미관측 법률 질의 전반으로 과대 일반화할 수 없습니다.</li>
-            <li data-i18n="cm.lim2"><strong>CPU 지연 &amp; 스캔 PDF 입력 경계:</strong> ONNX INT8 리랭커는 로컬 CPU 기준 평균 <code>865.91ms</code>(P95 <code>1,232.74ms</code>)로 단일 검증엔 무리가 없으나 동시 요청 환경에선 병목이 될 수 있으며, PyMuPDF 물리 삭제는 텍스트 레이어 PDF에만 동작하므로 스캔 이미지 PDF에는 OCR 좌표 연동이 필요합니다.</li>
+            <li data-i18n="cm.lim1"><strong>작은 자체 평가셋 한계:</strong> 50개 질의(임대차 25·근로 25, 특히 <code>special_term</code> N=4)를 제가 직접 만들었기 때문에, 다른 외부 법률 질의에서도 똑같은 수치가 나온다고 보긴 어렵습니다.</li>
+            <li data-i18n="cm.lim2"><strong>CPU 지연과 스캔 PDF 예외:</strong> 로컬 CPU에서 ONNX INT8 리랭커가 평균 <code>865.91ms</code>(P95 <code>1,232.74ms</code>)라 혼자 쓸 땐 괜찮지만 동시 접속이 몰리면 느려질 수 있습니다. PyMuPDF 삭제도 텍스트 레이어가 있는 PDF만 지우기 때문에 스캔 이미지 PDF는 OCR 좌표를 다시 연결해야 합니다.</li>
           </ul>
         </div>
         <div class="refine-row">
-          <div class="refine-label is-applied" data-i18n="cm.fixL">02 · 적용한 완화 조치</div>
+          <div class="refine-label is-applied" data-i18n="cm.fixL">02 · 지금까지 손본 것</div>
           <ul class="refine-list">
-            <li data-i18n="cm.fix1"><strong>빠른 1차 경로 &amp; 결정론적 분리:</strong> 정형·수치 조건은 <code>31.32ms</code> Hybrid RRF와 <code>0.13ms</code> 규칙 엔진·오프라인 템플릿으로 먼저 처리할 수 있게 계층을 분리하고, SLM 생성 시 <code>verify_advice_grounding()</code>으로 수치 누락(<code>92.5% → 55.0%</code>)을 차단했습니다.</li>
-            <li data-i18n="cm.fix2"><strong>단위·회귀 검증 자동화:</strong> 한국어 복합 금액 파싱·합산 비율·Redaction 유출 0건 등을 20건 결정론적 시나리오(<code>110/110</code> 체크)와 <code>pytest</code> 스위트로 고정해 수정 시 회귀를 즉시 탐지하도록 구성했습니다.</li>
+            <li data-i18n="cm.fix1"><strong>빠른 1차 경로와 검증기 분리:</strong> 정형·수치 판정은 <code>31.32ms</code> Hybrid RRF와 <code>0.13ms</code> 규칙·템플릿으로 먼저 처리하고, SLM이 돌 때는 <code>verify_advice_grounding()</code>으로 수치 누락(<code>92.5% → 55.0%</code>)을 막았습니다.</li>
+            <li data-i18n="cm.fix2"><strong>회귀 테스트 고정:</strong> 한국어 복합 금액 파싱, 합산 비율 계산, Redaction 유출 0건 등을 20개 시나리오(<code>110/110</code> 체크)와 <code>pytest</code>로 묶어 코드 수정 후 깨지는 부분이 바로 드러나게 했습니다.</li>
           </ul>
         </div>
         <div class="refine-row">
-          <div class="refine-label is-next" data-i18n="cm.nextL">03 · 후속 고도화 설계</div>
+          <div class="refine-label is-next" data-i18n="cm.nextL">03 · 다음에 보완할 점</div>
           <ul class="refine-list">
-            <li data-i18n="cm.next1"><strong>질의 유형 기반 선택적 리랭킹 &amp; 평가셋 확장:</strong> <code>exact_term</code>·<code>numerical_condition</code>처럼 Hybrid RRF만으로 <code>R@1 0.94</code>를 기록한 질의는 리랭킹을 생략하고 구어체·특약 질의만 선별 통과시켜 평균 지연을 줄이며, 외부 질의 기반 평가셋을 확장할 계획입니다.</li>
-            <li data-i18n="cm.next2"><strong>스캔 PDF OCR 폴백 &amp; 검증기 보강:</strong> 텍스트 레이어가 비어 있는 PDF 감지 시 로컬 OCR 좌표 추출 → 이미지 마스킹 경로로 자동 분기하고, <code>verify_advice_grounding()</code>의 수치·조문 대조 규칙을 보강할 계획입니다.</li>
+            <li data-i18n="cm.next1"><strong>질의별 선택 리랭킹과 평가셋 보강:</strong> Hybrid RRF만으로 <code>R@1 0.94</code>가 나오는 <code>exact_term</code>·<code>numerical_condition</code> 질의는 리랭커를 건너뛰어 평균 지연을 더 낮추고, 외부 질의셋을 모아 평가 폭을 넓힐 생각입니다.</li>
+            <li data-i18n="cm.next2"><strong>스캔 PDF OCR 폴백:</strong> 텍스트 레이어가 비어 있는 PDF가 들어오면 로컬 OCR 좌표를 뽑아 이미지 마스킹으로 넘기도록 분기를 넣고, <code>verify_advice_grounding()</code> 대조 규칙도 늘릴 계획입니다.</li>
           </ul>
         </div>
       </div>
@@ -406,7 +406,7 @@
 
   <footer class="site-footer">
     <span>© 2026 문경준 (Gyeong June Mun) · m86865@naver.com</span>
-    <span data-i18n="footer.note">AI &amp; Search Systems Portfolio</span>
+    <span data-i18n="footer.note">AI & Search Systems Portfolio</span>
   </footer>
 
   <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-title">

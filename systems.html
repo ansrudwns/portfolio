@@ -45,20 +45,20 @@
   <main id="main-content" class="page-shell">
     <header class="page-header">
       <p class="kicker" data-i18n="sys.kicker">Agents · Voice · Multimodal</p>
-      <h1 class="page-title" data-i18n="sys.title">멀티모달 비동기 · 실시간 음성 라우팅</h1>
-      <p class="page-lead" data-i18n="sys.lead">해커톤과 팀 협업에서 동시성 손실 격리와 WebSocket 상태 가드를 실제 코드 기준으로 구현한 프로젝트들입니다.</p>
+      <h1 class="page-title" data-i18n="sys.title">멀티모달 · 음성 파이프라인</h1>
+      <p class="page-lead" data-i18n="sys.lead">해커톤과 팀 프로젝트에서 긴 영상 병렬 처리와 WebSocket 음성 턴 제어를 직접 코드를 짜며 다룬 기록입니다.</p>
     </header>
 
     <section class="article-section with-divider" aria-labelledby="va-title">
       <div class="item-head">
-        <h2 id="va-title" class="sec-h2" data-i18n="sys.vaTitle">VideoAgent · KRAFTON AI R&amp;D Hackathon</h2>
+        <h2 id="va-title" class="sec-h2" data-i18n="sys.vaTitle">VideoAgent · KRAFTON AI R&D Hackathon</h2>
         <span class="item-meta" data-i18n="sys.vaDate">Solo Finalist · 2026.04</span>
       </div>
 
       <ul class="prose-points">
-        <li><strong data-i18n="common.problem">문제:</strong><span data-i18n="sys.vaP">제한 시간 900초 내에 장편 영상 20문항을 처리해야 했으며, 단일 장편 호출(기존 Google API 20분 초과 타임아웃)로는 제한 시간과 429 레이트 리밋을 견디기 어려웠습니다.</span></li>
-        <li><strong data-i18n="common.arch">구현:</strong><span data-i18n="sys.vaA">FFmpeg(720px·2fps·300s, -reset_timestamps 0) 분할과 2중 asyncio.Semaphore(5×3)·지수 백오프(4^n / 2^n), Flash-Lite Map → Pro 2단계 자기검열 Reduce 및 asyncio.Lock 증분 저장을 구축했습니다.</span></li>
-        <li><strong data-i18n="common.result">결과:</strong><span data-i18n="sys.vaO">개인 본선 진출 후 비동기 파이프라인을 분리 기록했으며, 12건의 탐색 재실행에서 190.19~666.17초(중앙값 329.36초)로 모두 900초 상한 내 완료를 확인했습니다.</span></li>
+        <li><strong data-i18n="common.problem">문제:</strong><span data-i18n="sys.vaP">제한 시간 900초 안에 긴 영상 20문항을 풀어야 했는데, 영상을 통째로 부르면(기존 Google API 20분 초과 타임아웃) 시간 초과와 429 레이트 리밋에 걸리기 쉬웠습니다.</span></li>
+        <li><strong data-i18n="common.arch">구현:</strong><span data-i18n="sys.vaA">FFmpeg(720px·2fps·300s, -reset_timestamps 0)로 구간을 나누고 2중 asyncio.Semaphore(5×3)와 지수 백오프(4^n / 2^n), Flash-Lite Map → Pro 2패스 Reduce, asyncio.Lock 중간 저장을 붙였습니다.</span></li>
+        <li><strong data-i18n="common.result">결과:</strong><span data-i18n="sys.vaO">개인 본선 진출 후 비동기 재실행본을 분리해 기록했고, 12번의 탐색 실행에서 190.19~666.17초(중앙값 329.36초)로 모두 900초 안에 끝나는 것을 확인했습니다.</span></li>
       </ul>
 
       <p class="meta-inline">Python · asyncio · FFmpeg · Gemini Flash-Lite / Pro</p>
@@ -129,7 +129,7 @@
             <text x="566" y="189" font-size="9.2" class="mono-svg" style="fill: var(--muted);">Max-retry fail → NO_RELEVANT_EVENTS</text>
           </svg>
         </div>
-        <figcaption class="figure-caption" data-i18n="sys.vaArchCap"><strong>비동기 Map/Reduce 파이프라인:</strong> 영상별 외부 풀(Semaphore 5)과 청크별 내부 풀(Semaphore 3)로 최대 동시 호출을 15건으로 제한하고, 각 단계의 실패를 지수 백오프·대체 문자열·Lock 저장으로 격리했습니다.</figcaption>
+        <figcaption class="figure-caption" data-i18n="sys.vaArchCap"><strong>비동기 Map/Reduce 흐름:</strong> 영상 풀(Semaphore 5)과 청크 풀(Semaphore 3)로 동시 API 호출을 최대 15개로 묶고, 단계별 실패는 백오프·대체 문자열·Lock 저장으로 넘겨 전체가 같이 죽지 않게 나눴습니다.</figcaption>
       </figure>
 
       <figure class="figure-card" style="margin-top: 24px;">
@@ -210,38 +210,38 @@
             <text x="765" y="318" text-anchor="end" font-size="10.5" font-weight="600" class="mono-svg" style="fill: var(--accent);">900s Limit</text>
           </svg>
         </div>
-        <figcaption class="figure-caption" data-i18n="sys.vaRunsCap"><strong>단계별 탐색 실행 시간(N=12):</strong> 기존 단일 장편 호출(20분 초과 타임아웃)과 달리 4단계 개선 실험의 12건 모두 190.19~666.17s(전체 중앙값 329.36s)로 900s 상한 내 완료를 기록했습니다. Stage 3~4는 스마트 청킹과 Pro 자기검열 패스가 추가되며 실행 폭이 넓어졌습니다.</figcaption>
+        <figcaption class="figure-caption" data-i18n="sys.vaRunsCap"><strong>단계별 탐색 실행 시간(N=12):</strong> 단일 호출(20분 초과 타임아웃)과 달리 4단계 실험의 12건 모두 190.19~666.17s(중앙값 329.36s)로 900s 안에 마쳤습니다. 다만 Stage 3~4는 스마트 청킹과 Pro 자기검열을 추가하면서 실행 시간 폭이 넓어졌습니다.</figcaption>
       </figure>
 
       <div class="table-wrap" style="margin-top: 26px;">
         <table class="clean-table">
           <thead>
             <tr>
-              <th data-i18n="sys.vaTh1">설계 요소</th>
-              <th data-i18n="sys.vaTh2">구현 파라미터 (실코드)</th>
-              <th data-i18n="sys.vaTh3">설계 근거 및 트레이드오프</th>
+              <th data-i18n="sys.vaTh1">구성 요소</th>
+              <th data-i18n="sys.vaTh2">코드에 넣은 설정</th>
+              <th data-i18n="sys.vaTh3">왜 이렇게 짰는지 · 주의할 점</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong data-i18n="sys.vaR1K">FFmpeg 전처리 · 분할</strong></td>
               <td class="mono">scale=720:-2, fps=2, crf 28, -an, segment_time=300, -reset_timestamps 0</td>
-              <td data-i18n="sys.vaR1V">페이로드 크기와 API 타임아웃 위험을 줄이면서 구간 간 절대 시각 [MM:SS]을 유지</td>
+              <td data-i18n="sys.vaR1V">파일 크기와 타임아웃 위험을 낮추면서도 구간을 넘나드는 [MM:SS] 절대 시각은 그대로 유지</td>
             </tr>
             <tr>
               <td><strong data-i18n="sys.vaR2K">2중 Semaphore · 백오프</strong></td>
               <td class="mono">Semaphore(5) × Semaphore(3), 4^n (×3) / 2^n (×4)</td>
-              <td data-i18n="sys.vaR2V">최대 15개 동시 청크 호출로 429 폭주를 제한하고, 초과 실패 청크는 NO_RELEVANT_EVENTS로 격리</td>
+              <td data-i18n="sys.vaR2V">동시 호출을 15개로 제한해 429 에러를 흡수하고, 끝내 실패한 청크만 NO_RELEVANT_EVENTS로 건너뜀</td>
             </tr>
             <tr>
               <td><strong data-i18n="sys.vaR3K">Map/Reduce · 3단 파서</strong></td>
               <td class="mono">Flash-Lite Map → Pro ×2 (PoE + Self-Critique) → extract_answer_letter()</td>
-              <td data-i18n="sys.vaR3V">추론 단가를 낮추되 자기검열로 중복 계수 오류를 점검하고, XML 누락 시 후미·단독 대문자·1차 응답 순 폴백</td>
+              <td data-i18n="sys.vaR3V">1차 스캔은 Flash-Lite에 맡기고 Pro가 두 번 검수하며, XML 태그가 빠져도 후미·단독 대문자·1차 답 순으로 추출</td>
             </tr>
             <tr>
-              <td><strong data-i18n="sys.vaR4K">Lock 저장 · 실험 경계</strong></td>
+              <td><strong data-i18n="sys.vaR4K">Lock 저장 · 실험 범위</strong></td>
               <td class="mono">asyncio.Lock → submission.txt, finally chunk unlink</td>
-              <td data-i18n="sys.vaR4V">비동기 완료 순서와 무관하게 중간 결과를 보존. 단, 12건 로그는 가변 설정 탐색 기록이며 통제 벤치마크가 아님</td>
+              <td data-i18n="sys.vaR4V">비동기 완료 순서가 섞여도 파일이 꼬이지 않게 보호. 다만 12건은 설정을 바꿔본 탐색 로그이지 정답률 벤치마크는 아님</td>
             </tr>
           </tbody>
         </table>
@@ -249,24 +249,24 @@
 
       <div class="refine-block" aria-label="VideoAgent limitations and refinement">
         <div class="refine-row">
-          <div class="refine-label" data-i18n="sys.vaLimL">01 · 한계 및 원인 분석</div>
+          <div class="refine-label" data-i18n="sys.vaLimL">01 · 아쉬운 점과 한계</div>
           <ul class="refine-list">
-            <li data-i18n="sys.vaLim1"><strong>결선 중단 코드 회고 (postmortem_blog.md):</strong> 업로드 <code>PROCESSING</code> 상태 폴링의 타임아웃 부재, <code>asyncio.gather()</code> 예외 시 잔여 태스크의 세마포어 점유, 429 재시도 시 동일 API 키 재사용 경로를 잠재 중단 원인으로 식별했습니다 <em>(외부 API 장애 단정과 코드상 중단 가능 경로를 분리 기록)</em>.</li>
-            <li data-i18n="sys.vaLim2"><strong>잔여 구조 한계 (P07):</strong> 300초 분할·2fps 압축 특성상 짧은 이벤트나 청크 경계 장면이 누락될 수 있고, <code>asyncio.Lock</code> 저장은 동시 쓰기 경합 방지 목적이며 강제 종료 자동 복구까지 보장하지 않습니다. 12회 재실행은 가변 설정 탐색 로그이므로 통제된 정답 평가셋이 부재합니다.</li>
+            <li data-i18n="sys.vaLim1"><strong>결선 중단 회고 (postmortem_blog.md):</strong> 코드 리뷰에서 업로드 <code>PROCESSING</code> 폴링 타임아웃 누락, <code>asyncio.gather()</code> 예외 시 남은 태스크의 세마포어 점유, 429 재시도 시 같은 API 키 재사용 등 멈출 수 있는 경로 3가지를 찾았습니다 <em>(실제 API 장애 단정과는 구분해 적었습니다)</em>.</li>
+            <li data-i18n="sys.vaLim2"><strong>남은 구조 한계 (P07):</strong> 300초·2fps 분할이라 짧은 사건이나 청크 경계 장면이 빠질 수 있고, <code>asyncio.Lock</code>은 동시 쓰기 충돌만 막아 강제 종료 복구까지 보장하진 않습니다. 고정 정답셋이 없어 12번 실행은 시간 기록만 담고 있습니다.</li>
           </ul>
         </div>
         <div class="refine-row">
-          <div class="refine-label is-applied" data-i18n="sys.vaFixL">02 · 사후 코드 개선</div>
+          <div class="refine-label is-applied" data-i18n="sys.vaFixL">02 · 지금까지 손본 것</div>
           <ul class="refine-list">
-            <li data-i18n="sys.vaFix1"><strong>인라인 업로드 + 2중 세마포어:</strong> 파일 상태 폴링 대신 인라인 바이트(<code>Part.from_bytes</code>)로 전환하고 <code>Semaphore(5) × Semaphore(3)</code>(최대 15 호출)·지수 백오프(<code>4^n</code>/<code>2^n</code>)·청크 실패 시 <code>NO_RELEVANT_EVENTS</code> 격리를 적용해 12건 탐색 실행 모두 900s 내 완료를 확인했습니다.</li>
-            <li data-i18n="sys.vaFix2"><strong>리소스·결과 격리:</strong> <code>asyncio.Lock</code> 증분 저장(<code>submission.txt</code>)과 <code>finally</code> 임시 청크 즉시 삭제로 장시간 실행 중 누적 손실과 디스크 점유를 줄였습니다.</li>
+            <li data-i18n="sys.vaFix1"><strong>인라인 전송과 2중 세마포어:</strong> 파일 상태 폴링을 빼고 인라인 바이트(<code>Part.from_bytes</code>)로 바꾸면서 <code>Semaphore(5) × Semaphore(3)</code>(최대 15 호출)·지수 백오프(<code>4^n</code>/<code>2^n</code>)·청크 실패 격리를 적용해 12건 탐색 실행 모두 900s 내 완료를 확인했습니다.</li>
+            <li data-i18n="sys.vaFix2"><strong>임시 파일·결과 정리:</strong> <code>asyncio.Lock</code>으로 <code>submission.txt</code>를 영상마다 백업하고, <code>finally</code>에서 임시 청크를 바로 지워 디스크가 차지 않도록 했습니다.</li>
           </ul>
         </div>
         <div class="refine-row">
-          <div class="refine-label is-next" data-i18n="sys.vaNextL">03 · 후속 보완 설계</div>
+          <div class="refine-label is-next" data-i18n="sys.vaNextL">03 · 다음에 보완할 점</div>
           <ul class="refine-list">
-            <li data-i18n="sys.vaNext1"><strong>Hard Timeout &amp; 태스크 취소 정리 (refined-after-review):</strong> 청크별 <code>asyncio.wait_for</code> 상한, <code>asyncio.gather(..., return_exceptions=True)</code>, 재시도 루프 내 동적 클라이언트 로테이션으로 좀비 태스크와 키 고착을 원천 차단하는 구조를 설계했습니다.</li>
-            <li data-i18n="sys.vaNext2"><strong>경계 손실 보완 &amp; 통제 평가셋:</strong> 300초 청크 경계에 짧은 오버랩 버퍼와 오디오/프레임 샘플링 분리를 검토하고, 공개 가능한 소규모 샘플 평가셋으로 완료 시간·답변 일관성·실패 모드 로그를 통제 측정할 계획입니다.</li>
+            <li data-i18n="sys.vaNext1"><strong>타임아웃과 태스크 정리 (refined-after-review):</strong> 청크별 <code>asyncio.wait_for</code> 상한, <code>asyncio.gather(..., return_exceptions=True)</code>, 재시도 루프 안 동적 키 교체를 넣어 좀비 태스크와 키 고착을 막는 구조로 다듬으려 합니다.</li>
+            <li data-i18n="sys.vaNext2"><strong>경계 보완과 소규모 평가셋:</strong> 300초 청크 경계에 짧은 오버랩을 두거나 오디오·프레임 샘플링을 나누고, 공개 가능한 작은 평가셋으로 실행 시간과 답 일관성을 같이 재볼 계획입니다.</li>
           </ul>
         </div>
       </div>
@@ -279,9 +279,9 @@
       </div>
 
       <ul class="prose-points">
-        <li><strong data-i18n="common.problem">문제:</strong><span data-i18n="sys.airaP">실시간 WebSocket 음성 대화에서 정형 명령을 매번 LLM으로 분류하는 지연과, 외부 도구 결과 주입 전 모델이 먼저 오디오를 발화해 턴이 겹치는 문제가 핵심이었습니다.</span></li>
-        <li><strong data-i18n="common.arch">구현:</strong><span data-i18n="sys.airaA">개인 PoC 레포에서 Azure STT·Gemini Tool Calling·Vision·AI Search 메모리를 독립 검증한 뒤, 팀 백엔드에 7종 규칙 분기(fast_route_intent)·4.0초 폴백 라우터·arm_live_response_gate() 상태 가드를 통합했습니다.</span></li>
-        <li><strong data-i18n="common.result">결과:</strong><span data-i18n="sys.airaO">직접 오디오 차단(2.0s/2.2s)과 후속 뉴스·교통 턴 가드(1.2s + 0.8s)를 코드로 고정했으며, 개인 PoC 레포와 팀 백엔드 포크의 기여 경계를 커밋 단위로 분리 문서화했습니다.</span></li>
+        <li><strong data-i18n="common.problem">문제:</strong><span data-i18n="sys.airaP">실시간 WebSocket 음성 대화에서 뻔한 명령(타이머·날씨·지하철)까지 매번 LLM을 거치는 지연과, 도구 결과가 오기 전에 모델이 먼저 말을 꺼내 턴이 겹치는 문제가 있었습니다.</span></li>
+        <li><strong data-i18n="common.arch">구현:</strong><span data-i18n="sys.airaA">개인 PoC 레포에서 Azure STT·Gemini Tool Calling·Vision·AI Search 메모리를 먼저 따로 확인한 뒤, 팀 백엔드에 7종 규칙 분기(fast_route_intent)·4.0초 폴백 라우터·arm_live_response_gate() 턴 가드를 연결했습니다.</span></li>
+        <li><strong data-i18n="common.result">결과:</strong><span data-i18n="sys.airaO">선행 오디오 차단(2.0s/2.2s)과 후속 뉴스·교통 가드(1.2s + 0.8s)를 코드로 넣었고, 개인 PoC 레포와 팀 백엔드 포크에서 제가 맡은 범위를 커밋 단위로 나눠 정리했습니다.</span></li>
       </ul>
 
       <p class="meta-inline">FastAPI WebSocket · Gemini Native Audio · Intent Router · Azure AI Search</p>
@@ -366,7 +366,7 @@
             <text x="735" y="218" text-anchor="middle" font-size="9.8" class="mono-svg" style="fill: var(--muted);">Cosmos Memory</text>
           </svg>
         </div>
-        <figcaption class="figure-caption" data-i18n="sys.fig7Cap"><strong>듀얼 패스 &amp; 상태 가드 구조:</strong> 개인 PoC 모듈(왼쪽, 09ed2ae/b36e817)을 입출력 계약 기준으로 팀 FastAPI WebSocket 런타임(오른쪽, 0b8ae4e)에 통합했습니다. 정형 발화는 규칙 분기로 즉시 처리하고 복합 요청만 IntentRouter(4.0s 타임아웃)로 보내며, 턴 상태 가드로 오디오 충돌을 차단합니다.</figcaption>
+        <figcaption class="figure-caption" data-i18n="sys.fig7Cap"><strong>듀얼 패스 & 상태 가드 구조:</strong> 개인 PoC 모듈(왼쪽, 09ed2ae/b36e817)을 입출력 규격에 맞춰 팀 FastAPI WebSocket(오른쪽, 0b8ae4e)에 붙였습니다. 정형 발화는 규칙으로 바로 넘기고 복합 요청만 IntentRouter(4.0s 타임아웃)로 보내며, 상태 가드로 오디오 충돌을 막습니다.</figcaption>
       </figure>
 
       <figure class="figure-card" style="margin-top: 24px;">
@@ -417,7 +417,7 @@
             <text x="760" y="250" text-anchor="end" font-size="10.2" font-weight="600" class="mono-svg" style="fill: var(--accent);">4.0s Timeout</text>
           </svg>
         </div>
-        <figcaption class="figure-caption" data-i18n="sys.airaTimeCap"><strong>턴 가드 &amp; 타임아웃 윈도우:</strong> WsOrchestratorService는 도구 실행 직후 2.0s(날씨·미세먼지 2.2s) 동안 모델의 직접 음성 선행 발화를 차단하고, 교통·후속 컨텍스트는 1.2s + 0.8s 윈도우로 응답 순서를 보장합니다.</figcaption>
+        <figcaption class="figure-caption" data-i18n="sys.airaTimeCap"><strong>턴 가드 & 타임아웃 구간:</strong> WsOrchestratorService는 도구 실행 직후 2.0s(날씨·미세먼지 2.2s) 동안 직접 음성 발화를 막고, 교통·후속 맥락은 1.2s + 0.8s 창 안에서 순서를 맞춰 줍니다.</figcaption>
       </figure>
 
       <div class="table-wrap" style="margin-top: 26px;">
@@ -425,30 +425,30 @@
           <thead>
             <tr>
               <th data-i18n="sys.airaTh1">모듈 / 파일</th>
-              <th data-i18n="sys.airaTh2">검증된 동작 및 코드 기준</th>
-              <th data-i18n="sys.airaTh3">기여 경계 및 한계</th>
+              <th data-i18n="sys.airaTh2">코드에 들어간 동작</th>
+              <th data-i18n="sys.airaTh3">기여 범위와 한계</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td class="mono">fast_intent_router.py</td>
               <td data-i18n="sys.airaR1V">fast_route_intent() 정규식·키워드 7종 분기 (timer_cancel, timer 5~21,600s, 미세먼지·날씨·식당·뉴스·지하철 경로)</td>
-              <td data-i18n="sys.airaR1K">정형 발화에서 LLM 호출 왕복을 생략하고 즉시 도구 라우트로 전달</td>
+              <td data-i18n="sys.airaR1K">정형 명령에서 LLM 분류 왕복을 건너뛰고 바로 도구 핸들러로 연결</td>
             </tr>
             <tr>
               <td class="mono">ws_orchestrator_service.py</td>
               <td data-i18n="sys.airaR2V">arm_live_response_gate()(2.0s / env 2.2s), transit_turn_gate(1.2s), extend_post_context_gate(+0.8s), build_action_instruction()</td>
-              <td data-i18n="sys.airaR2K">도구 결과 주입 전 네이티브 오디오 선행 발화로 턴이 겹치는 race condition 방지</td>
+              <td data-i18n="sys.airaR2K">도구 결과를 넣기 전에 모델 오디오가 먼저 터져나와 턴이 꼬이는 race condition 방지</td>
             </tr>
             <tr>
               <td class="mono">intent_router.py · news_context_service.py</td>
-              <td data-i18n="sys.airaR3V">AzureOpenAI(timeout=4.0) + _fallback(); 뉴스 extract_topic(), is_detail_query(), is_followup_query() (2~3문장 브리핑 지시)</td>
-              <td data-i18n="sys.airaR3K">분류 지연 시 세션 중단을 막고, 뉴스 상세·후속 질의 맥락을 단일 턴 지시문에 반영</td>
+              <td data-i18n="sys.airaR3V">AzureOpenAI(timeout=4.0) + _fallback(); 뉴스 extract_topic(), is_detail_query(), is_followup_query() (2~3문장 브리핑)</td>
+              <td data-i18n="sys.airaR3K">분류가 늦어질 때 세션이 멈추지 않게 막고 뉴스 후속 질문 맥락을 한 턴 지시문에 이어줌</td>
             </tr>
             <tr>
-              <td><strong data-i18n="sys.airaR4K">기여 분리 및 평가 경계</strong></td>
+              <td><strong data-i18n="sys.airaR4K">기여 분리 및 한계</strong></td>
               <td class="mono">aira_backend (0b8ae4e) · 3rd_Project_Modules (09ed2ae, b36e817)</td>
-              <td data-i18n="sys.airaR4V">4인 팀 백엔드 내 담당 영역과 개인 PoC를 분리 검증. 종단 지연 시간에 대한 별도 정량 A/B 벤치마크는 미측정</td>
+              <td data-i18n="sys.airaR4V">4인 팀 백엔드에서 제가 맡은 분기·가드와 개인 PoC를 분리해 기록함. 전체 지연 A/B 수치는 따로 재지 않음</td>
             </tr>
           </tbody>
         </table>
@@ -456,24 +456,24 @@
 
       <div class="refine-block" aria-label="Aira limitations and refinement">
         <div class="refine-row">
-          <div class="refine-label" data-i18n="sys.airaLimL">01 · 식별된 운영 한계</div>
+          <div class="refine-label" data-i18n="sys.airaLimL">01 · 아쉬운 점과 한계</div>
           <ul class="refine-list">
-            <li data-i18n="sys.airaLim1"><strong>실시간 도착정보·집정보 누락 경로 (AIRA_FIX_PLAN.md):</strong> 경로(TMAP/ODSay)와 ETA(<code>realtimeStationArrival</code>)가 분리된 구조에서 도착 질의 분류 실패(<code>is_arrival_eta_query</code>), 역명 추출 누락, ENV 키 충돌(<code>SEOUL_API_KEY</code> vs <code>Seoul_API</code>), 네트워크 실패(<code>WinError 10061</code>), Cosmos DB 미연결(<code>container is None</code>) 시 무음 누락 경로를 식별했습니다.</li>
-            <li data-i18n="sys.airaLim2"><strong>고정 타이머 &amp; 정량 검증 한계 (P06):</strong> <code>2.0s / 2.2s / 1.2s + 0.8s</code> 고정 차단 창은 네트워크 편차에 따라 불필요한 대기나 조기 해제가 발생할 수 있으며, 전 구간 종단 지연(E2E latency)이나 도구 호출 성공률의 통제 A/B 수치는 미측정 상태입니다.</li>
+            <li data-i18n="sys.airaLim1"><strong>열차 도착·집정보 누락 경로 (AIRA_FIX_PLAN.md):</strong> 경로(TMAP/ODSay)와 ETA(<code>realtimeStationArrival</code>)가 나뉜 구조에서 질의 분류 누락(<code>is_arrival_eta_query</code>), 역명 추출 실패, ENV 키 충돌(<code>SEOUL_API_KEY</code> vs <code>Seoul_API</code>), 네트워크 오류(<code>WinError 10061</code>), Cosmos DB 미연결(<code>container is None</code>) 시 답이 조용히 빠지는 문제를 찾았습니다.</li>
+            <li data-i18n="sys.airaLim2"><strong>고정 타이머와 미측정 범위 (P06):</strong> <code>2.0s / 2.2s / 1.2s + 0.8s</code> 고정 대기 창은 네트워크 속도에 따라 너무 길거나 일찍 풀릴 수 있고, 전체 E2E 지연 시간이나 도구 성공률 A/B 비교는 아직 재보지 못했습니다.</li>
           </ul>
         </div>
         <div class="refine-row">
-          <div class="refine-label is-applied" data-i18n="sys.airaFixL">02 · 적용한 런타임 가드</div>
+          <div class="refine-label is-applied" data-i18n="sys.airaFixL">02 · 지금까지 손본 것</div>
           <ul class="refine-list">
-            <li data-i18n="sys.airaFix1"><strong>규칙 우회 &amp; 4.0s 안전망 (0b8ae4e):</strong> <code>fast_route_intent()</code> 7종 정형 분기와 <code>IntentRouter(timeout=4.0s)</code> + <code>_fallback()</code>을 연결해 분류 지연 시 음성 세션이 끊기지 않도록 구성했습니다.</li>
-            <li data-i18n="sys.airaFix2"><strong>선행 발화·후속 문맥 제어:</strong> <code>arm_live_response_gate()</code>와 <code>NewsContextService</code>(<code>extract_topic</code>, <code>is_detail_query</code>, <code>is_followup_query</code>)로 도구 결과 주입 전 오디오 충돌과 뉴스 후속 질문 문맥 유실을 억제했습니다.</li>
+            <li data-i18n="sys.airaFix1"><strong>규칙 우회와 4.0s 안전망 (0b8ae4e):</strong> <code>fast_route_intent()</code> 7종 분기와 <code>IntentRouter(timeout=4.0s)</code> + <code>_fallback()</code>을 연결해 분류가 늦어도 대화 세션이 끊기지 않게 했습니다.</li>
+            <li data-i18n="sys.airaFix2"><strong>선행 발화와 문맥 이어주기:</strong> <code>arm_live_response_gate()</code>와 <code>NewsContextService</code>(<code>extract_topic</code>, <code>is_detail_query</code>, <code>is_followup_query</code>)로 도구 주입 전 오디오 겹침과 뉴스 후속 질문 유실을 막았습니다.</li>
           </ul>
         </div>
         <div class="refine-row">
-          <div class="refine-label is-next" data-i18n="sys.airaNextL">03 · 4단계 개선 계획</div>
+          <div class="refine-label is-next" data-i18n="sys.airaNextL">03 · 다음에 보완할 점</div>
           <ul class="refine-list">
-            <li data-i18n="sys.airaNext1"><strong>Fail-Closed &amp; 역명 우선순위 (AIRA_FIX_PLAN.md):</strong> <code>발화 역명 &gt; 출발역 &gt; 근처역</code> 순으로 조회를 통일하고, API 실패 시 명시적 안내 문구와 <code>row 수·선택 역명·ETA</code> 진단 로그, 집정보 추출 실패 시 1회 확인 질문·DB 미연결 시 세션 임시 반영 + 경고 로그, <code>SEOUL_API_KEY</code> 단일화 및 각 5종 회귀 테스트를 계획했습니다.</li>
-            <li data-i18n="sys.airaNext2"><strong>이벤트 기반 턴 동기화 전환:</strong> 고정 초 단위 차단 창을 도구 완료 시그널(<code>asyncio.Event</code>) 기반 게이트로 전환하고, 단계별(STT → Router → Tool → Audio) 지연 계측 로그를 수집해 실제 단축 폭을 정량 검증할 계획입니다.</li>
+            <li data-i18n="sys.airaNext1"><strong>실패 시 안내와 역명 우선순위 (AIRA_FIX_PLAN.md):</strong> <code>발화 역명 &gt; 출발역 &gt; 근처역</code> 순으로 조회를 정리하고, API 실패 시 안내 음성과 <code>row 수·역명·ETA</code> 로그 남기기, 집정보 1회 확인 질문, <code>SEOUL_API_KEY</code> 단일화 및 5종 회귀 테스트를 계획해 두었습니다.</li>
+            <li data-i18n="sys.airaNext2"><strong>이벤트 기반 턴 동기화:</strong> 고정 초 단위 차단 대신 도구 완료 신호(<code>asyncio.Event</code> + <code>wait_for</code> 상한)로 바꾸고, STT → Router → Tool → Audio 단계별 시간 로그를 찍어 실제 단축 폭을 재볼 계획입니다.</li>
           </ul>
         </div>
       </div>
@@ -487,7 +487,7 @@
 
   <footer class="site-footer">
     <span>© 2026 문경준 (Gyeong June Mun) · m86865@naver.com</span>
-    <span data-i18n="footer.note">AI &amp; Search Systems Portfolio</span>
+    <span data-i18n="footer.note">AI & Search Systems Portfolio</span>
   </footer>
 
   <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
