@@ -221,11 +221,9 @@
       "abt.tr7": "자원개발 AI 실무교육",
       "abt.tr7Org": "한국해외자원산업협회 (교육 과정)",
       "abt.s1H": "주력 활용 · Core",
-      "abt.s1P": "Python, FastAPI, RAG (BM25 · Dense · RRF), PyMuPDF, scikit-learn, pandas, pytest",
+      "abt.s1P": "Python, FastAPI, RAG (BM25 · Dense · RRF), PyMuPDF, scikit-learn, pandas, pytest, Git / GitHub",
       "abt.s2H": "프로젝트 적용 · Applied",
-      "abt.s2P": "ONNX Runtime (INT8), Cross-Encoder, Ollama, OpenAI / Gemini / Azure AI API, asyncio, WebSocket, OpenCV, YOLOv8, Docker, SQLite",
-      "abt.s3H": "협업 · 학습 중 · Working / Learning",
-      "abt.s3P": "Django / DRF (SSAFY), SQL, Git / GitHub"
+      "abt.s2P": "ONNX Runtime (INT8), Cross-Encoder, Ollama, OpenAI / Gemini / Azure AI API, asyncio, WebSocket, OpenCV, YOLOv8, Docker, SQLite"
     },
     en: {
       "brand.name": "Gyeong June Mun",
@@ -442,11 +440,9 @@
       "abt.tr7": "Applied AI Practice for Resource Development",
       "abt.tr7Org": "EMRD Korea (Training Course)",
       "abt.s1H": "Core · Primary Use",
-      "abt.s1P": "Python, FastAPI, RAG (BM25 · Dense · RRF), PyMuPDF, scikit-learn, pandas, pytest",
+      "abt.s1P": "Python, FastAPI, RAG (BM25 · Dense · RRF), PyMuPDF, scikit-learn, pandas, pytest, Git / GitHub",
       "abt.s2H": "Applied · Project Delivery",
-      "abt.s2P": "ONNX Runtime (INT8), Cross-Encoder, Ollama, OpenAI / Gemini / Azure AI API, asyncio, WebSocket, OpenCV, YOLOv8, Docker, SQLite",
-      "abt.s3H": "Working · Ongoing Study",
-      "abt.s3P": "Django / DRF (SSAFY), SQL, Git / GitHub"
+      "abt.s2P": "ONNX Runtime (INT8), Cross-Encoder, Ollama, OpenAI / Gemini / Azure AI API, asyncio, WebSocket, OpenCV, YOLOv8, Docker, SQLite"
     }
   };
 
