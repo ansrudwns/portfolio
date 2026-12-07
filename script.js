@@ -7,7 +7,6 @@
 
   var translations = {
     ko: {
-      "brand.name": "문경준",
       "nav.overview": "Overview",
       "nav.checkmate": "RAG · Serving",
       "nav.systems": "Agents · Voice",
@@ -226,7 +225,6 @@
       "abt.s2P": "ONNX Runtime (INT8), Cross-Encoder, Ollama, OpenAI / Gemini / Azure AI API, asyncio, WebSocket, OpenCV, YOLOv8, Docker, SQLite"
     },
     en: {
-      "brand.name": "Gyeong June Mun",
       "nav.overview": "Overview",
       "nav.checkmate": "RAG · Serving",
       "nav.systems": "Agents · Voice",
