@@ -197,7 +197,7 @@
       "abt.eduH": "학력 및 집중 교육 이력",
       "abt.trainH": "자원·에너지 및 AI 추가 교육 수료",
       "abt.certH": "보유 자격 및 어학",
-      "abt.stackH": "기술 스택 (활용 범위 기준)",
+      "abt.stackH": "기술 스택",
       "abt.ssafy": "삼성청년SW·AI아카데미 (SSAFY 16기)",
       "abt.ssafySub": "Python 트랙 · 알고리즘 · SQL · Django/DRF · 실전 AI 프로젝트 · SSAFY 기자단 활동 (진행 중)",
       "abt.ms": "Microsoft AI School 8기 (대한상공회의소 956시간)",
@@ -222,7 +222,7 @@
       "abt.tr7": "자원개발 AI 실무교육",
       "abt.tr7Org": "한국해외자원산업협회 (교육 과정)",
       "abt.s1H": "주력 활용 · Core",
-      "abt.s1P": "Python, FastAPI, RAG (BM25 · Dense · RRF), PyMuPDF, scikit-learn, pandas, pytest, Git / GitHub",
+      "abt.s1P": "Python, FastAPI, RAG, scikit-learn, pandas, Git / GitHub",
       "abt.s2H": "프로젝트 적용 · Applied",
       "abt.s2P": "ONNX Runtime (INT8), Cross-Encoder, Ollama, OpenAI / Gemini / Azure AI API, asyncio, WebSocket, OpenCV, YOLOv8, Docker, SQLite"
     },
@@ -417,7 +417,7 @@
       "abt.eduH": "Education & Intensive Programs",
       "abt.trainH": "Domain & Technical Training Completed",
       "abt.certH": "Certifications & Language",
-      "abt.stackH": "Technical Stack by Depth",
+      "abt.stackH": "Technical Stack",
       "abt.ssafy": "Samsung SW Academy for Youth (SSAFY Cohort 16)",
       "abt.ssafySub": "Python Track · Algorithms, SQL, Django/DRF, Applied AI Projects & SSAFY Student Reporter (In Progress)",
       "abt.ms": "Microsoft AI School Cohort 8 (KCCI 956h)",
@@ -442,7 +442,7 @@
       "abt.tr7": "Applied AI Practice for Resource Development",
       "abt.tr7Org": "EMRD Korea (Training Course)",
       "abt.s1H": "Core · Primary Use",
-      "abt.s1P": "Python, FastAPI, RAG (BM25 · Dense · RRF), PyMuPDF, scikit-learn, pandas, pytest, Git / GitHub",
+      "abt.s1P": "Python, FastAPI, RAG, scikit-learn, pandas, Git / GitHub",
       "abt.s2H": "Applied · Project Delivery",
       "abt.s2P": "ONNX Runtime (INT8), Cross-Encoder, Ollama, OpenAI / Gemini / Azure AI API, asyncio, WebSocket, OpenCV, YOLOv8, Docker, SQLite"
     }
